@@ -4,8 +4,31 @@
     {
       "name": "style-guide",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "design-system", "run", "dev", "--", "--port", "5173", "--strictPort"],
+      "runtimeArgs": [
+        "--prefix",
+        "design-system",
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
       "port": 5173
+    },
+    {
+      "name": "app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3000",
+        "-H",
+        "0.0.0.0"
+      ],
+      "port": 3000
     }
   ]
 }

@@ -18,3 +18,4 @@
 .sg-jelly-logo { display: inline-flex; align-items: center; gap: var(--mz-space-2); min-height: var(--mz-size-control-sm); color: var(--mz-text); text-decoration: none; font-family: var(--mz-font-display); font-size: var(--mz-type-footnote-size); font-weight: 600; letter-spacing: 0.34em; }
 .sg-jelly-reader { display: flex; align-items: center; justify-content: space-between; gap: var(--mz-space-1); max-width: 366px; }
 .sg-jelly-reader__label { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--mz-space-1); }
+.sg-plankton { position: relative; height: 200px; border-radius: var(--mz-radius-lg); background: var(--mz-bg); overflow: hidden; }

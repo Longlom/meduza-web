@@ -3,16 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { PointerEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   BottomSheet,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   IconButton,
-  MinusIcon,
-  PlusIcon,
-  SegmentedControl,
-  ShareIcon
+  JellyGlyph,
+  JellyfishButton,
+  ListIcon,
+  Plankton,
+  ShareIcon,
+  SlidingSegmented,
+  ZoomInIcon,
+  ZoomOutIcon
 } from "@meduza/ui";
 import { ContentsList } from "@/components/menu/ContentsList";
 import { PageImage, PreloadPage } from "@/components/menu/PageImage";
@@ -21,6 +24,7 @@ import { getDict } from "@/lib/i18n";
 import {
   DEFAULT_PAGE,
   MENU_IDS,
+  menuMood,
   menuTitle,
   pageAlt,
   pageCount,
@@ -36,11 +40,29 @@ import type { Locale } from "@/lib/venue";
 const SIZES = "(min-width: 900px) 380px, 90vw";
 const ZOOM_SIZES = "(min-width: 900px) 70vw, 230vw";
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Page position as a line with a glowing dot (decorative: the page number is announced as text elsewhere). */
+function Progress({ first, total }: { first: number; total: number }) {
+  const pct = total > 1 ? ((first - 1) / (total - 1)) * 100 : 0;
+  return (
+    <span className="mr-progress" aria-hidden="true">
+      <span className="mr-progress__num">{pad(first)}</span>
+      <span className="mr-progress__line" style={{ ["--_pct" as string]: `${pct}%` }}>
+        <span className="mr-progress__fill" />
+        <span className="mr-progress__dot" />
+      </span>
+      <span className="mr-progress__num">{pad(total)}</span>
+    </span>
+  );
+}
+
 export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu: MenuId; initialPage: number }) {
   const t = getDict(locale).menu;
   const router = useRouter();
   const desktop = useMediaQuery("(min-width: 900px)");
   const count = pageCount(menu);
+  const mood = menuMood(menu);
 
   const [page, setPage] = useState(initialPage);
   const [zoomed, setZoomed] = useState<number | null>(null);
@@ -51,22 +73,44 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
   const [retry, setRetry] = useState(0);
   // Neighbouring pages are preloaded only after the visible one has loaded, so they never compete with it.
   const [settled, setSettled] = useState("");
+  // Page-turn motion: `dir` swings the new page in from that side; `tick` restarts the sheen and title fade.
+  const [turn, setTurn] = useState<{ dir: "l" | "r" | null; tick: number }>({ dir: null, tick: 0 });
+
+  // The mood follows the menu. <main> carries it from the server; the shell (tab bar, desktop nav) gets it on <html>.
+  useEffect(() => {
+    const root = document.documentElement;
+    const before = root.dataset.mood;
+    if (mood === "lantern") root.dataset.mood = "lantern";
+    else delete root.dataset.mood;
+    return () => {
+      if (before) root.dataset.mood = before;
+      else delete root.dataset.mood;
+    };
+  }, [mood]);
 
   const visible = desktop ? spreadPages(page, count) : [page];
   const visibleKey = `${menu}:${visible.join(",")}`;
   const prevTarget = desktop ? prevSpreadStart(page) : page > 1 ? page - 1 : null;
   const nextTarget = desktop ? nextSpreadStart(page, count) : page < count ? page + 1 : null;
 
-  /** Turns to a page, resets zoom and keeps `?page=N` in the address without adding history entries. */
+  /**
+   * Turns to a page, resets zoom and keeps `?page=N` in the address without adding history entries.
+   * `swing` brings the new page in from the side the guest moves toward (buttons, taps, keys, Contents);
+   * a swipe has already slid the page into place, so it only gets the sheen.
+   */
   const go = useCallback(
-    (target: number) => {
+    (target: number, motion: "swing" | "slide" = "swing") => {
       const n = Math.min(count, Math.max(1, target));
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (n !== page) {
+        setTurn((t) => ({ dir: motion === "swing" && !reduce ? (n > page ? "r" : "l") : null, tick: t.tick + 1 }));
+      }
       setPage(n);
       setZoomed(null);
       setSheet(false);
       window.history.replaceState(window.history.state, "", `${window.location.pathname}?page=${n}`);
     },
-    [count]
+    [count, page]
   );
 
   // ---- phone page slide: the page follows the finger, then settles with a short animation ------
@@ -101,7 +145,7 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
       if (dir !== 0 && target === null) return;
       if (!track || reduce) {
         moveTrack(0);
-        if (target !== null) go(target);
+        if (target !== null) go(target, "slide");
         return;
       }
       const dist = slideDistance();
@@ -114,7 +158,7 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
         if (done) return;
         done = true;
         track.removeEventListener("transitionend", finish);
-        if (target !== null) flushSync(() => go(target));
+        if (target !== null) flushSync(() => go(target, "slide"));
         moveTrack(0);
         animating.current = false;
       };
@@ -128,17 +172,15 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
     [nextTarget, prevTarget, go]
   );
 
-  // Buttons, tap zones and arrow keys: slide on a phone, switch instantly on desktop.
+  // Buttons, tap zones and arrow keys: the new page swings in from the side the guest moves toward.
   const prev = useCallback(() => {
     if (prevTarget === null || animating.current) return;
-    if (desktop) go(prevTarget);
-    else settle(-1);
-  }, [prevTarget, desktop, go, settle]);
+    go(prevTarget);
+  }, [prevTarget, go]);
   const next = useCallback(() => {
     if (nextTarget === null || animating.current) return;
-    if (desktop) go(nextTarget);
-    else settle(1);
-  }, [nextTarget, desktop, go, settle]);
+    go(nextTarget);
+  }, [nextTarget, go]);
 
   // Arrow keys turn pages; Escape leaves zoom. Ignored while typing or while the sheet is open.
   useEffect(() => {
@@ -311,8 +353,12 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
     </div>
   );
 
+  // The switch's pill starts gliding at once; the route then remounts the reader for the new menu.
+  const [switchValue, setSwitchValue] = useState(menu);
   const switchMenu = (id: MenuId) => {
-    if (id !== menu) router.replace(`/${locale}/menu/${id}?page=${DEFAULT_PAGE}`);
+    if (id === menu) return;
+    setSwitchValue(id);
+    router.replace(`/${locale}/menu/${id}?page=${DEFAULT_PAGE}`);
   };
 
   const label =
@@ -329,33 +375,65 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
     <ContentsList menu={menu} locale={locale} current={visible} onPick={go} />
   );
 
+  // Paired names restart the title fade and the sheen on every turn without remounting the page image.
+  const beat = turn.tick === 0 ? undefined : String(turn.tick % 2);
+  const turnAttr = turn.dir && beat ? `${turn.dir}${beat}` : undefined;
+  const isZoomed = zoomed === page;
+
   return (
-    <main className="mr">
+    <main className="mr" data-mood={mood === "lantern" ? "lantern" : undefined}>
+      <div className="mr-ambience" aria-hidden="true">
+        <div className="mr-ambience__glow" />
+        <div className="mr-ambience__mark">MEDUZA</div>
+        <div className="mr-ambience__mark mr-ambience__mark--low">MEDUZA</div>
+        <Plankton count={desktop ? 6 : 8} className="mr-ambience__plankton" />
+      </div>
+
       <header className="mr-head">
+        <div className="mr-logo-row">
+          <Link href={`/${locale}`} className="mr-logo">
+            <JellyGlyph size={22} tone={mood} glow />
+            <span>MEDUZA</span>
+          </Link>
+          <span className="mr-tagline">{t.eyebrow}</span>
+        </div>
         <div className="mr-head__row">
           <div className="mr-titles">
-            <span className="mz-eyebrow mr-desktop-only">{t.eyebrow}</span>
+            <span className="mr-eyebrow mr-desktop-only">{t.brandEyebrow}</span>
             <h1 className="mr-h1">
-              <span className="mr-phone-only">{t.title}</span>
+              <span className="mr-phone-only mr-h1__serif" data-beat={beat}>{t.names[menu]}</span>
               <span className="mr-desktop-only">
-                {t.titleLead} <em className="mz-accent-serif">{t.titleAccent}</em>
+                {t.titleBefore} <em className="mr-h1__word" data-beat={beat}>{t.titleWords[menu]}</em>
+                {t.titleAfter ? ` ${t.titleAfter}` : null}
               </span>
             </h1>
           </div>
           <div className="mr-actions">
-            <button type="button" className="mr-pill mr-phone-only" onClick={() => setSheet(true)}>
-              {t.contents}
+            <button type="button" className="mr-chip mr-chip--contents mr-phone-only" onClick={() => setSheet(true)}>
+              <ListIcon size={18} />
+              <span className="mr-chip__text">{t.contents}</span>
             </button>
-            <IconButton aria-label={t.share} onClick={share} className="mr-share">
-              <ShareIcon size={20} />
+            {!desktop ? (
+              <button
+                type="button"
+                className="mr-chip mr-chip--icon"
+                aria-label={isZoomed ? t.zoomOut : t.zoomIn}
+                aria-pressed={isZoomed}
+                onClick={() => setZoomed(isZoomed ? null : page)}
+              >
+                {isZoomed ? <ZoomOutIcon size={18} /> : <ZoomInIcon size={18} />}
+              </button>
+            ) : null}
+            <IconButton aria-label={t.share} onClick={share} className="mr-chip mr-chip--icon mr-share">
+              <ShareIcon size={19} />
             </IconButton>
           </div>
         </div>
-        <SegmentedControl
+        <SlidingSegmented
           className="mr-seg"
           label={t.menusLabel}
           role="tabs"
-          value={menu}
+          value={switchValue}
           onChange={switchMenu}
           options={MENU_IDS.map((id) => ({ value: id, label: t.names[id] }))}
         />
@@ -408,6 +486,8 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
                             className="mr-slot"
                             data-pos={here ? "cur" : p < page ? "prev" : "next"}
                             data-current={here ? "true" : undefined}
+                            data-turn={here ? turnAttr : undefined}
+                            data-beat={here ? beat : undefined}
                             aria-hidden={here ? undefined : true}
                             inert={here ? undefined : true}
                           >
@@ -444,31 +524,20 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
               </div>
 
               <div className="mr-controls">
-                <IconButton aria-label={t.previousPage} onClick={prev} disabled={prevTarget === null}>
-                  <ChevronLeftIcon size={20} />
-                </IconButton>
+                <JellyfishButton direction="prev" label={t.previousPage} onClick={prev} disabled={prevTarget === null} />
                 <button type="button" className="mr-label" onClick={() => setSheet(true)} aria-live="polite">
-                  <span className="mr-label__name">{name}</span>
-                  <span className="mr-label__page">{label}</span>
+                  <span className="mr-label__name" data-beat={beat}>{name}</span>
+                  <Progress first={page} total={count} />
+                  <span className="mz-visually-hidden">{label}</span>
                 </button>
-                <div className="mr-controls__end">
-                  <IconButton
-                    aria-label={zoomed === page ? t.zoomOut : t.zoomIn}
-                    aria-pressed={zoomed === page}
-                    solid={zoomed === page}
-                    onClick={() => setZoomed(zoomed === page ? null : page)}
-                  >
-                    {zoomed === page ? <MinusIcon size={20} /> : <PlusIcon size={20} />}
-                  </IconButton>
-                  <IconButton aria-label={t.nextPage} onClick={next} disabled={nextTarget === null}>
-                    <ChevronRightIcon size={20} />
-                  </IconButton>
-                </div>
+                <JellyfishButton direction="next" label={t.nextPage} onClick={next} disabled={nextTarget === null} />
               </div>
             </>
           ) : zoomed === null ? (
             <>
               <div className="mr-spread">
+                <JellyfishButton direction="prev" size="lg" label={t.previousPage} onClick={prev} disabled={prevTarget === null} />
+                <div className="mr-spread__pages" data-turn={turnAttr} data-beat={beat}>
                 {visible.map((p) => (
                   failed.includes(p) ? (
                     <div key={p} className="mr-spread__page mr-spread__page--gap">
@@ -496,18 +565,13 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
                     </button>
                   )
                 ))}
-              </div>
-              <div className="mr-bar">
-                <button type="button" className="mr-pill mr-pill--lg" onClick={prev} disabled={prevTarget === null}>
-                  <ChevronLeftIcon size={18} /> {t.previous}
-                </button>
-                <div className="mr-bar__label" aria-live="polite">
-                  <span className="mr-bar__name">{name}</span>
-                  <span className="mr-label__page">{label}</span>
                 </div>
-                <button type="button" className="mr-pill mr-pill--lg" onClick={next} disabled={nextTarget === null}>
-                  {t.next} <ChevronRightIcon size={18} />
-                </button>
+                <JellyfishButton direction="next" size="lg" label={t.nextPage} onClick={next} disabled={nextTarget === null} />
+              </div>
+              <div className="mr-bar" aria-live="polite">
+                <span className="mr-bar__name" data-beat={beat}>{name}</span>
+                <Progress first={visible[0]} total={count} />
+                <span className="mz-visually-hidden">{label}</span>
               </div>
               <span className="mr-keys">{t.keysHint}</span>
             </>

@@ -68,6 +68,8 @@ The rest of the scales:
     - `--mz-motion-pulse` 2.8 s is the bell and tentacles; `-pulse-glyph` 3.4 s is the small glyph; `-pulse-fast` 1.1 s is hover; `-swim` 520 ms (with the Drift ease) is hover, press and disabled moves.
     - `--mz-motion-page-turn` 620 ms (phone) and `-page-turn-lg` 680 ms (desktop).
     - `--mz-motion-stagger` 35 ms and `-stagger-lg` 60 ms.
+    - `--mz-motion-sheen` 1100 ms (page sheen), `-breath` 7 s (tank glow), `-glide` 560 ms (sliding pill, progress dot), `-title-fade` 520 ms.
+  - Type: `--mz-type-watermark-size(-lg)` for the outlined MEDUZA watermark, and `--mz-type-serif-title-m-size` 42 px for the phone serif title.
     - `--mz-motion-pulse-duration` (4 s) is still the status-badge pulse.
   - Jellyfish colour: `--mz-jelly-glow`, `--mz-jelly-lantern`, `--mz-jelly-pearl` and `--mz-jelly-highlight` (the chevron and bell sheen), each with an Abyss and a Pearl value.
   - Jellyfish sizes and glow: `--mz-size-jelly-btn` 64 px, `--mz-size-jelly-btn-lg` 84 px, `--mz-size-jelly-glyph` 24 px; `--mz-shadow-jelly-blur(-glyph|-lg)` is the drop-glow radius.
@@ -80,6 +82,7 @@ The rest of the scales:
 | `IconButton` | 44×44. `aria-label` is required. |
 | `Tag`, `StatusBadge` | Pills for Signature, Chef's pick and Vegetarian. `StatusBadge` is the live "Open now". |
 | `SegmentedControl` | iOS-style. Arrow keys move the selection. Use `role="tabs"` to switch content and `"radio"` for a form value. |
+| `SlidingSegmented` | The same control with one pearl pill that glides to the selection (`--mz-motion-glide`, Drift ease) and glows in the accent. Options are 44 px. It jumps without gliding under reduced motion. |
 | `ChipGroup` | Scrolling filter chips for menu categories. |
 | `Stepper` | Guest counter, 1–12 by default. |
 | `TextField`, `TextArea` | Label, hint and error, with aria wired up. |
@@ -90,6 +93,7 @@ The rest of the scales:
 | `Theme` | Scopes `theme` and `mood` to a subtree. |
 | `Jellyfish` | Animated SVG (bell, 4 tentacles, 2 oral arms). Props `size`, `tone` (`glow`, `lantern` or `pearl`; by default it follows the accent, so it follows `data-mood`), `speed` (multiplier), `paused`. Decorative unless given `title`. |
 | `JellyGlyph` | The 24 px brand glyph for the logo row, tab bar, CTAs and guest counter. It uses `currentColor` unless toned; `filled` tints the bell, `glow` adds the drop glow. |
+| `Plankton` | Decorative rising specks in the accent colour (4–8, `count`). Fills its positioned parent, is `aria-hidden` and never takes pointer events. Tune the travel with `--mz-plankton-rise`. Still under reduced motion. |
 | `JellyfishButton` | Page-turn button for the menu readers: a real `<button>` with a required `label` (its `aria-label`). `direction` `prev`/`next` rotates it so it swims bell-first; `size` `md` 64 / `lg` 84. Hover swims forward and pulses faster (pointer devices only), press darts, disabled fades to 0.28 and sinks. |
 
 ## Rules

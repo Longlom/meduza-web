@@ -226,6 +226,19 @@ export const tokens = {
       "line": "1.2",
       "tracking": "0.08em",
       "weight": "600"
+    },
+    "watermark": {
+      "size": "96px",
+      "size-lg": "clamp(120px, 20vw, 300px)",
+      "line": "1",
+      "tracking": "0.06em",
+      "weight": "700"
+    },
+    "serif-title-m": {
+      "size": "42px",
+      "line": "1",
+      "tracking": "-0.01em",
+      "weight": "400"
     }
   },
   "space": {
@@ -270,7 +283,16 @@ export const tokens = {
     "segment": "0 2px 10px rgba(0, 0, 0, 0.35)",
     "jelly-blur-glyph": "4px",
     "jelly-blur": "8px",
-    "jelly-blur-lg": "10px"
+    "jelly-blur-lg": "10px",
+    "pill-glow-blur": "18px",
+    "speck-blur": "8px",
+    "page-glow": "0 30px 70px -18px",
+    "page-glow-lg": "0 40px 80px -24px",
+    "dot-glow": "0 0 10px",
+    "dot-glow-lg": "0 0 12px",
+    "dot-glow-tight": "0 0 2px",
+    "thumb-glow": "0 0 14px",
+    "title-glow": "0 0 30px"
   },
   "blur": {
     "glass": "blur(24px) saturate(180%)",
@@ -289,7 +311,11 @@ export const tokens = {
     "page-turn": "620ms",
     "page-turn-lg": "680ms",
     "stagger": "35ms",
-    "stagger-lg": "60ms"
+    "stagger-lg": "60ms",
+    "sheen": "1100ms",
+    "breath": "7s",
+    "glide": "560ms",
+    "title-fade": "520ms"
   },
   "breakpoint": {
     "phone": "760px",

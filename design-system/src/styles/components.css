@@ -140,6 +140,29 @@
 }
 .mz-segmented--sm .mz-segmented__item { min-height: 36px; font-size: var(--mz-type-footnote-size); padding-inline: var(--mz-space-3); }
 
+/* Sliding: the selected background is one pill that glides (elite direction). Options stay 44 px tall. */
+.mz-segmented--sliding { position: relative; isolation: isolate; }
+.mz-segmented--sliding .mz-segmented__item { position: relative; z-index: 1; min-height: var(--mz-size-control-sm); transition: color var(--mz-motion-glide) var(--mz-motion-tide-ease); }
+.mz-segmented--sliding .mz-segmented__item[aria-selected="true"],
+.mz-segmented--sliding .mz-segmented__item[aria-checked="true"] { background: transparent; box-shadow: none; }
+.mz-segmented__pill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px - (var(--_n) - 1) * 4px) / var(--_n));
+  border-radius: var(--mz-radius-pill);
+  background: var(--mz-inverse);
+  box-shadow: 0 0 var(--mz-shadow-pill-glow-blur) color-mix(in srgb, var(--mz-accent) 42%, transparent), var(--mz-shadow-segment);
+  transform: translateX(calc(var(--_i) * (100% + 4px)));
+  transition: transform var(--mz-motion-glide) var(--mz-motion-drift-ease), box-shadow var(--mz-motion-glide) var(--mz-motion-drift-ease);
+  pointer-events: none;
+}
+[data-theme="pearl"] .mz-segmented__pill { box-shadow: var(--mz-shadow-segment); }
+@media (prefers-reduced-motion: reduce) {
+  .mz-segmented__pill, .mz-segmented--sliding .mz-segmented__item { transition: none !important; }
+}
+
 /* ---------- Chips (filters) ---------- */
 .mz-chips { display: flex; gap: var(--mz-space-2); overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .mz-chips::-webkit-scrollbar { display: none; }
@@ -565,4 +588,27 @@ textarea.mz-field__control { padding-block: 14px; resize: vertical; min-height: 
 @media (prefers-reduced-motion: reduce) {
   .mz-jelly *, .mz-jelly-glyph *, .mz-jelly-btn, .mz-jelly-btn * { animation: none !important; transition: none !important; }
   .mz-jelly-btn .mz-jelly-btn__swim { transform: none !important; }
+}
+
+/* ---------- Plankton (decorative rising specks) ---------- */
+@keyframes mz-plankton-rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(calc(var(--mz-plankton-rise, 520px) * -1)) scale(1); opacity: 0; }
+}
+.mz-plankton { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mz-plankton__speck {
+  position: absolute;
+  bottom: 0;
+  width: var(--_s);
+  height: var(--_s);
+  border-radius: var(--mz-radius-pill);
+  background: var(--mz-accent);
+  box-shadow: 0 0 var(--mz-shadow-speck-blur) var(--mz-accent);
+  opacity: 0;
+  animation: mz-plankton-rise var(--_d) linear var(--_delay) infinite;
+}
+.mz-plankton__speck--light { background: var(--mz-jelly-highlight); }
+@media (prefers-reduced-motion: reduce) {
+  .mz-plankton__speck { animation: none !important; opacity: 0.5; transform: translateY(calc(var(--mz-plankton-rise, 520px) * -0.4)); }
 }

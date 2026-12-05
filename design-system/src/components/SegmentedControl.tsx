@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import type { KeyboardEvent, ReactNode } from 'react';
+import type { CSSProperties, KeyboardEvent, ReactNode } from 'react';
 import { cx } from '../utils';
 
 export interface Option<T extends string> {
@@ -20,12 +20,14 @@ export interface SegmentedControlProps<T extends string> {
   role?: 'tabs' | 'radio';
   size?: 'sm' | 'md';
   glass?: boolean;
+  /** A pearl pill glides to the selected option (elite direction). See also `SlidingSegmented`. */
+  sliding?: boolean;
   className?: string;
 }
 
 /** iOS-style segmented control. Arrow keys move the selection (roving tabindex). */
 export function SegmentedControl<T extends string>({
-  options, value, onChange, label, role = 'radio', size = 'md', glass, className,
+  options, value, onChange, label, role = 'radio', size = 'md', glass, sliding, className,
 }: SegmentedControlProps<T>) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const enabled = options.filter((o) => !o.disabled);
@@ -41,12 +43,21 @@ export function SegmentedControl<T extends string>({
   };
 
   const isTabs = role === 'tabs';
+  const index = Math.max(0, options.findIndex((o) => o.value === value));
+  const slideStyle = sliding
+    ? ({ ['--_i' as string]: index, ['--_n' as string]: options.length } as CSSProperties)
+    : undefined;
   return (
     <div
       role={isTabs ? 'tablist' : 'radiogroup'}
       aria-label={label}
-      className={cx('mz-segmented', size === 'sm' && 'mz-segmented--sm', glass && 'mz-segmented--glass', className)}
+      className={cx(
+        'mz-segmented', size === 'sm' && 'mz-segmented--sm', glass && 'mz-segmented--glass',
+        sliding && 'mz-segmented--sliding', className,
+      )}
+      style={slideStyle}
     >
+      {sliding ? <span className="mz-segmented__pill" aria-hidden="true" /> : null}
       {options.map((o, i) => {
         const selected = o.value === value;
         return (
@@ -69,6 +80,11 @@ export function SegmentedControl<T extends string>({
       })}
     </div>
   );
+}
+
+/** Segmented control whose pearl pill glides between options; same keyboard and ARIA behaviour. */
+export function SlidingSegmented<T extends string>(props: Omit<SegmentedControlProps<T>, 'sliding'>) {
+  return <SegmentedControl {...props} sliding />;
 }
 
 export interface ChipGroupProps<T extends string> {

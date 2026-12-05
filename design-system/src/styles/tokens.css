@@ -86,6 +86,15 @@
   --mz-type-eyebrow-line: 1.2;
   --mz-type-eyebrow-tracking: 0.08em;
   --mz-type-eyebrow-weight: 600;
+  --mz-type-watermark-size: 96px;
+  --mz-type-watermark-size-lg: clamp(120px, 20vw, 300px);
+  --mz-type-watermark-line: 1;
+  --mz-type-watermark-tracking: 0.06em;
+  --mz-type-watermark-weight: 700;
+  --mz-type-serif-title-m-size: 42px;
+  --mz-type-serif-title-m-line: 1;
+  --mz-type-serif-title-m-tracking: -0.01em;
+  --mz-type-serif-title-m-weight: 400;
   /* space */
   --mz-space-1: 4px;
   --mz-space-2: 8px;
@@ -126,6 +135,15 @@
   --mz-shadow-jelly-blur-glyph: 4px;
   --mz-shadow-jelly-blur: 8px;
   --mz-shadow-jelly-blur-lg: 10px;
+  --mz-shadow-pill-glow-blur: 18px;
+  --mz-shadow-speck-blur: 8px;
+  --mz-shadow-page-glow: 0 30px 70px -18px;
+  --mz-shadow-page-glow-lg: 0 40px 80px -24px;
+  --mz-shadow-dot-glow: 0 0 10px;
+  --mz-shadow-dot-glow-lg: 0 0 12px;
+  --mz-shadow-dot-glow-tight: 0 0 2px;
+  --mz-shadow-thumb-glow: 0 0 14px;
+  --mz-shadow-title-glow: 0 0 30px;
   /* blur */
   --mz-blur-glass: blur(24px) saturate(180%);
   --mz-blur-chip: blur(16px);
@@ -143,6 +161,10 @@
   --mz-motion-page-turn-lg: 680ms;
   --mz-motion-stagger: 35ms;
   --mz-motion-stagger-lg: 60ms;
+  --mz-motion-sheen: 1100ms;
+  --mz-motion-breath: 7s;
+  --mz-motion-glide: 560ms;
+  --mz-motion-title-fade: 520ms;
 }
 
 /* Theme: Abyss (default, dark) */

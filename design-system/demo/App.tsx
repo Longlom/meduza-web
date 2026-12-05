@@ -5,7 +5,7 @@ import {
   Card, Glass, MediaCard, NavBar, TabBar, Logo, tokens, formatPrice,
   JellyfishIcon, CalendarIcon, ClockIcon, GuestsIcon, LocationIcon, PhoneIcon, MessageIcon, LeafIcon, ChiliIcon,
   HookahIcon, GlassIcon, MenuBookIcon, ChevronRightIcon, GlobeIcon,
-  Jellyfish, JellyGlyph, JellyfishButton,
+  Jellyfish, JellyGlyph, JellyfishButton, SlidingSegmented, Plankton,
 } from '../src';
 import type { Locale, Mood, ThemeName } from '../src';
 
@@ -22,6 +22,7 @@ export function App() {
   const [day, setDay] = useState(venueDateKey(days[1]));
   const [slot, setSlot] = useState<string | null>('20:30');
   const [page, setPage] = useState(1);
+  const [doc, setDoc] = useState<'brunch' | 'cocktails' | 'dinner'>('cocktails');
   const PAGES = 12;
   const [contact, setContact] = useState<'telegram' | 'zalo' | 'phone' | 'instagram'>('telegram');
 
@@ -253,6 +254,13 @@ export function App() {
                 <JellyfishButton direction="prev" size="lg" label="Previous pages" disabled />
                 <JellyfishButton direction="next" size="lg" label="Next pages" />
               </div>
+            </Card>
+            <Card className="mz-stack" style={{ ['--mz-gap' as string]: '20px' }}>
+              <span className="mz-footnote mz-secondary">SlidingSegmented · pill glides 560 ms</span>
+              <SlidingSegmented label="Menus" role="tabs" value={doc} onChange={setDoc}
+                options={[{ value: 'brunch', label: 'Brunch' }, { value: 'cocktails', label: 'Cocktails' }, { value: 'dinner', label: 'Dinner' }]} />
+              <span className="mz-footnote mz-secondary">Plankton · 8 specks, decorative</span>
+              <div className="sg-plankton"><Plankton count={8} style={{ ['--mz-plankton-rise' as string]: '200px' }} /></div>
             </Card>
           </div>
         </section>

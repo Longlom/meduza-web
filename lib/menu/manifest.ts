@@ -69,6 +69,11 @@ export const MENUS: Record<MenuId, { title: Titles; pages: Titles[] }> = {
 /** Menus open on their first content page (page 2), as in the design; the cover is one step back. */
 export const DEFAULT_PAGE = 2;
 
+/** Elite rule: the mood follows the menu. Glow (cyan) leads the bar; Lantern (amber) leads dining and brunch. */
+export function menuMood(menu: MenuId): "glow" | "lantern" {
+  return menu === "cocktails" ? "glow" : "lantern";
+}
+
 export function pageCount(menu: MenuId) {
   return MENUS[menu].pages.length;
 }
