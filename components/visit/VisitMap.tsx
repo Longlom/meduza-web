@@ -1,4 +1,4 @@
-import { LocationIcon } from "@meduza/ui";
+import { Jellyfish } from "@meduza/ui";
 import { getDict } from "@/lib/i18n";
 import type { Locale } from "@/lib/venue";
 import { VENUE, directionsHref } from "@/lib/venue-info";
@@ -27,7 +27,7 @@ export function VisitMap({ locale, venue = VENUE }: { locale: Locale; venue?: ty
             tabIndex={-1}
           />
           <span className="vs-map__pin vs-map__pin--on-map" aria-hidden="true">
-            <LocationIcon size={28} />
+            <ElitePin />
           </span>
           <a
             className="vs-map__tap"
@@ -49,7 +49,7 @@ export function VisitMap({ locale, venue = VENUE }: { locale: Locale; venue?: ty
       ) : (
         <div className="vs-map__slot" role="img" aria-label={t.mapLabel}>
           <span className="vs-map__pin" aria-hidden="true">
-            <LocationIcon size={28} />
+            <ElitePin />
           </span>
           <small className="vs-map__marker bk-placeholder" data-placeholder="true">{embed.value}</small>
         </div>
@@ -59,5 +59,21 @@ export function VisitMap({ locale, venue = VENUE }: { locale: Locale; venue?: ty
       </a>
       <div className="vs-map__fade" aria-hidden="true" />
     </div>
+  );
+}
+
+/** The venue pin: a glass bubble with a pulsing jellyfish, two sonar rings and a MEDUZA label. Decorative. */
+function ElitePin() {
+  return (
+    <span className="vs-pin">
+      <span className="vs-pin__sonar" />
+      <span className="vs-pin__sonar vs-pin__sonar--late" />
+      <span className="vs-pin__bob">
+        <span className="vs-pin__bubble">
+          <Jellyfish size={40} />
+        </span>
+      </span>
+      <span className="vs-pin__label">MEDUZA</span>
+    </span>
   );
 }

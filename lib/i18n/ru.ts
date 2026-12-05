@@ -20,7 +20,8 @@ export const ru: Dict = {
     visit: "Визит",
     bookCta: "Забронировать стол",
     language: "Язык",
-    vietnamTime: "время Вьетнама"
+    vietnamTime: "время Вьетнама",
+    homeAria: "Meduza — главная"
   },
   common: {
     tryAgain: "Попробовать снова",
@@ -32,6 +33,10 @@ export const ru: Dict = {
     title: "Меню",
     titleLead: "",
     titleAccent: "Меню",
+    titleBefore: "Меню",
+    titleWords: { brunch: "бранча", cocktails: "коктейлей", dinner: "ужина" },
+    titleAfter: "",
+    brandEyebrow: "Meduza · Cocktails & Cuisine",
     eyebrow: "Cocktails & Cuisine",
     menusLabel: "Меню",
     names: { brunch: "Бранч", cocktails: "Коктейли", dinner: "Ужин" },
@@ -50,7 +55,7 @@ export const ru: Dict = {
     zoomHint: "Щипок или перетаскивание · − чтобы уменьшить",
     zoomInto: (alt) => `Увеличить: ${alt}`,
     backToSpread: "К развороту",
-    keysHint: "Листайте клавишами ← → · нажмите на страницу, чтобы увеличить",
+    keysHint: "Листайте клавишами ← → или медузами · нажмите на страницу, чтобы увеличить",
     pageOf: (n, total) => `${n} из ${total}`,
     pagesOf: (a, b, total) => `Страницы ${a}–${b} из ${total}`,
     pageNumber: (n) => String(n),
@@ -69,6 +74,12 @@ export const ru: Dict = {
   },
   visit: {
     title: "Визит",
+    eyebrow: "Нячанг · Кханьхоа",
+    titleLead: "Найти",
+    titleAccent: "Meduza",
+    tonightAria: (from: string, to: string, now: string | null) =>
+      now ? `Сегодня: открыто с ${from} до ${to}, сейчас ${now}` : `Сейчас закрыто. Открыто ежедневно с ${from} до ${to}`,
+    signoff: "До встречи после заката",
     mapLabel: "Карта: Meduza, 157 Nguyễn Thiện Thuật, Нячанг",
     openInMaps: "Открыть в Картах",
     mapCredit: "© участники OpenStreetMap",
@@ -123,6 +134,7 @@ export const ru: Dict = {
     },
     menusTitle: "Наши меню",
     menusNote: "Читайте в приложении",
+    menusEyebrow: "Меню Meduza",
     menusDesktopTitle: "Читайте меню как в печати.",
     menusDesktopText: "Листайте страницы прямо здесь, без скачивания. Любой страницей можно поделиться по ссылке.",
     menuNames: { brunch: "Бранч", cocktails: "Коктейли", dinner: "Ужин" },
@@ -132,12 +144,18 @@ export const ru: Dict = {
     },
     visitLead: "Приходите после",
     visitAccent: "заката.",
+    visitEyebrow: "Meduza · Нячанг",
     daily: "Ежедневно",
     hoursLabel: "Часы работы",
     addressLabel: "Адрес",
     phoneLabel: "Телефон",
     visitCta: "Как добраться и контакты",
     getDirections: "Построить маршрут",
+    ticker: ["MEDUZA", "КОКТЕЙЛИ", "КУХНЯ", "КАЛЬЯН", "НЯЧАНГ"],
+    footerTagline: "Коктейли и кухня · Нячанг",
+    city: "Нячанг",
+    footerBrand: "Cocktails & Cuisine",
+    copyright: (year: number) => `© ${year} Meduza Нячанг`,
     featured: {
       label: "Рекомендуем из меню",
       eveningTitle: "Авторские коктейли",
@@ -145,6 +163,11 @@ export const ru: Dict = {
       dayTitle: "Бранч сегодня",
       until: "До",
       seeAll: "Все",
+      switchLabel: "Избранное в Meduza",
+      switchSig: "Авторские коктейли",
+      switchBrunch: "Бранч",
+      openSig: "Открыть меню коктейлей",
+      openBrunch: "Открыть меню бранча",
       previous: "Предыдущие карточки",
       next: "Следующие карточки",
       from: (price) => `от ${price}`,
@@ -155,6 +178,9 @@ export const ru: Dict = {
 
   book: {
     eyebrow: "Бронирование ресторана-лаунжа",
+    brand: "Meduza",
+    desktopEyebrow: "Meduza · ресторан-лаунж",
+    ticketLabel: "Meduza · Нячанг",
     titleLead: "Забронировать",
     titleAccent: "стол",
     intro: "Выберите дату, время и количество гостей.",
@@ -208,6 +234,12 @@ export const ru: Dict = {
   },
   ticket: {
     title: "Моя бронь",
+    eyebrow: "Meduza",
+    titleLead: "Мой",
+    titleAccent: "вечер",
+    sentLead: "Заявка",
+    sentAccent: "отправлена.",
+    sentLine: "Она уже у Meduza. Бронь сохранена на этом телефоне — её можно открыть в любой момент во вкладке «Бронь».",
     loading: "Загружаем вашу бронь…",
     photoAlt: "Лаунж с бархатными диванами в Meduza",
     statusPending: "Заявка отправлена",
@@ -216,6 +248,14 @@ export const ru: Dict = {
     guests: (n: number) => {
       const rule = guestsRu.select(n);
       return `${n} ${rule === "one" ? "гость" : rule === "few" ? "гостя" : "гостей"}`;
+    },
+    until: (u: { day: number; hours: number; minutes: number }) => {
+      if (u.day >= 2) {
+        const rule = guestsRu.select(u.day);
+        return `через ${u.day} ${rule === "one" ? "день" : rule === "few" ? "дня" : "дней"}`;
+      }
+      const span = [u.hours ? `${u.hours} ч` : "", u.minutes ? `${u.minutes} мин` : ""].filter(Boolean).join(" ") || "1 мин";
+      return `${u.day === 1 ? "завтра" : "сегодня"}, через ${span}`;
     },
     reference: "Номер брони",
     cancelledNote: "",
@@ -246,7 +286,10 @@ export const ru: Dict = {
     cancelling: "Отправляем…",
     tryAgain: "Повторить",
     closeSheet: "Закрыть",
-    cancelSent: "Запрос на отмену отправлен."
+    cancelSent: "Запрос на отмену отправлен.",
+    cancelAsk: (ref: string) => `Отправить в Meduza запрос на отмену брони ${ref}?`,
+    keepIt: "Оставить",
+    yesCancel: "Да, отменить"
   },
   errors: {
     name: "Пожалуйста, введите имя.",

@@ -36,3 +36,10 @@ export function dayCards(): FeaturedCard[] {
     { menu: "brunch", page: 7, note: "sweet" }
   ];
 }
+
+export type FeaturedSet = "sig" | "brunch";
+
+/** The set the Home switch shows: the guest's choice once made, otherwise the one for the time of day. */
+export function featuredSet(choice: FeaturedSet | null, part: "evening" | "day"): FeaturedSet {
+  return choice ?? (part === "evening" ? "sig" : "brunch");
+}

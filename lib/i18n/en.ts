@@ -17,7 +17,8 @@ export const en = {
     visit: "Visit",
     bookCta: "Book a table",
     language: "Language",
-    vietnamTime: "Vietnam time"
+    vietnamTime: "Vietnam time",
+    homeAria: "Meduza home"
   },
   common: {
     tryAgain: "Try again",
@@ -29,6 +30,11 @@ export const en = {
     title: "Menu",
     titleLead: "The",
     titleAccent: "menu",
+    /** Desktop elite title: `${titleBefore} *${titleWords[menu]}* ${titleAfter}`, the word in serif italic. */
+    titleBefore: "The",
+    titleWords: { brunch: "brunch", cocktails: "cocktail", dinner: "dinner" },
+    titleAfter: "menu",
+    brandEyebrow: "Meduza · Cocktails & Cuisine",
     eyebrow: "Cocktails & Cuisine",
     menusLabel: "Menus",
     names: { brunch: "Brunch", cocktails: "Cocktails", dinner: "Dinner" },
@@ -47,7 +53,7 @@ export const en = {
     zoomHint: "Pinch or drag · tap − to fit",
     zoomInto: (alt: string) => `Zoom into ${alt}`,
     backToSpread: "Back to spread",
-    keysHint: "Use ← → keys to turn pages · click a page to zoom",
+    keysHint: "Use ← → keys or the jellyfish to turn pages · click a page to zoom",
     pageOf: (n: number, total: number) => `${n} of ${total}`,
     pagesOf: (a: number, b: number, total: number) => `Pages ${a}–${b} of ${total}`,
     pageNumber: (n: number, _total: number) => String(n),
@@ -63,6 +69,12 @@ export const en = {
   },
   visit: {
     title: "Visit",
+    eyebrow: "Nha Trang · Khánh Hòa",
+    titleLead: "Find",
+    titleAccent: "Meduza",
+    tonightAria: (from: string, to: string, now: string | null) =>
+      now ? `Tonight: open from ${from} to ${to}, now ${now}` : `Closed now. Open daily from ${from} to ${to}`,
+    signoff: "See you after sunset",
     mapLabel: "Map of Meduza, 157 Nguyễn Thiện Thuật, Nha Trang",
     openInMaps: "Open in Maps",
     mapCredit: "© OpenStreetMap contributors",
@@ -71,7 +83,7 @@ export const en = {
     brunch: "Brunch",
     kitchen: "Kitchen closes",
     timezone: "Vietnam time (GMT+7)",
-    contactTitle: "Talk to the hostess",
+    contactTitle: "Talk to Meduza",
     contacts: { telegram: "Telegram", zalo: "Zalo", instagram: "Instagram", phone: "Call" }
   },
   venue: {
@@ -116,18 +128,25 @@ export const en = {
     },
     menusTitle: "Our menus",
     menusNote: "Read in the app",
+    menusEyebrow: "The Meduza menus",
     menusDesktopTitle: "Read the menu as it’s printed.",
     menusDesktopText: "Turn the pages right here, no download needed. Every page can be shared by link.",
     menuNames: { brunch: "Brunch", cocktails: "Cocktails", dinner: "Dinner" },
     pages: (n: number) => `${n} pages`,
     visitLead: "Find us after",
     visitAccent: "sunset.",
+    visitEyebrow: "Meduza · Nha Trang",
     daily: "Daily",
     hoursLabel: "Hours",
     addressLabel: "Address",
     phoneLabel: "Phone",
     visitCta: "Directions & contacts",
     getDirections: "Get directions",
+    ticker: ["MEDUZA", "COCKTAILS", "CUISINE", "HOOKAH", "NHA TRANG"],
+    footerTagline: "Cocktails & Cuisine · Nha Trang",
+    city: "Nha Trang",
+    footerBrand: "Cocktails & Cuisine",
+    copyright: (year: number) => `© ${year} Meduza Nha Trang`,
     featured: {
       label: "Featured on the menu",
       eveningTitle: "Signature cocktails",
@@ -135,6 +154,11 @@ export const en = {
       dayTitle: "Brunch today",
       until: "Until",
       seeAll: "See all",
+      switchLabel: "Featured at Meduza",
+      switchSig: "Signature cocktails",
+      switchBrunch: "Brunch",
+      openSig: "Open the cocktail menu",
+      openBrunch: "Open the brunch menu",
       previous: "Previous cards",
       next: "Next cards",
       from: (price: string) => `from ${price}`,
@@ -145,6 +169,9 @@ export const en = {
 
   book: {
     eyebrow: "Restaurant-lounge booking",
+    brand: "Meduza",
+    desktopEyebrow: "Meduza · Restaurant-lounge",
+    ticketLabel: "Meduza · Nha Trang",
     titleLead: "Book a",
     titleAccent: "table",
     intro: "Choose a date, time and number of guests.",
@@ -195,12 +222,24 @@ export const en = {
   },
   ticket: {
     title: "My booking",
+    eyebrow: "Meduza",
+    titleLead: "My",
+    titleAccent: "evening",
+    sentLead: "Request",
+    sentAccent: "sent.",
+    sentLine: "It’s with Meduza now. Your booking is saved on this phone, so you can open it any time from the Book tab.",
     loading: "Loading your booking…",
     photoAlt: "Lounge with velvet sofas at Meduza",
     statusPending: "Request sent",
     statusCancelled: "Cancelled",
     statusChanged: "Changed",
     guests: (n: number) => `${n} ${n === 1 ? "guest" : "guests"}`,
+    /** "tomorrow, in 26 h 30 min": how far away a pending booking is (Nha Trang dates). */
+    until: (u: { day: number; hours: number; minutes: number }) => {
+      if (u.day >= 2) return `in ${u.day} days`;
+      const span = [u.hours ? `${u.hours} h` : "", u.minutes ? `${u.minutes} min` : ""].filter(Boolean).join(" ") || "1 min";
+      return `${u.day === 1 ? "tomorrow" : "today"}, in ${span}`;
+    },
     reference: "Reference",
     cancelledNote: "",
     changedNote: "You sent a change request for this booking.",
@@ -230,7 +269,10 @@ export const en = {
     cancelling: "Sending…",
     tryAgain: "Try again",
     closeSheet: "Close",
-    cancelSent: "Cancellation request sent."
+    cancelSent: "Cancellation request sent.",
+    cancelAsk: (ref: string) => `Send Meduza a cancellation request for ${ref}?`,
+    keepIt: "Keep it",
+    yesCancel: "Yes, cancel"
   },
   errors: {
     name: "Please enter your name.",

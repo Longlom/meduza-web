@@ -66,3 +66,10 @@ export const ShareIcon = make('Share', (<><path d="M12 15V4M8 8l4-4 4 4" /><path
 export const CloseIcon = make('Close', (<path d="M6 6l12 12M18 6 6 18" />), 2);
 export const GlobeIcon = make('Globe', (<><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5Z" /></>));
 export const EditIcon = make('Edit', (<path d="M4 20h4L19 9l-4-4L4 16Z" />));
+export const ZoomInIcon = make('ZoomIn', (<><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4M8.5 11h5M11 8.5v5" /></>), 2);
+export const ZoomOutIcon = make('ZoomOut', (<><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4M8.5 11h5" /></>), 2);
+export const ListIcon = make('List', (<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" />), 1.7);
+/** Four-point spark — the ticker separator. Filled with currentColor. */
+export const SparkIcon = make('Spark', (<path d="M12 3.5c.6 4.4 2.1 5.9 6.5 6.5-4.4.6-5.9 2.1-6.5 6.5-.6-4.4-2.1-5.9-6.5-6.5 4.4-.6 5.9-2.1 6.5-6.5Z" fill="currentColor" />), 1.2);
+export const ArrowRightIcon = make('ArrowRight', (<path d="M5 12h14M13 6l6 6-6 6" />), 2);
+export const NavigationIcon = make('Navigation', (<path d="M3 11 21 3l-8 18-2-8Z" />), 2);

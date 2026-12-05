@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { getDict } from "@/lib/i18n";
 import { MENUS, pageCount, pageTitle, type MenuId } from "@/lib/menu/manifest";
 import type { Locale } from "@/lib/venue";
@@ -34,7 +34,7 @@ export function ContentsList({
         const page = i + 1;
         const on = current.includes(page);
         return (
-          <li key={page}>
+          <li key={page} style={{ "--_i": i } as CSSProperties}>
             <button type="button" className="mr-toc__item" aria-current={on ? "page" : undefined} onClick={() => onPick(page)}>
               <span className="mr-toc__thumb">
                 <PageImage

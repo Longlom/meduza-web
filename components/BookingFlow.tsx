@@ -1,21 +1,30 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import {
   Button,
   ChevronLeftIcon,
   CloseIcon,
   DateStrip,
+  GuestJellies,
   IconButton,
+  Jellyfish,
+  JellyGlyph,
+  Plankton,
+  ProgressSwimmer,
+  Sheen,
   Stepper,
   TextArea,
   TextField,
-  TimeSlots
+  TicketCard,
+  TimeSlots,
+  type SlotTone
 } from "@meduza/ui";
 import { SiteNav } from "@/components/SiteNav";
 import { formatDayMonth, formatDayShort } from "@/lib/format";
 import { getBooking, saveBooking, saveChange, useMyBookings } from "@/lib/my-bookings";
+import { markJustSent } from "@/lib/just-sent";
 import { getDict } from "@/lib/i18n";
 import { SLOT_GROUPS, dayHasSlots, defaultSlot, pickableDays } from "@/lib/slots";
 import { currentOpeningDay, isBookable } from "@/lib/time";
@@ -31,6 +40,11 @@ import { MAX_GUESTS, type Locale } from "@/lib/venue";
 type Errors = FieldErrors & { form?: ErrorCode | "network" };
 
 const PHONE_STRIP = /[^0-9+()\-.\s#xX]/g;
+/** Day amber, Evening cyan, Late violet: the dot before each time group. */
+const GROUP_TONE: Record<string, SlotTone> = { day: "lantern", evening: "glow", late: "violet" };
+/** Stagger index for the details fields as they rise in. */
+const rise = (i: number) => ({ ["--_i" as string]: i }) as CSSProperties;
+
 const FORM_FIELD_STEP: Record<string, 0 | 1> = {
   date: 0,
   time: 0,
@@ -189,6 +203,7 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
         else saveBooking(record);
         // The Book tab shows the booking: go straight to its ticket.
         leaving.current = true;
+        markJustSent(data.reference);
         router.push(`/${locale}/booking/${data.reference}`);
       } else if (data.fields && Object.keys(data.fields).length) {
         showErrors(data.fields);
@@ -216,6 +231,10 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
 
   return (
     <div className="bk" data-step={step}>
+      <div className="bk-ambience" aria-hidden="true">
+        <Plankton count={4} className="bk-ambience__phone" />
+        <Plankton count={6} className="bk-ambience__wide" />
+      </div>
       {nav}
       <form className="bk-form" noValidate onSubmit={onSubmit}>
         {/* Phone header: close/back, step label, progress */}
@@ -230,18 +249,18 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
                 <ChevronLeftIcon size={20} />
               </IconButton>
             )}
-            <span className="bk-mhead__label">{t.book.steps[step]}</span>
+            <span className="bk-mhead__label">
+              <span className="bk-mhead__brand">{t.book.brand}</span>
+              <span>{t.book.steps[step]}</span>
+            </span>
             <span className="bk-mhead__count">{t.book.stepOf(step + 1, 2)}</span>
           </div>
-          <div className="bk-progress" aria-hidden="true">
-            <span data-on="true" />
-            <span data-on={step === 1} />
-          </div>
+          <ProgressSwimmer value={step === 0 ? 0.5 : 1} className="bk-swimmer" />
         </header>
 
         <div className="bk-main">
           <div className="bk-intro">
-            <span className="mz-eyebrow">{t.book.eyebrow}</span>
+            <span className="mz-eyebrow">{t.book.desktopEyebrow}</span>
             <h1 className="bk-h1 bk-h1--book">
               {t.book.titleLead} <em className="mz-accent-serif">{t.book.titleAccent}</em>
             </h1>
@@ -296,6 +315,7 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
                         <TimeSlots
                           groups={SLOT_GROUPS.map((g) => ({
                             label: t.book.groups[g.id],
+                            tone: GROUP_TONE[g.id],
                             slots: g.times.map((tm) => ({ time: tm, available: isBookable(date, tm, now) }))
                           }))}
                           value={time}
@@ -318,15 +338,18 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
                   <div className="bk-skel" aria-busy="true" />
                 )}
 
-                <Stepper
-                  label={t.book.guests}
-                  value={guests}
-                  onChange={setGuests}
-                  min={1}
-                  max={MAX_GUESTS}
-                  decrementLabel={t.book.guestsFewer}
-                  incrementLabel={t.book.guestsMore}
-                />
+                <div className="bk-guests">
+                  <Stepper
+                    label={t.book.guests}
+                    value={guests}
+                    onChange={setGuests}
+                    min={1}
+                    max={MAX_GUESTS}
+                    decrementLabel={t.book.guestsFewer}
+                    incrementLabel={t.book.guestsMore}
+                  />
+                  <GuestJellies count={guests} />
+                </div>
                 {errors.guests ? (
                   <span className="mz-field__error" role="alert">
                     {err(errors.guests)}
@@ -340,6 +363,7 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
                   {t.book.sectionYou}
                 </h2>
                 <div className="bk-two">
+                  <div className="bk-rise" style={rise(1)}>
                   <TextField
                     label={t.book.name}
                     value={name}
@@ -349,6 +373,8 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
                     maxLength={80}
                     error={err(errors.name)}
                   />
+                  </div>
+                  <div className="bk-rise" style={rise(2)}>
                   <TextField
                     label={t.book.phone}
                     value={phone}
@@ -359,9 +385,10 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
                     autoComplete="tel"
                     error={err(errors.phone)}
                   />
+                  </div>
                 </div>
 
-                <div className="mz-field">
+                <div className="mz-field bk-rise" style={rise(3)}>
                   <label htmlFor="bk-ig" className="mz-field__label">
                     {t.book.instagram} · {t.book.optional}
                   </label>
@@ -394,6 +421,7 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
                   )}
                 </div>
 
+                <div className="bk-rise" style={rise(4)}>
                 <TextArea
                   label={t.book.notes}
                   optional
@@ -404,6 +432,7 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
                   maxLength={800}
                   error={err(errors.notes)}
                 />
+                </div>
 
                 {/* Honeypot: invisible to guests, tempting to bots. */}
                 <div className="bk-hp" aria-hidden="true">
@@ -423,30 +452,55 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
             </div>
 
             {/* Desktop summary card */}
-            <aside className="bk-aside" aria-label={t.book.yourTable}>
-              <img
-                src="/photos/tank.jpg"
-                width={1050}
-                height={1400}
-                alt={t.book.photoAlt}
-                loading="lazy"
-                className="bk-aside__photo"
-              />
-              <div className="bk-aside__body">
-                <span className="bk-aside__title">{t.book.yourTable}</span>
-                <dl className="bk-dl">
-                  <dt>{t.book.summaryDate}</dt>
-                  <dd>{dateLabel || "—"}</dd>
-                  <dt>{t.book.summaryTime}</dt>
-                  <dd>{time ?? "—"}</dd>
-                  <dt>{t.book.summaryGuests}</dt>
-                  <dd>{guests}</dd>
-                </dl>
-                <Button type="submit" size="lg" glow block disabled={sending || !time}>
+            <TicketCard
+              as="aside"
+              className="bk-aside"
+              aria-label={t.book.yourTable}
+              media={
+                <>
+                  <img
+                    src="/photos/tank.jpg"
+                    width={1050}
+                    height={1400}
+                    alt={t.book.photoAlt}
+                    loading="lazy"
+                    className="bk-aside__photo"
+                  />
+                  <span className="bk-aside__fade" aria-hidden="true" />
+                  <span className="bk-aside__jelly" aria-hidden="true">
+                    <Jellyfish size={60} />
+                  </span>
+                  <span className="bk-aside__label">{t.book.ticketLabel}</span>
+                </>
+              }
+              top={
+                <>
+                  <span className="bk-aside__title">{t.book.yourTable}</span>
+                  <dl className="bk-dl" aria-live="polite">
+                    <dt>{t.book.summaryDate}</dt>
+                    <dd>{dateLabel || "—"}</dd>
+                    <dt>{t.book.summaryTime}</dt>
+                    <dd>{time ?? "—"}</dd>
+                    <dt>{t.book.summaryGuests}</dt>
+                    <dd>{t.book.guestsCount(guests)}</dd>
+                  </dl>
+                </>
+              }
+              bottom={
+                <Button
+                  type="submit"
+                  size="lg"
+                  glow
+                  block
+                  className="mz-sheen-host"
+                  iconStart={<JellyGlyph size={22} />}
+                  disabled={sending || !time}
+                >
                   {sending ? t.book.submitting : t.book.submit}
+                  <Sheen delay={1.5} />
                 </Button>
-              </div>
-            </aside>
+              }
+            />
           </div>
         </div>
 
@@ -454,12 +508,33 @@ export function BookingFlow({ locale, changeRef = null }: { locale: Locale; chan
         <div className="bk-cta">
           <span className="bk-cta__summary">{summary}</span>
           {step === 0 ? (
-            <Button key="next" type="button" size="lg" glow block disabled={!time} onClick={goNext}>
+            <Button
+              key="next"
+              type="button"
+              size="lg"
+              glow
+              block
+              className="mz-sheen-host"
+              iconStart={<JellyGlyph size={22} />}
+              disabled={!time}
+              onClick={goNext}
+            >
               {t.book.next}
+              <Sheen delay={1.5} />
             </Button>
           ) : (
-            <Button key="submit" type="submit" size="lg" glow block disabled={sending || !time}>
+            <Button
+              key="submit"
+              type="submit"
+              size="lg"
+              glow
+              block
+              className="mz-sheen-host"
+              iconStart={<JellyGlyph size={22} />}
+              disabled={sending || !time}
+            >
               {sending ? t.book.submitting : t.book.submit}
+              <Sheen delay={1.5} />
             </Button>
           )}
         </div>

@@ -4,19 +4,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
-  BottomSheet,
   Button,
   CalendarIcon,
   CheckIcon,
   EditIcon,
+  GuestJellies,
+  Jellyfish,
   LocationIcon,
-  MessageIcon
+  MessageIcon,
+  Plankton,
+  TicketCard
 } from "@meduza/ui";
+import { takeJustSent } from "@/lib/just-sent";
 import { VenueAction } from "@/components/VenueAction";
 import { buildIcs, downloadIcs } from "@/lib/calendar";
 import { telegramAvailable } from "@/lib/venue-info";
 import { formatDayShort, formatVenueTime } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
+import { timeUntil } from "@/lib/until";
 import {
   getBooking,
   hasPassed,
@@ -27,7 +32,7 @@ import {
 import type { Locale } from "@/lib/venue";
 import type { ErrorCode } from "@/lib/validation";
 
-/** Buttons hidden for now. The change flow (/book?change=…), the cancel sheet and /api/booking/cancel still work; set a flag to true to bring its button back. */
+/** Buttons hidden for now. The change flow (/book?change=…), the inline cancel confirm and /api/booking/cancel still work; set a flag to true to bring its button back. */
 const SHOW_CHANGE = false;
 const SHOW_CANCEL = false;
 const SHOW_ANOTHER = false;
@@ -84,7 +89,12 @@ function Unknown({ locale }: { locale: Locale }) {
 function TicketBody({ locale, booking, now }: { locale: Locale; booking: MyBooking; now: Date | null }) {
   const dict = getDict(locale);
   const t = dict.ticket;
-  const [sheet, setSheet] = useState(false);
+  const [askCancel, setAskCancel] = useState(false);
+  // The one-time "Request sent" arrival, right after this tab sent the request.
+  const [arrival, setArrival] = useState(false);
+  useEffect(() => {
+    if (takeJustSent(booking.reference)) setArrival(true);
+  }, [booking.reference]);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<ErrorCode | "network" | null>(null);
   const [cancelledNote, setCancelledNote] = useState(false);
@@ -166,7 +176,7 @@ function TicketBody({ locale, booking, now }: { locale: Locale; booking: MyBooki
       if (res.ok && data.ok) {
         markCancelled(booking.reference);
         setCancelledNote(true);
-        setSheet(false);
+        setAskCancel(false);
       } else {
         setError(data.error ?? "server");
       }
@@ -177,54 +187,104 @@ function TicketBody({ locale, booking, now }: { locale: Locale; booking: MyBooki
     }
   }
 
-  return (
-    <main className="tk">
-      <h1 className="tk-title">{t.title}</h1>
+  const tone = booking.status === "pending" ? "accent" : booking.status === "changed" ? "lantern" : "muted";
+  const when = `${formatDayShort(booking.date, locale)} · ${booking.time}`;
+  // "tomorrow, in 26 h 30 min" for a pending booking still ahead; shown once the clock is known.
+  const until = pending && now ? timeUntil(booking.date, booking.time, now) : null;
 
-      <div className="tk-layout">
-        <article className="tk-ticket" data-status={booking.status}>
-          <div className="tk-ticket__photo">
-            <Image
-              src="/photos/lounge.jpg"
-              alt={t.photoAlt}
-              width={1050}
-              height={1400}
-              sizes="(min-width: 900px) 520px, 100vw"
-              quality={70}
-              priority
-              className="tk-ticket__img"
-            />
-            <div className="tk-ticket__fade" aria-hidden="true" />
-            <span className="tk-badge" role="status">
-              <span className="tk-badge__dot" aria-hidden="true" />
-              {label}
+  return (
+    <main className="tk" data-arrival={arrival || undefined}>
+      <div className="tk-ambience" aria-hidden="true">
+        <Plankton count={4} />
+      </div>
+
+      {arrival ? (
+        <header className="tk-arrival">
+          <div className="tk-arrival__stage" aria-hidden="true">
+            <span className="tk-arrival__ring" />
+            <span className="tk-arrival__ring tk-arrival__ring--late" />
+            <span className="tk-arrival__surface">
+              <span className="tk-arrival__bob">
+                <Jellyfish size={110} />
+              </span>
             </span>
           </div>
-          <div className="tk-ticket__body">
-            <div className="tk-ticket__when">
-              <span className="tk-ticket__date">
-                {formatDayShort(booking.date, locale)} · {booking.time}
+          <span className="tk-eyebrow tk-arrival__up">{t.eyebrow}</span>
+          <h1 className="tk-title tk-arrival__up">
+            {t.sentLead} <em className="mz-accent-serif">{t.sentAccent}</em>
+          </h1>
+          <p className="tk-arrival__line tk-arrival__up">{t.sentLine}</p>
+        </header>
+      ) : (
+        <header className="tk-head">
+          <span className="tk-eyebrow">{t.eyebrow}</span>
+          <h1 className="tk-title">
+            {t.titleLead} <em className="mz-accent-serif">{t.titleAccent}</em>
+          </h1>
+        </header>
+      )}
+
+      <div className="tk-layout">
+        <TicketCard
+          className="tk-ticket"
+          data-status={booking.status}
+          tone={tone}
+          media={
+            <div className="tk-ticket__photo">
+              <Image
+                src="/photos/lounge.jpg"
+                alt={t.photoAlt}
+                width={1050}
+                height={1400}
+                sizes="(min-width: 900px) 520px, 100vw"
+                quality={70}
+                priority
+                className="tk-ticket__img"
+              />
+              <div className="tk-ticket__fade" aria-hidden="true" />
+              {booking.status !== "cancelled" ? (
+                <span className="tk-ticket__jelly" aria-hidden="true">
+                  <Jellyfish size={46} />
+                </span>
+              ) : null}
+              <span className="tk-badge" role="status">
+                <span className="tk-badge__dot" aria-hidden="true" />
+                {label}
               </span>
-              <span className="mz-secondary">{t.guests(booking.guests)}</span>
             </div>
-            <div className="tk-ticket__tear" aria-hidden="true" />
-            <div className="tk-ticket__ref">
-              <span>{t.reference}</span>
-              <span className="tk-ticket__refvalue">{booking.reference}</span>
+          }
+          top={
+            <div className="tk-ticket__when">
+              <span className="tk-ticket__date">{when}</span>
+              <span className="tk-ticket__guests">
+                <GuestJellies count={booking.guests} max={6} size={18} />
+                <span>
+                  {t.guests(booking.guests)}
+                  {until ? ` · ${t.until(until)}` : null}
+                </span>
+              </span>
             </div>
-            {note ? <p className="tk-ticket__note">{note}</p> : null}
-            {cancelledNote ? (
-              <p className="tk-ticket__note tk-ticket__note--ok" role="status">
-                {t.cancelSent}
-              </p>
-            ) : null}
-          </div>
-        </article>
+          }
+          bottom={
+            <>
+              <div className="tk-ticket__ref">
+                <span>{t.reference}</span>
+                <span className="tk-ticket__refvalue">{booking.reference}</span>
+              </div>
+              {note ? <p className="tk-ticket__note">{note}</p> : null}
+              {cancelledNote ? (
+                <p className="tk-ticket__note tk-ticket__note--ok" role="status">
+                  {t.cancelSent}
+                </p>
+              ) : null}
+            </>
+          }
+        />
 
         <div className="tk-side">
           <ol className="tk-timeline" aria-label={t.timelineLabel}>
             {steps.map((s, i) => (
-              <li key={s.key} className="tk-step" data-done={s.done}>
+              <li key={s.key} className="tk-step" data-done={s.done} data-waiting={!s.done && pending ? true : undefined}>
                 <span className="tk-step__rail" aria-hidden="true">
                   <span className="tk-step__dot">{s.done ? <CheckIcon size={12} /> : null}</span>
                   {i < steps.length - 1 ? <span className="tk-step__line" /> : null}
@@ -280,9 +340,33 @@ function TicketBody({ locale, booking, now }: { locale: Locale; booking: MyBooki
           </div>
 
           {SHOW_CANCEL && open ? (
-            <button type="button" className="tk-cancel" onClick={() => setSheet(true)}>
-              {t.cancel}
-            </button>
+            askCancel ? (
+              <div className="tk-confirm" role="group" aria-label={t.cancelTitle}>
+                <p className="tk-confirm__ask">{t.cancelAsk(booking.reference)}</p>
+                {error ? (
+                  <p className="bk-alert" role="alert">
+                    {dict.errors[error]}
+                  </p>
+                ) : null}
+                <div className="tk-confirm__buttons">
+                  <button
+                    type="button"
+                    className="mz-btn mz-btn--secondary tk-confirm__keep"
+                    onClick={() => setAskCancel(false)}
+                    disabled={sending}
+                  >
+                    {t.keepIt}
+                  </button>
+                  <button type="button" className="mz-btn tk-confirm__yes" onClick={confirmCancel} disabled={sending}>
+                    {sending ? t.cancelling : error ? t.tryAgain : t.yesCancel}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button type="button" className="tk-cancel" onClick={() => setAskCancel(true)}>
+                {t.cancel}
+              </button>
+            )
           ) : null}
           {SHOW_ANOTHER && pending ? (
             <Link className="tk-another" href={`/${locale}/book`}>
@@ -291,37 +375,6 @@ function TicketBody({ locale, booking, now }: { locale: Locale; booking: MyBooki
           ) : null}
         </div>
       </div>
-
-      <BottomSheet
-        open={sheet}
-        onClose={() => (sending ? undefined : setSheet(false))}
-        label={t.cancelTitle}
-        title={t.cancelTitle}
-        closeLabel={t.closeSheet}
-      >
-        <div className="tk-cancelsheet">
-          <p className="mz-body">
-            <strong>
-              {formatDayShort(booking.date, locale)} · {booking.time}
-            </strong>{" "}
-            · {t.guests(booking.guests)} · {booking.reference}
-          </p>
-          <p className="mz-body mz-secondary">{t.cancelIntro}</p>
-          {error ? (
-            <p className="bk-alert" role="alert">
-              {dict.errors[error]}
-            </p>
-          ) : null}
-          <div className="tk-cancelsheet__buttons">
-            <button type="button" className="mz-btn mz-btn--lg tk-danger" onClick={confirmCancel} disabled={sending}>
-              {sending ? t.cancelling : error ? t.tryAgain : t.confirmCancel}
-            </button>
-            <Button variant="secondary" size="lg" onClick={() => setSheet(false)} disabled={sending}>
-              {t.keep}
-            </Button>
-          </div>
-        </div>
-      </BottomSheet>
     </main>
   );
 }

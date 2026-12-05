@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dayCards, eveningCards } from "@/lib/featured";
+import { dayCards, eveningCards, featuredSet } from "@/lib/featured";
 import { MENUS, pageCount, pageTitle } from "@/lib/menu/manifest";
 
 describe("evening cards", () => {
@@ -27,5 +27,16 @@ describe("day cards", () => {
   it("show the lowest real price where the design says 'from'", () => {
     expect(cards.find((c) => c.page === 2)?.from).toBe(200_000);
     expect(cards.find((c) => c.page === 6)?.from).toBe(150_000);
+  });
+});
+
+describe("featured switch", () => {
+  it("starts from the time of day", () => {
+    expect(featuredSet(null, "evening")).toBe("sig");
+    expect(featuredSet(null, "day")).toBe("brunch");
+  });
+  it("keeps the guest's choice whatever the time", () => {
+    expect(featuredSet("brunch", "evening")).toBe("brunch");
+    expect(featuredSet("sig", "day")).toBe("sig");
   });
 });

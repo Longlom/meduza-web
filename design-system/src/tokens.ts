@@ -47,6 +47,9 @@ export const tokens = {
     "danger": {
       "400": "#FF7A6B",
       "700": "#B3261E"
+    },
+    "violet": {
+      "300": "#B5A2F0"
     }
   },
   "theme": {
@@ -82,7 +85,11 @@ export const tokens = {
       "glass-bg": "rgba(10, 15, 30, 0.55)",
       "glass-border": "rgba(255, 255, 255, 0.14)",
       "scrim": "linear-gradient(180deg, rgba(5, 7, 14, 0) 40%, rgba(5, 7, 14, 0.88) 100%)",
-      "focus": "#7AD7F0"
+      "focus": "#7AD7F0",
+      "jelly-glow": "#7AD7F0",
+      "jelly-lantern": "#F0A860",
+      "jelly-pearl": "#F5F5F7",
+      "jelly-highlight": "#F5F5F7"
     },
     "pearl": {
       "bg": "#F5F3EF",
@@ -116,7 +123,11 @@ export const tokens = {
       "glass-bg": "rgba(245, 243, 239, 0.72)",
       "glass-border": "rgba(255, 255, 255, 0.5)",
       "scrim": "linear-gradient(180deg, rgba(5, 7, 14, 0) 40%, rgba(5, 7, 14, 0.80) 100%)",
-      "focus": "#0B6A88"
+      "focus": "#0B6A88",
+      "jelly-glow": "#0B6A88",
+      "jelly-lantern": "#8A4E12",
+      "jelly-pearl": "#3A3A3F",
+      "jelly-highlight": "#FFFFFF"
     }
   },
   "mood": {
@@ -159,6 +170,13 @@ export const tokens = {
       "tracking": "-0.035em",
       "weight": "600"
     },
+    "title-page": {
+      "size": "clamp(44px, 5.5vw, 76px)",
+      "size-lg": "clamp(44px, 6vw, 84px)",
+      "line": "1",
+      "tracking": "-0.04em",
+      "weight": "600"
+    },
     "title-2-m": {
       "size": "28px",
       "line": "1.1",
@@ -185,6 +203,7 @@ export const tokens = {
     },
     "headline": {
       "size": "17px",
+      "size-lg": "18px",
       "line": "1.47",
       "tracking": "0",
       "weight": "600"
@@ -213,11 +232,44 @@ export const tokens = {
       "tracking": "0",
       "weight": "500"
     },
+    "micro": {
+      "size": "11px",
+      "line": "1.3",
+      "tracking": "0",
+      "weight": "500"
+    },
     "eyebrow": {
       "size": "13px",
       "line": "1.2",
       "tracking": "0.08em",
       "weight": "600"
+    },
+    "watermark": {
+      "size": "96px",
+      "size-lg": "clamp(120px, 20vw, 300px)",
+      "line": "1",
+      "tracking": "0.06em",
+      "weight": "700"
+    },
+    "serif-title-m": {
+      "size": "42px",
+      "line": "1",
+      "tracking": "-0.01em",
+      "weight": "400"
+    },
+    "wordmark": {
+      "size": "84px",
+      "size-lg": "clamp(90px, 17vw, 260px)",
+      "line": "1",
+      "tracking": "0.04em",
+      "weight": "700"
+    },
+    "numeral": {
+      "size": "54px",
+      "size-lg": "88px",
+      "line": "1",
+      "tracking": "0",
+      "weight": "700"
     }
   },
   "space": {
@@ -243,6 +295,8 @@ export const tokens = {
     "lg": "22px",
     "xl": "28px",
     "2xl": "32px",
+    "3xl": "40px",
+    "page": "12px",
     "pill": "999px"
   },
   "size": {
@@ -250,13 +304,34 @@ export const tokens = {
     "control-md": "52px",
     "control-lg": "56px",
     "content-max": "1240px",
-    "page-max": "1440px"
+    "page-max": "1440px",
+    "jelly-btn": "64px",
+    "jelly-btn-lg": "84px",
+    "jelly-glyph": "24px"
   },
   "shadow": {
     "e1": "0 8px 24px rgba(0, 0, 0, 0.45)",
     "e2": "0 24px 64px rgba(0, 0, 0, 0.6)",
     "glow": "0 0 40px var(--mz-accent-glow)",
-    "segment": "0 2px 10px rgba(0, 0, 0, 0.35)"
+    "segment": "0 2px 10px rgba(0, 0, 0, 0.35)",
+    "jelly-blur-glyph": "4px",
+    "jelly-blur": "8px",
+    "jelly-blur-lg": "10px",
+    "pill-glow-blur": "18px",
+    "speck-blur": "8px",
+    "page-glow": "0 30px 70px -18px",
+    "page-glow-lg": "0 40px 80px -24px",
+    "dot-glow": "0 0 10px",
+    "dot-glow-lg": "0 0 12px",
+    "dot-glow-tight": "0 0 2px",
+    "thumb-glow": "0 0 14px",
+    "title-glow": "0 0 30px",
+    "cta-breath": "0 0 28px",
+    "cta-breath-lg": "0 0 52px",
+    "cover-glow": "0 0 40px -6px",
+    "pick-glow": "0 0 24px -2px",
+    "field-ring": "0 0 0 4px",
+    "ticket-glow": "0 0 44px -12px"
   },
   "blur": {
     "glass": "blur(24px) saturate(180%)",
@@ -267,7 +342,42 @@ export const tokens = {
     "tide-ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
     "drift-duration": "700ms",
     "drift-ease": "cubic-bezier(0.16, 1, 0.3, 1)",
-    "pulse-duration": "4s"
+    "pulse-duration": "4s",
+    "pulse": "2.8s",
+    "pulse-glyph": "3.4s",
+    "pulse-fast": "1.1s",
+    "swim": "520ms",
+    "page-turn": "620ms",
+    "page-turn-lg": "680ms",
+    "stagger": "35ms",
+    "stagger-lg": "60ms",
+    "sheen": "1100ms",
+    "breath": "7s",
+    "glide": "560ms",
+    "title-fade": "520ms",
+    "ken": "22s",
+    "ken-lg": "24s",
+    "drift-a": "16s",
+    "drift-b": "20s",
+    "drift-c": "24s",
+    "letter": "1100ms",
+    "letter-lg": "1300ms",
+    "rise": "800ms",
+    "breath-cta": "3.6s",
+    "sheen-loop": "4.5s",
+    "sheen-delay": "2.4s",
+    "marquee": "30s",
+    "marquee-lg": "40s",
+    "bob": "6s",
+    "bob-fast": "4s",
+    "zoom": "1200ms",
+    "swim-glide": "800ms",
+    "pop": "420ms",
+    "surface": "1400ms",
+    "ring": "2.8s",
+    "sonar": "3s",
+    "grow": "1600ms",
+    "row-in": "480ms"
   },
   "breakpoint": {
     "phone": "760px",

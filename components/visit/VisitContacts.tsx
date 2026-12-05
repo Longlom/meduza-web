@@ -11,13 +11,13 @@ const ROWS = [
 ] as const satisfies readonly { kind: ContactKind; mark: string }[];
 
 /**
- * "Talk to the hostess": four rows. A row is a link only when its value is confirmed; a placeholder
+ * "Talk to Meduza": four rows. A row is a link only when its value is confirmed; a placeholder
  * row is plain text showing the bracketed marker (never a dead link).
  */
 export function VisitContacts({ locale, venue = VENUE }: { locale: Locale; venue?: VenueRecord }) {
   const t = getDict(locale).visit;
   return (
-    <section className="vs-block" aria-labelledby="vs-contact">
+    <section className="vs-block vs-rise" style={{ ["--_i" as string]: 3 }} aria-labelledby="vs-contact">
       <h2 id="vs-contact" className="vs-h2">{t.contactTitle}</h2>
       <ul className="mz-card mz-card--flush vs-list">
         {ROWS.filter((r) => r.kind !== "telegram" || telegramAvailable(venue)).map(({ kind, mark }) => {

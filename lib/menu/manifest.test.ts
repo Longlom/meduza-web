@@ -5,6 +5,7 @@ import {
   MENUS,
   MENU_IDS,
   clampPage,
+  menuMood,
   ogImage,
   pageAlt,
   pageCount,
@@ -13,6 +14,12 @@ import {
 } from "@/lib/menu/manifest";
 
 describe("menu manifest", () => {
+  it("gives cocktails the Glow mood and brunch and dinner Lantern", () => {
+    expect(menuMood("cocktails")).toBe("glow");
+    expect(menuMood("brunch")).toBe("lantern");
+    expect(menuMood("dinner")).toBe("lantern");
+  });
+
   it("has 7, 12 and 14 pages", () => {
     expect(pageCount("brunch")).toBe(7);
     expect(pageCount("cocktails")).toBe(12);
