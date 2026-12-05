@@ -3,7 +3,7 @@ import { SparkIcon } from '../icons';
 import { cx } from '../utils';
 
 export interface MarqueeProps {
-  /** Words to loop; every second word is drawn as an outline. */
+  /** Words to loop; every second word is drawn as a glass gradient. */
   items: string[];
   size?: 'md' | 'lg';
   className?: string;

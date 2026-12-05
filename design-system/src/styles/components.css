@@ -673,7 +673,14 @@ textarea.mz-field__control { padding-block: 14px; resize: vertical; min-height: 
   animation: mz-marquee var(--mz-motion-marquee) linear infinite;
 }
 .mz-marquee__word { color: var(--mz-text); }
-.mz-marquee__word--outline { color: transparent; -webkit-text-stroke: 1px var(--mz-text-secondary); }
+/* The "outline" word is a filled glass gradient, like the hero MEDUZA: text-stroke traces every internal
+   contour of the variable font, so strokes cross inside A, K and others. */
+.mz-marquee__word--outline {
+  color: transparent;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mz-color-glow-300) 85%, transparent) 0%, color-mix(in srgb, var(--mz-color-glow-400) 35%, transparent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
 .mz-marquee__spark { flex: none; color: var(--mz-accent-text); }
 .mz-marquee--lg { padding-block: 22px; }
 .mz-marquee--lg .mz-marquee__track {
@@ -717,8 +724,9 @@ textarea.mz-field__control { padding-block: 14px; resize: vertical; min-height: 
   background: linear-gradient(90deg, color-mix(in srgb, var(--mz-accent) 20%, transparent), var(--mz-accent));
   box-shadow: var(--mz-shadow-dot-glow) color-mix(in srgb, var(--mz-accent) 60%, transparent);
 }
-.mz-swimmer__glyph { position: absolute; top: 0; left: calc(var(--_v) * 100% - 11px); width: 22px; height: 22px; color: var(--mz-accent); }
-.mz-swimmer__glyph .mz-jelly-glyph { transform: rotate(90deg); }
+/* Flex-centred with no line box, so the glyph sits on the line whatever the font metrics (iOS sat it low). */
+.mz-swimmer__glyph { position: absolute; top: 0; left: calc(var(--_v) * 100% - 11px); width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; line-height: 0; color: var(--mz-accent); }
+.mz-swimmer__glyph .mz-jelly-glyph { display: block; transform: rotate(90deg); }
 @media (prefers-reduced-motion: no-preference) {
   .mz-swimmer__fill { transition: width var(--mz-motion-swim-glide) var(--mz-motion-drift-ease); }
   .mz-swimmer__glyph { transition: left var(--mz-motion-swim-glide) var(--mz-motion-drift-ease); }
