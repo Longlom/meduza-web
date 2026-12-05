@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meduza — Menu (elite)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;background:#05070E;-webkit-font-smoothing:antialiased}
+a{color:#7AD7F0}a:hover{color:#B5E9F7}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (max-width: 760px){.nav-links{display:none !important}}
+
+@keyframes mzRise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-900px) scale(1);opacity:0}}
+@keyframes mzBreath{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:.9;transform:scale(1.05)}}
+@keyframes mzUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes mzInR0{from{opacity:0;transform:translateX(50px) rotateY(-12deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes mzInR1{from{opacity:0;transform:translateX(50px) rotateY(-12deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes mzInL0{from{opacity:0;transform:translateX(-50px) rotateY(12deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes mzInL1{from{opacity:0;transform:translateX(-50px) rotateY(12deg) scale(.97)}to{opacity:1;transform:none}}
+@keyframes mzFade0{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mzFade1{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes mzShimmer0{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes mzShimmer1{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes mzPulse{0%,100%{transform:scale(1,1)}40%{transform:scale(1.08,.86)}70%{transform:scale(.97,1.04)}}
+@keyframes mzSway{0%,100%{transform:skewX(0deg) scaleY(1)}40%{transform:skewX(5deg) scaleY(1.1)}75%{transform:skewX(-5deg) scaleY(.96)}}
+@keyframes mzHalo{0%,100%{opacity:.35;transform:scale(.9)}40%{opacity:.8;transform:scale(1.08)}}
+
+.jf{position:relative;flex:none;width:84px;height:84px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--acc);display:grid;place-items:center}
+.jf .halo{position:absolute;inset:4px;border-radius:999px;background:radial-gradient(circle,var(--glow) 0%,transparent 68%);animation:mzHalo 2.8s ease-in-out infinite;pointer-events:none}
+.jf .rot,.jf .swim,.jf svg{display:block;width:70px;height:70px}
+.jf .swim{transition:transform 520ms cubic-bezier(.16,1,.3,1)}
+.jf svg{overflow:visible;filter:drop-shadow(0 0 10px var(--glow))}
+.jf .bell{transform-origin:24px 22px;animation:mzPulse 2.8s ease-in-out infinite}
+.jf .tent{transform-origin:24px 26px;animation:mzSway 2.8s ease-in-out infinite}
+.jf--next .bell,.jf--next .tent,.jf--next .halo{animation-delay:-1.3s}
+.jf:hover:not(:disabled) .swim{transform:translateY(-8px)}
+.jf:hover:not(:disabled) .bell,.jf:hover:not(:disabled) .tent,.jf:hover:not(:disabled) .halo{animation-duration:1.1s}
+.jf:active:not(:disabled) .swim{transform:translateY(-14px) scale(.92,1.08)}
+.jf:disabled{cursor:default;opacity:.25}
+.jf:disabled .swim{transform:translateY(6px)}
+.jf:disabled .bell,.jf:disabled .tent,.jf:disabled .halo{animation-play-state:paused}
+.glyph .bell{transform-origin:12px 11px;animation:mzPulse 3.2s ease-in-out infinite}
+.glyph .tent{transform-origin:12px 13px;animation:mzSway 3.2s ease-in-out infinite}
+.toc-row{transition:background 240ms cubic-bezier(.2,.8,.2,1)}
+.toc-row:hover{background:rgba(255,255,255,.05)!important}
+.toc-row img{transition:transform 420ms cubic-bezier(.16,1,.3,1)}
+.toc-row:hover img{transform:scale(1.06) rotate(-2deg)}
+.pg{transition:transform 600ms cubic-bezier(.16,1,.3,1)}
+.pg:hover{transform:translateY(-6px)}
+.navlink{position:relative}
+.navlink::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--acc);box-shadow:0 0 8px var(--acc);transform:scaleX(0);transition:transform 420ms cubic-bezier(.16,1,.3,1)}
+.navlink:hover::after,.navlink[aria-current="page"]::after{transform:scaleX(1)}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="--acc: {{accent}}; --glow: {{glow}}; position: relative; overflow: hidden; background: #05070E; color: #F5F5F7; font-family: Inter, -apple-system, 'SF Pro Text', system-ui, sans-serif; font-size: 17px; line-height: 1.47; min-height: 1360px">
+
+  <!-- tank light + watermark + plankton -->
+  <div aria-hidden="true" style="position: absolute; left: 10%; right: 10%; top: 200px; height: 900px; background: radial-gradient(ellipse at 55% 45%, {{glowSoft}} 0%, rgba(5,7,14,0) 60%); animation: mzBreath 8s ease-in-out infinite; pointer-events: none; transition: background 800ms"></div>
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(120px, 20vw, 300px); font-weight: 700; letter-spacing: 0.06em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(245,245,247,0.05); pointer-events: none; user-select: none">MEDUZA</div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden">
+    <span style="position: absolute; left: 6%; top: 1320px; width: 3px; height: 3px; border-radius: 999px; background: var(--acc); box-shadow: 0 0 8px var(--acc); animation: mzRise 18s linear infinite; animation-delay: -4s"></span>
+    <span style="position: absolute; left: 18%; top: 1280px; width: 2px; height: 2px; border-radius: 999px; background: #F5F5F7; box-shadow: 0 0 6px var(--acc); animation: mzRise 22s linear infinite; animation-delay: -11s"></span>
+    <span style="position: absolute; left: 44%; top: 1340px; width: 4px; height: 4px; border-radius: 999px; background: var(--acc); box-shadow: 0 0 10px var(--acc); animation: mzRise 20s linear infinite; animation-delay: -2s"></span>
+    <span style="position: absolute; left: 63%; top: 1300px; width: 2px; height: 2px; border-radius: 999px; background: var(--acc); box-shadow: 0 0 6px var(--acc); animation: mzRise 17s linear infinite; animation-delay: -8s"></span>
+    <span style="position: absolute; left: 81%; top: 1330px; width: 3px; height: 3px; border-radius: 999px; background: #F5F5F7; box-shadow: 0 0 8px var(--acc); animation: mzRise 24s linear infinite; animation-delay: -15s"></span>
+    <span style="position: absolute; left: 94%; top: 1290px; width: 2px; height: 2px; border-radius: 999px; background: var(--acc); box-shadow: 0 0 6px var(--acc); animation: mzRise 19s linear infinite; animation-delay: -6s"></span>
+  </div>
+
+  <!-- Nav -->
+  <div style="position: relative; z-index: 3; padding: 20px clamp(16px, 4vw, 48px) 0">
+    <nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 10px 0 22px; border-radius: 999px; background: rgba(19,26,46,0.7); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.10)">
+      <a href="desktop-home-elite.dc.html" aria-label="Meduza home" style="display: flex; align-items: center; gap: 10px; color: #F5F5F7; text-decoration: none">
+        <svg class="glyph" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="overflow: visible; filter: drop-shadow(0 0 6px var(--glow))"><g class="bell"><path d="M4.5 11a7.5 7.5 0 0 1 15 0c0 .8-.7 1.2-1.4.9-1-.4-1.6.4-2.5.1-.9-.3-1.5-.4-2.3 0-.8.3-1.7.3-2.5 0-.8-.4-1.4-.3-2.3 0-.9.3-1.5-.5-2.5-.1-.7.3-1.5-.1-1.5-.9Z"/></g><g class="tent"><path d="M8 13c-.8 2 .8 3.5 0 5.5M12 13.3v6.5M16 13c.8 2-.8 3.5 0 5.5"/></g></svg>
+        <span style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.34em">MEDUZA</span>
+      </a>
+      <div class="nav-links" style="display: flex; gap: 30px; font-size: 15px">
+        <a href="desktop-home-elite.dc.html" class="navlink" style="color: #F5F5F7; text-decoration: none">Meduza</a>
+        <a href="desktop-menu-elite.dc.html" class="navlink" aria-current="page" style="color: var(--acc); text-decoration: none; font-weight: 600">Menu</a>
+        <a href="desktop-booking-elite.dc.html" class="navlink" style="color: #F5F5F7; text-decoration: none">Book</a>
+        <a href="desktop-home-elite.dc.html#visit" class="navlink" style="color: #F5F5F7; text-decoration: none">Visit</a>
+      </div>
+      <a href="desktop-booking-elite.dc.html" style="height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 999px; background: #7AD7F0; color: #05070E; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 0 24px rgba(122,215,240,0.35)">Book a table</a>
+    </nav>
+  </div>
+
+  <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 48px) 80px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+    <!-- Title row -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; animation: mzUp 800ms cubic-bezier(.16,1,.3,1) both">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.3em; color: var(--acc); transition: color 600ms">MEDUZA · COCKTAILS &amp; CUISINE</span>
+        <h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(44px, 5.5vw, 76px); letter-spacing: -0.04em; line-height: 1">The <span style="display: inline-block; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--acc); text-shadow: 0 0 30px var(--glow); animation: {{titleAnim}} 560ms cubic-bezier(.16,1,.3,1) both">{{docWord}}</span> menu</h1>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+        <div role="tablist" aria-label="Meduza menus" style="position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; gap: 4px; border-radius: 999px; background: rgba(19,26,46,0.85); border: 1px solid rgba(255,255,255,0.08); width: min(400px, 100%)">
+          <span aria-hidden="true" style="position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3); border-radius: 999px; background: #F5F5F7; box-shadow: 0 0 20px var(--glow), 0 2px 10px rgba(0,0,0,0.35); transform: translateX(calc({{tabIdx}} * (100% + 4px))); transition: transform 560ms cubic-bezier(.16,1,.3,1), box-shadow 600ms"></span>
+          <sc-for list="{{docs}}" as="d" hint-placeholder-count="3">
+            <button type="button" role="tab" aria-selected="{{d.on}}" onClick="{{d.pick}}" style="position: relative; z-index: 1; height: 44px; border: 0; border-radius: 999px; font-size: 15px; font-weight: 600; background: transparent; color: {{d.fg}}; transition: color 400ms">{{d.label}}</button>
+          </sc-for>
+        </div>
+        <button type="button" aria-label="Share this Meduza menu" style="width: 52px; height: 52px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: #F5F5F7; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12"/></svg></button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+      <!-- Contents -->
+      <aside aria-label="Contents" style="flex: 1 1 260px; min-width: 0; background: rgba(11,16,32,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); border-radius: 28px; padding: 20px 12px; display: flex; flex-direction: column; gap: 4px; animation: mzUp 800ms cubic-bezier(.16,1,.3,1) both; animation-delay: 100ms">
+        <div style="padding: 0 10px 10px; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 17px; font-weight: 600">Contents</span><span style="font-size: 13px; color: #A7ABB8">{{docCount}}</span></div>
+        <sc-for list="{{toc}}" as="t" hint-placeholder-count="8">
+          <button type="button" class="toc-row" onClick="{{t.pick}}" aria-current="{{t.current}}" style="display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 10px; border: 0; border-radius: 14px; background: {{t.bg}}; color: {{t.fg}}; text-align: left; min-height: 44px; animation: mzUp 480ms cubic-bezier(.16,1,.3,1) both; animation-delay: {{t.delay}}">
+            <img src="{{t.src}}" alt="" width="36" height="50" loading="lazy" style="width: 36px; height: 50px; object-fit: cover; border-radius: 5px; box-shadow: {{t.shadow}}; border: {{t.border}}">
+            <span style="font-size: 15px; font-weight: {{t.weight}}">{{t.label}}</span>
+            <span style="font-size: 12px; color: #A7ABB8; font-variant-numeric: tabular-nums">{{t.num}}</span>
+          </button>
+        </sc-for>
+      </aside>
+
+      <!-- Reader -->
+      <main style="flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px; animation: mzUp 800ms cubic-bezier(.16,1,.3,1) both; animation-delay: 200ms">
+        <sc-if value="{{notZoomed}}" hint-placeholder-val="{{ true }}">
+          <div style="position: relative; border-radius: 28px; background: radial-gradient(120% 90% at 50% 0%, {{glowSoft}}, transparent 60%), rgba(11,16,32,0.8); border: 1px solid rgba(255,255,255,0.08); padding: clamp(20px, 3vw, 40px) clamp(12px, 2vw, 24px); display: flex; align-items: center; gap: 8px; transition: background 800ms">
+            <button type="button" class="jf jf--prev" aria-label="Previous pages" onClick="{{prev}}" disabled="{{atStart}}">
+              <span class="halo" aria-hidden="true"></span>
+              <span class="rot" aria-hidden="true" style="transform: rotate(-90deg)"><span class="swim">
+                <svg viewBox="0 0 48 48" fill="none" stroke="var(--acc)" stroke-linecap="round" stroke-linejoin="round">
+                  <defs><radialGradient id="djfgPrev" cx="50%" cy="30%" r="70%"><stop offset="0" style="stop-color: var(--acc); stop-opacity: 0.55"/><stop offset="1" style="stop-color: var(--acc); stop-opacity: 0.06"/></radialGradient></defs>
+                  <g class="tent" stroke-width="1.2"><path d="M15 26c-1.6 4 1.6 7 0 11s1.2 6 0 8"/><path d="M20.5 26.6c-1 4.6 1.6 8 .6 12.6"/><path d="M27.5 26.6c1 4.6-1.6 8-.6 12.6"/><path d="M33 26c1.6 4-1.6 7 0 11s-1.2 6 0 8"/><path d="M23 26.5c-.6 3.4 1.2 5.6 0 9" stroke-width="2.2" opacity="0.7"/><path d="M25 26.5c.6 3.4-1.2 5.6 0 9" stroke-width="2.2" opacity="0.7"/></g>
+                  <g class="bell"><path d="M9 22C9 12.6 15.7 6 24 6s15 6.6 15 16c0 1.6-1.3 2.4-2.8 1.8-1.9-.8-3.2.9-5 .3-1.7-.6-3-.9-4.6-.2-1.6.7-3.4.7-5 0-1.6-.7-2.9-.4-4.6.2-1.8.6-3.1-1.1-5-.3C10.3 24.4 9 23.6 9 22Z" fill="url(#djfgPrev)" stroke-width="1.4"/><path d="M14.5 18.5c1.2-4.6 4.8-7.6 9.5-7.6" stroke="#F5F5F7" stroke-width="1.1" opacity="0.55"/><path d="M19.5 20.5 24 16l4.5 4.5" stroke="#F5F5F7" stroke-width="1.9"/></g>
+                </svg>
+              </span></span>
+            </button>
+            <div style="flex: 1; min-width: 0; display: flex; justify-content: center; gap: 4px; perspective: 1600px; animation: {{turnAnim}} 680ms cubic-bezier(.16,1,.3,1) both">
+              <sc-for list="{{spread}}" as="p" hint-placeholder-count="2">
+                <button type="button" class="pg" onClick="{{p.zoom}}" aria-label="Zoom into {{p.alt}}" style="position: relative; padding: 0; border: 0; background: transparent; cursor: zoom-in; flex: 0 1 340px; min-width: 0">
+                  <img src="{{p.src}}" alt="{{p.alt}}" width="340" height="481" style="display: block; width: 100%; height: auto; aspect-ratio: 595 / 842; object-fit: cover; border-radius: {{p.radius}}; box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 40px 80px -24px {{glow}}, 0 30px 70px rgba(0,0,0,0.6); transition: box-shadow 800ms">
+                  <span aria-hidden="true" style="position: absolute; inset: 0; border-radius: {{p.radius}}; background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0) 60%); background-size: 200% 100%; animation: {{shineAnim}} 1200ms cubic-bezier(.16,1,.3,1) 1 both; pointer-events: none"></span>
+                </button>
+              </sc-for>
+            </div>
+            <button type="button" class="jf jf--next" aria-label="Next pages" onClick="{{next}}" disabled="{{atEnd}}">
+              <span class="halo" aria-hidden="true"></span>
+              <span class="rot" aria-hidden="true" style="transform: rotate(90deg)"><span class="swim">
+                <svg viewBox="0 0 48 48" fill="none" stroke="var(--acc)" stroke-linecap="round" stroke-linejoin="round">
+                  <defs><radialGradient id="djfgNext" cx="50%" cy="30%" r="70%"><stop offset="0" style="stop-color: var(--acc); stop-opacity: 0.55"/><stop offset="1" style="stop-color: var(--acc); stop-opacity: 0.06"/></radialGradient></defs>
+                  <g class="tent" stroke-width="1.2"><path d="M15 26c-1.6 4 1.6 7 0 11s1.2 6 0 8"/><path d="M20.5 26.6c-1 4.6 1.6 8 .6 12.6"/><path d="M27.5 26.6c1 4.6-1.6 8-.6 12.6"/><path d="M33 26c1.6 4-1.6 7 0 11s-1.2 6 0 8"/><path d="M23 26.5c-.6 3.4 1.2 5.6 0 9" stroke-width="2.2" opacity="0.7"/><path d="M25 26.5c.6 3.4-1.2 5.6 0 9" stroke-width="2.2" opacity="0.7"/></g>
+                  <g class="bell"><path d="M9 22C9 12.6 15.7 6 24 6s15 6.6 15 16c0 1.6-1.3 2.4-2.8 1.8-1.9-.8-3.2.9-5 .3-1.7-.6-3-.9-4.6-.2-1.6.7-3.4.7-5 0-1.6-.7-2.9-.4-4.6.2-1.8.6-3.1-1.1-5-.3C10.3 24.4 9 23.6 9 22Z" fill="url(#djfgNext)" stroke-width="1.4"/><path d="M14.5 18.5c1.2-4.6 4.8-7.6 9.5-7.6" stroke="#F5F5F7" stroke-width="1.1" opacity="0.55"/><path d="M19.5 20.5 24 16l4.5 4.5" stroke="#F5F5F7" stroke-width="1.9"/></g>
+                </svg>
+              </span></span>
+            </button>
+          </div>
+          <div aria-live="polite" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+            <span style="font-size: 18px; font-weight: 600; animation: {{titleAnim}} 520ms cubic-bezier(.16,1,.3,1) both">{{spreadName}}</span>
+            <span style="display: flex; align-items: center; gap: 12px; width: min(420px, 100%)">
+              <span style="font-size: 13px; color: #A7ABB8; font-variant-numeric: tabular-nums; min-width: 22px; text-align: right">{{firstNum}}</span>
+              <span aria-hidden="true" style="position: relative; flex: 1; height: 2px; border-radius: 999px; background: rgba(255,255,255,0.12)">
+                <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{pct}}%; border-radius: 999px; background: var(--acc); opacity: 0.6; transition: width 680ms cubic-bezier(.16,1,.3,1)"></span>
+                <span style="position: absolute; top: -4px; left: calc({{pct}}% - 5px); width: 10px; height: 10px; border-radius: 999px; background: #F5F5F7; box-shadow: 0 0 12px var(--acc); transition: left 680ms cubic-bezier(.16,1,.3,1)"></span>
+              </span>
+              <span style="font-size: 13px; color: #A7ABB8; font-variant-numeric: tabular-nums; min-width: 22px">{{totalNum}}</span>
+            </span>
+            <span style="font-size: 13px; color: #A7ABB8">Use ← → keys or the jellyfish to turn pages · click a page to zoom</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{zoomed}}" hint-placeholder-val="{{ false }}">
+          <div style="position: relative; border-radius: 28px; background: #0B1020; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; animation: mzUp 420ms cubic-bezier(.16,1,.3,1) both">
+            <div style="max-height: 860px; overflow: auto">
+              <img src="{{zoomSrc}}" alt="{{zoomAlt}}" style="display: block; width: 100%">
+            </div>
+            <button type="button" onClick="{{unzoom}}" style="position: absolute; top: 16px; right: 16px; height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: rgba(10,15,30,0.7); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #F5F5F7; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Back to spread</button>
+          </div>
+        </sc-if>
+      </main>
+    </div>
+
+    <p style="margin: 0; font-size: 13px; color: #A7ABB8">Food prices include 8% VAT · drinks and hookah 10% VAT. A text version of the Meduza menu is included on this page for search engines and screen readers.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startMenu":{"editor":"enum","options":["brunch","cocktail","dinner"],"default":"cocktail"},"$preview":{"width":1440,"height":1360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { doc: null, spread: 1, zoom: null, dir: 'R', tick: 0 }; }
+  renderVals() {
+    const DOCS = {
+      brunch: { label: 'Brunch', word: 'brunch', title: 'Brunch menu', mood: 'lantern', pages: [
+        ['../assets/menu-pages/brunch-01.jpg', 'Cover'], ['../assets/menu-pages/brunch-02.jpg', 'Pasta Club'], ['../assets/menu-pages/brunch-03.jpg', 'Pasta Club, continued'],
+        ['../assets/menu-pages/brunch-04.jpg', 'Vietnamese brunch'], ['../assets/menu-pages/brunch-05.jpg', 'Classic brunch'], ['../assets/menu-pages/brunch-06.jpg', 'Toasts and benedict'],
+        ['../assets/menu-pages/brunch-07.jpg', 'Sweet dessert'] ] },
+      cocktail: { label: 'Cocktails', word: 'cocktail', title: 'Signature cocktails', mood: 'glow', pages: [
+        ['../assets/menu-pages/cocktails-01.jpg', 'Cover'], ['../assets/menu-pages/cocktails-02.jpg', 'Eyes of Meduza'], ['../assets/menu-pages/cocktails-03.jpg', 'Frozen Gaze'],
+        ['../assets/menu-pages/cocktails-04.jpg', 'The Siren Secret'], ['../assets/menu-pages/cocktails-05.jpg', 'Pearl Venom'], ['../assets/menu-pages/cocktails-06.jpg', 'Abyss Whisper'],
+        ['../assets/menu-pages/cocktails-07.jpg', 'Lush by Meduza'], ['../assets/menu-pages/cocktails-08.jpg', 'Neptune’s Kiss'], ['../assets/menu-pages/cocktails-09.jpg', 'The Oasis'],
+        ['../assets/menu-pages/cocktails-10.jpg', 'Eden Above'], ['../assets/menu-pages/cocktails-11.jpg', 'Coastal Bloom'], ['../assets/menu-pages/cocktails-12.jpg', 'Back cover'] ] },
+      dinner: { label: 'Dinner', word: 'dinner', title: 'Dinner menu', mood: 'lantern', pages: [
+        ['../assets/menu-pages/dinner-01.jpg', 'Cover'], ['../assets/menu-pages/dinner-02.jpg', 'Starters & snacks'], ['../assets/menu-pages/dinner-03.jpg', 'Starters & snacks, continued'],
+        ['../assets/menu-pages/dinner-04.jpg', 'Salads'], ['../assets/menu-pages/dinner-05.jpg', 'Salads, continued'], ['../assets/menu-pages/dinner-06.jpg', 'Mexican starters'],
+        ['../assets/menu-pages/dinner-07.jpg', 'Soup'], ['../assets/menu-pages/dinner-08.jpg', 'Pasta'], ['../assets/menu-pages/dinner-09.jpg', 'Pasta, continued'],
+        ['../assets/menu-pages/dinner-10.jpg', 'Main courses'], ['../assets/menu-pages/dinner-11.jpg', 'Main courses, continued'], ['../assets/menu-pages/dinner-12.jpg', 'Desserts'],
+        ['../assets/menu-pages/dinner-13.jpg', 'Seasonal fruit'], ['../assets/menu-pages/dinner-14.jpg', 'Back cover'] ] }
+    };
+    const MOODS = {
+      glow:    { accent: '#7AD7F0', glow: 'rgba(122,215,240,0.42)', soft: 'rgba(122,215,240,0.12)' },
+      lantern: { accent: '#F0A860', glow: 'rgba(240,168,96,0.42)',  soft: 'rgba(240,168,96,0.10)' }
+    };
+    const ORDER = ['brunch', 'cocktail', 'dinner'];
+    const s = this.state;
+    const docId = s.doc || this.props.startMenu || 'cocktail';
+    const doc = DOCS[docId];
+    const mood = MOODS[doc.mood];
+    const n = doc.pages.length;
+    const spreads = [[0]];
+    for (let k = 1; k < n; k += 2) spreads.push(k + 1 < n ? [k, k + 1] : [k]);
+    const si = Math.max(0, Math.min(s.spread, spreads.length - 1));
+    const cur = spreads[si];
+    const go = k => {
+      const t = Math.max(0, Math.min(spreads.length - 1, k));
+      if (t === si) return;
+      this.setState({ doc: docId, spread: t, zoom: null, dir: t > si ? 'R' : 'L', tick: s.tick + 1 });
+    };
+    const spreadOf = p => spreads.findIndex(sp => sp.indexOf(p) >= 0);
+    const alt = k => 'Meduza ' + doc.title + ', page ' + (k + 1) + ': ' + doc.pages[k][1];
+    const spread = cur.map((k, j) => ({
+      src: doc.pages[k][0], alt: alt(k),
+      radius: cur.length === 1 ? '12px' : (j === 0 ? '12px 2px 2px 12px' : '2px 12px 12px 2px'),
+      zoom: () => this.setState({ doc: docId, zoom: k })
+    }));
+    const docs = ORDER.map(id => {
+      const on = docId === id;
+      return { label: DOCS[id].label, on, fg: on ? '#05070E' : '#A7ABB8',
+        pick: () => { if (!on) this.setState({ doc: id, spread: 1, zoom: null, dir: ORDER.indexOf(id) > ORDER.indexOf(docId) ? 'R' : 'L', tick: s.tick + 1 }); } };
+    });
+    const toc = doc.pages.map((p, k) => {
+      const on = cur.indexOf(k) >= 0;
+      return { src: p[0], label: p[1], num: String(k + 1).padStart(2, '0'), current: on ? 'page' : 'false',
+        bg: on ? 'rgba(255,255,255,0.06)' : 'transparent', fg: on ? mood.accent : '#F5F5F7', weight: on ? 600 : 500,
+        shadow: on ? '0 0 14px ' + mood.glow : 'none', border: on ? '1.5px solid ' + mood.accent : '1px solid rgba(255,255,255,0.08)',
+        delay: (40 + k * 30) + 'ms', pick: () => go(spreadOf(k)) };
+    });
+    const names = cur.map(k => doc.pages[k][1]);
+    const flip = s.tick % 2;
+    const pad = v => String(v).padStart(2, '0');
+    return {
+      accent: mood.accent, glow: mood.glow, glowSoft: mood.soft,
+      docs, toc, spread, docCount: n + ' pages', docWord: doc.word, tabIdx: ORDER.indexOf(docId),
+      turnAnim: 'mzIn' + s.dir + flip, titleAnim: 'mzFade' + flip, shineAnim: 'mzShimmer' + flip,
+      spreadName: names.join(' · '),
+      firstNum: pad(cur[0] + 1), totalNum: pad(n),
+      pct: spreads.length > 1 ? Math.round(si / (spreads.length - 1) * 100) : 0,
+      notZoomed: s.zoom === null, zoomed: s.zoom !== null,
+      zoomSrc: s.zoom !== null ? doc.pages[s.zoom][0] : '', zoomAlt: s.zoom !== null ? alt(s.zoom) : '',
+      unzoom: () => this.setState({ zoom: null }),
+      atStart: si <= 0, atEnd: si >= spreads.length - 1,
+      prev: () => go(si - 1), next: () => go(si + 1)
+    };
+  }
+}
+</script>
+</body>
+</html>

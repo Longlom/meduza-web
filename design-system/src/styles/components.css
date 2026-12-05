@@ -453,3 +453,116 @@ textarea.mz-field__control { padding-block: 14px; resize: vertical; min-height: 
   .mz-sheet[open] .mz-sheet__panel { animation-name: mz-sheet-in; }
   .mz-sheet__grab { display: none; }
 }
+
+/* ---------- Jellyfish (Jellyfish, JellyGlyph, JellyfishButton) ----------
+   --mz-jelly is the one colour: the current accent by default (follows data-mood), or a tone.
+   Halo, glow and bell fill are mixed from it, so there are no colour literals here. */
+@keyframes mz-jelly-pulse { 0%, 100% { transform: scale(1, 1); } 40% { transform: scale(1.08, 0.86); } 70% { transform: scale(0.97, 1.04); } }
+@keyframes mz-jelly-sway { 0%, 100% { transform: skewX(0deg) scaleY(1); } 40% { transform: skewX(5deg) scaleY(1.1); } 75% { transform: skewX(-5deg) scaleY(0.96); } }
+@keyframes mz-jelly-halo { 0%, 100% { opacity: 0.35; transform: scale(0.9); } 40% { opacity: 0.8; transform: scale(1.08); } }
+
+.mz-jelly,
+.mz-jelly-glyph,
+.mz-jelly-btn {
+  --mz-jelly: var(--mz-accent);
+  --mz-jelly-halo: color-mix(in srgb, var(--mz-jelly) var(--mz-jelly-halo-mix, 42%), transparent);
+  --mz-jelly-base: var(--mz-motion-pulse);
+  --mz-jelly-duration: calc(var(--mz-jelly-base) / var(--mz-jelly-speed, 1));
+}
+[data-theme="pearl"] .mz-jelly,
+[data-theme="pearl"] .mz-jelly-glyph,
+[data-theme="pearl"] .mz-jelly-btn { --mz-jelly-halo-mix: 24%; }
+.mz-jelly--glow { --mz-jelly: var(--mz-jelly-glow); }
+.mz-jelly--lantern { --mz-jelly: var(--mz-jelly-lantern); }
+.mz-jelly--pearl { --mz-jelly: var(--mz-jelly-pearl); }
+
+.mz-jelly { display: block; overflow: visible; stroke: var(--mz-jelly); filter: drop-shadow(0 0 var(--mz-shadow-jelly-blur) var(--mz-jelly-halo)); }
+.mz-jelly .mz-jelly__hl { stroke: var(--mz-jelly-highlight); }
+.mz-jelly .mz-jelly__bell { transform-origin: 24px 22px; animation: mz-jelly-pulse var(--mz-jelly-duration) ease-in-out infinite; }
+.mz-jelly .mz-jelly__tent { transform-origin: 24px 26px; animation: mz-jelly-sway var(--mz-jelly-duration) ease-in-out infinite; }
+
+/* Glyph: currentColor unless toned, slower pulse. */
+.mz-jelly-glyph { --mz-jelly: currentColor; --mz-jelly-base: var(--mz-motion-pulse-glyph); display: inline-block; flex: none; overflow: visible; stroke: var(--mz-jelly); vertical-align: middle; }
+.mz-jelly-glyph.mz-jelly--glow { --mz-jelly: var(--mz-jelly-glow); }
+.mz-jelly-glyph.mz-jelly--lantern { --mz-jelly: var(--mz-jelly-lantern); }
+.mz-jelly-glyph.mz-jelly--pearl { --mz-jelly: var(--mz-jelly-pearl); }
+.mz-jelly-glyph--filled .mz-jelly__bell { fill: color-mix(in srgb, var(--mz-jelly) 18%, transparent); }
+.mz-jelly-glyph--glow { filter: drop-shadow(0 0 var(--mz-shadow-jelly-blur-glyph) var(--mz-jelly-halo)); }
+.mz-jelly-glyph .mz-jelly__bell { transform-origin: 12px 11px; animation: mz-jelly-pulse var(--mz-jelly-duration) ease-in-out infinite; }
+.mz-jelly-glyph .mz-jelly__tent { transform-origin: 12px 13px; animation: mz-jelly-sway var(--mz-jelly-duration) ease-in-out infinite; }
+
+.mz-jelly--paused .mz-jelly__bell,
+.mz-jelly--paused .mz-jelly__tent { animation: none; }
+
+/* Page-turn button. Inside the rotated frame "forward" is -Y, so the jellyfish swims bell-first. */
+.mz-jelly-btn {
+  --_size: var(--mz-size-jelly-btn);
+  --_art: calc(var(--_size) * 0.84);
+  --_fwd: 6px;
+  --_dart: var(--mz-space-3);
+  --_sink: 5px;
+  --_halo-inset: 2px;
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--_size);
+  height: var(--_size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--mz-radius-pill);
+  background: transparent;
+  color: var(--mz-jelly);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity var(--mz-motion-swim) var(--mz-motion-drift-ease);
+}
+.mz-jelly-btn--lg {
+  --_size: var(--mz-size-jelly-btn-lg);
+  --_art: calc(var(--_size) * 0.833);
+  --_fwd: var(--mz-space-2);
+  --_dart: 14px;
+  --_sink: 6px;
+  --_halo-inset: var(--mz-space-1);
+}
+.mz-jelly-btn:focus-visible { border-radius: var(--mz-radius-pill); }
+.mz-jelly-btn__halo {
+  position: absolute;
+  inset: var(--_halo-inset);
+  border-radius: var(--mz-radius-pill);
+  background: radial-gradient(circle, var(--mz-jelly-halo) 0%, transparent 68%);
+  opacity: 0.35;
+  transform: scale(0.9);
+  animation: mz-jelly-halo var(--mz-jelly-duration) ease-in-out infinite;
+  pointer-events: none;
+}
+.mz-jelly-btn__rot,
+.mz-jelly-btn__swim,
+.mz-jelly-btn .mz-jelly { display: block; width: var(--_art); height: var(--_art); }
+.mz-jelly-btn .mz-jelly { --mz-jelly: inherit; } /* keep the button's tone */
+.mz-jelly-btn--prev .mz-jelly-btn__rot { transform: rotate(-90deg); }
+.mz-jelly-btn--next .mz-jelly-btn__rot { transform: rotate(90deg); }
+.mz-jelly-btn__swim { transition: transform var(--mz-motion-swim) var(--mz-motion-drift-ease); }
+.mz-jelly-btn--lg .mz-jelly { filter: drop-shadow(0 0 var(--mz-shadow-jelly-blur-lg) var(--mz-jelly-halo)); }
+/* Offset the next button so a prev/next pair does not pulse in step. */
+.mz-jelly-btn--next .mz-jelly__bell,
+.mz-jelly-btn--next .mz-jelly__tent,
+.mz-jelly-btn--next .mz-jelly-btn__halo { animation-delay: calc(var(--mz-jelly-duration) * -0.46); }
+@media (hover: hover) {
+  .mz-jelly-btn:hover:not(:disabled) .mz-jelly-btn__swim { transform: translateY(calc(var(--_fwd) * -1)); }
+  .mz-jelly-btn:hover:not(:disabled) .mz-jelly__bell,
+  .mz-jelly-btn:hover:not(:disabled) .mz-jelly__tent,
+  .mz-jelly-btn:hover:not(:disabled) .mz-jelly-btn__halo { animation-duration: var(--mz-motion-pulse-fast); }
+}
+.mz-jelly-btn:active:not(:disabled) .mz-jelly-btn__swim { transform: translateY(calc(var(--_dart) * -1)) scale(0.92, 1.08); }
+.mz-jelly-btn:disabled { opacity: 0.28; cursor: default; }
+.mz-jelly-btn:disabled .mz-jelly-btn__swim { transform: translateY(var(--_sink)); }
+.mz-jelly-btn:disabled .mz-jelly__bell,
+.mz-jelly-btn:disabled .mz-jelly__tent,
+.mz-jelly-btn:disabled .mz-jelly-btn__halo { animation: none; }
+
+/* Reduced motion: a hard stop, not just a shorter loop. State stays visible through opacity and focus. */
+@media (prefers-reduced-motion: reduce) {
+  .mz-jelly *, .mz-jelly-glyph *, .mz-jelly-btn, .mz-jelly-btn * { animation: none !important; transition: none !important; }
+  .mz-jelly-btn .mz-jelly-btn__swim { transform: none !important; }
+}

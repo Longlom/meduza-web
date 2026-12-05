@@ -82,7 +82,11 @@ export const tokens = {
       "glass-bg": "rgba(10, 15, 30, 0.55)",
       "glass-border": "rgba(255, 255, 255, 0.14)",
       "scrim": "linear-gradient(180deg, rgba(5, 7, 14, 0) 40%, rgba(5, 7, 14, 0.88) 100%)",
-      "focus": "#7AD7F0"
+      "focus": "#7AD7F0",
+      "jelly-glow": "#7AD7F0",
+      "jelly-lantern": "#F0A860",
+      "jelly-pearl": "#F5F5F7",
+      "jelly-highlight": "#F5F5F7"
     },
     "pearl": {
       "bg": "#F5F3EF",
@@ -116,7 +120,11 @@ export const tokens = {
       "glass-bg": "rgba(245, 243, 239, 0.72)",
       "glass-border": "rgba(255, 255, 255, 0.5)",
       "scrim": "linear-gradient(180deg, rgba(5, 7, 14, 0) 40%, rgba(5, 7, 14, 0.80) 100%)",
-      "focus": "#0B6A88"
+      "focus": "#0B6A88",
+      "jelly-glow": "#0B6A88",
+      "jelly-lantern": "#8A4E12",
+      "jelly-pearl": "#3A3A3F",
+      "jelly-highlight": "#FFFFFF"
     }
   },
   "mood": {
@@ -250,13 +258,19 @@ export const tokens = {
     "control-md": "52px",
     "control-lg": "56px",
     "content-max": "1240px",
-    "page-max": "1440px"
+    "page-max": "1440px",
+    "jelly-btn": "64px",
+    "jelly-btn-lg": "84px",
+    "jelly-glyph": "24px"
   },
   "shadow": {
     "e1": "0 8px 24px rgba(0, 0, 0, 0.45)",
     "e2": "0 24px 64px rgba(0, 0, 0, 0.6)",
     "glow": "0 0 40px var(--mz-accent-glow)",
-    "segment": "0 2px 10px rgba(0, 0, 0, 0.35)"
+    "segment": "0 2px 10px rgba(0, 0, 0, 0.35)",
+    "jelly-blur-glyph": "4px",
+    "jelly-blur": "8px",
+    "jelly-blur-lg": "10px"
   },
   "blur": {
     "glass": "blur(24px) saturate(180%)",
@@ -267,7 +281,15 @@ export const tokens = {
     "tide-ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
     "drift-duration": "700ms",
     "drift-ease": "cubic-bezier(0.16, 1, 0.3, 1)",
-    "pulse-duration": "4s"
+    "pulse-duration": "4s",
+    "pulse": "2.8s",
+    "pulse-glyph": "3.4s",
+    "pulse-fast": "1.1s",
+    "swim": "520ms",
+    "page-turn": "620ms",
+    "page-turn-lg": "680ms",
+    "stagger": "35ms",
+    "stagger-lg": "60ms"
   },
   "breakpoint": {
     "phone": "760px",

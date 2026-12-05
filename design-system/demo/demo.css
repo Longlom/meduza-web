@@ -14,3 +14,7 @@
 .sg-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,14,.55) 0%, rgba(5,7,14,.1) 30%, rgba(5,7,14,.4) 65%, var(--mz-color-abyss-1000) 100%); }
 .sg-hero > * { position: relative; z-index: 1; }
 .sg-phone { width: 390px; max-width: 100%; border-radius: 44px; padding: 20px; background: var(--mz-bg); box-shadow: 0 0 0 10px var(--mz-surface-raised); }
+.sg-jelly-row { --mz-gap: var(--mz-space-5); align-items: flex-end; }
+.sg-jelly-logo { display: inline-flex; align-items: center; gap: var(--mz-space-2); min-height: var(--mz-size-control-sm); color: var(--mz-text); text-decoration: none; font-family: var(--mz-font-display); font-size: var(--mz-type-footnote-size); font-weight: 600; letter-spacing: 0.34em; }
+.sg-jelly-reader { display: flex; align-items: center; justify-content: space-between; gap: var(--mz-space-1); max-width: 366px; }
+.sg-jelly-reader__label { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--mz-space-1); }

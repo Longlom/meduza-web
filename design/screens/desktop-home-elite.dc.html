@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meduza — Home (elite)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;background:#05070E;-webkit-font-smoothing:antialiased}
+a{color:#7AD7F0}a:hover{color:#B5E9F7}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #7AD7F0;outline-offset:3px}
+@media (max-width: 760px){.nav-links{display:none !important}}
+
+@keyframes mzKen{0%{transform:scale(1.04)}100%{transform:scale(1.14) translate(-1.5%,-2%)}}
+@keyframes mzRise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-760px) scale(1);opacity:0}}
+@keyframes mzLetter{from{opacity:0;transform:translateY(60px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes mzUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes mzDriftA{0%,100%{transform:translate(0,50px)}50%{transform:translate(24px,-40px)}}
+@keyframes mzDriftB{0%,100%{transform:translate(0,-20px)}50%{transform:translate(-30px,50px)}}
+@keyframes mzPulse{0%,100%{transform:scale(1,1)}40%{transform:scale(1.08,.86)}70%{transform:scale(.97,1.04)}}
+@keyframes mzSway{0%,100%{transform:skewX(0deg) scaleY(1)}40%{transform:skewX(5deg) scaleY(1.1)}75%{transform:skewX(-5deg) scaleY(.96)}}
+@keyframes mzSweep{0%,60%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(260%) skewX(-20deg)}}
+@keyframes mzLive{0%{box-shadow:0 0 0 0 rgba(127,212,155,.6)}100%{box-shadow:0 0 0 10px rgba(127,212,155,0)}}
+@keyframes mzMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes mzBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes mzSonar{0%{transform:translate(-50%,-50%) scale(.3);opacity:.8}100%{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
+@keyframes mzScroll{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@keyframes mzFade0{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes mzFade1{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+
+.jelly .bell{transform-origin:24px 22px;animation:mzPulse 3.2s ease-in-out infinite}
+.jelly .tent{transform-origin:24px 26px;animation:mzSway 3.2s ease-in-out infinite}
+.jelly--slow .bell,.jelly--slow .tent{animation-duration:4.6s;animation-delay:-1.4s}
+.glyph .bell{transform-origin:12px 11px;animation:mzPulse 3.2s ease-in-out infinite}
+.glyph .tent{transform-origin:12px 13px;animation:mzSway 3.2s ease-in-out infinite}
+.navlink{position:relative;transition:color 240ms}
+.navlink::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:#7AD7F0;box-shadow:0 0 8px #7AD7F0;transform:scaleX(0);transition:transform 420ms cubic-bezier(.16,1,.3,1)}
+.navlink:hover::after,.navlink[aria-current="page"]::after{transform:scaleX(1)}
+.btn{transition:transform 240ms cubic-bezier(.2,.8,.2,1),box-shadow 400ms,background 300ms}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.card .ph{transition:transform 600ms cubic-bezier(.16,1,.3,1),box-shadow 600ms cubic-bezier(.16,1,.3,1)}
+.card:hover .ph{transform:translateY(-10px) rotate(-1deg);box-shadow:0 30px 60px -14px var(--glow),0 20px 50px rgba(0,0,0,.5)}
+.exp .bg{transition:transform 1400ms cubic-bezier(.16,1,.3,1)}
+.exp:hover .bg{transform:scale(1.07)}
+.exp .more{transition:opacity 500ms cubic-bezier(.16,1,.3,1),transform 500ms cubic-bezier(.16,1,.3,1);opacity:.75;transform:translateY(6px)}
+.exp:hover .more{opacity:1;transform:none}
+.exp .go{transition:transform 420ms cubic-bezier(.16,1,.3,1),background 420ms}
+.exp:hover .go{transform:translateX(6px);background:rgba(255,255,255,.22)!important}
+.cover{transition:transform 600ms cubic-bezier(.16,1,.3,1)}
+.covers:hover .cover--a{transform:translateX(-30px) rotate(-10deg)}
+.covers:hover .cover--c{transform:translateX(30px) rotate(10deg)}
+.covers:hover .cover--b{transform:translateY(-14px)}
+.tile{overflow:hidden;position:relative}
+.tile img{transition:transform 1400ms cubic-bezier(.16,1,.3,1),filter 800ms}
+.tile:hover img{transform:scale(1.08)}
+.tile .cap{transition:opacity 500ms cubic-bezier(.16,1,.3,1),transform 500ms cubic-bezier(.16,1,.3,1);opacity:0;transform:translateY(10px)}
+.tile:hover .cap{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="background: #05070E; color: #F5F5F7; font-family: Inter, -apple-system, 'SF Pro Text', system-ui, sans-serif; font-size: 17px; line-height: 1.47; min-height: 4700px; overflow: hidden">
+
+  <!-- ═════ Hero ═════ -->
+  <header style="position: relative; min-height: 880px; display: flex; flex-direction: column; overflow: hidden">
+    <img src="../assets/photos/tank.jpg" alt="Meduza's jellyfish aquarium wall glowing in the dark" width="1440" height="880" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; animation: mzKen 24s ease-in-out infinite alternate">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,14,0.6) 0%, rgba(5,7,14,0.08) 30%, rgba(5,7,14,0.3) 62%, #05070E 100%)"></div>
+
+    <!-- drifting jellyfish -->
+    <div aria-hidden="true" style="position: absolute; right: 9%; top: 18%; width: 180px; height: 180px; opacity: 0.55; animation: mzDriftA 16s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(122,215,240,0.6))">
+      <svg class="jelly" viewBox="0 0 48 48" width="180" height="180" fill="none" stroke="#B5E9F7" stroke-linecap="round" style="overflow: visible"><g class="tent" stroke-width="0.6"><path d="M15 26c-1.6 4 1.6 7 0 11s1.2 6 0 8"/><path d="M20.5 26.6c-1 4.6 1.6 8 .6 12.6"/><path d="M27.5 26.6c1 4.6-1.6 8-.6 12.6"/><path d="M33 26c1.6 4-1.6 7 0 11s-1.2 6 0 8"/><path d="M23 26.5c-.6 3.4 1.2 5.6 0 9" stroke-width="1.4" opacity="0.7"/><path d="M25 26.5c.6 3.4-1.2 5.6 0 9" stroke-width="1.4" opacity="0.7"/></g><g class="bell"><path d="M9 22C9 12.6 15.7 6 24 6s15 6.6 15 16c0 1.6-1.3 2.4-2.8 1.8-1.9-.8-3.2.9-5 .3-1.7-.6-3-.9-4.6-.2-1.6.7-3.4.7-5 0-1.6-.7-2.9-.4-4.6.2-1.8.6-3.1-1.1-5-.3C10.3 24.4 9 23.6 9 22Z" fill="rgba(122,215,240,0.16)" stroke-width="0.7"/><path d="M14.5 18.5c1.2-4.6 4.8-7.6 9.5-7.6" stroke-width="0.6" opacity="0.6"/></g></svg>
+    </div>
+    <div aria-hidden="true" style="position: absolute; left: 6%; top: 34%; width: 90px; height: 90px; opacity: 0.35; animation: mzDriftB 20s ease-in-out infinite; filter: drop-shadow(0 0 14px rgba(122,215,240,0.5))">
+      <svg class="jelly jelly--slow" viewBox="0 0 48 48" width="90" height="90" fill="none" stroke="#B5E9F7" stroke-linecap="round" style="overflow: visible"><g class="tent" stroke-width="0.9"><path d="M15 26c-1.6 4 1.6 7 0 11s1.2 6 0 8"/><path d="M20.5 26.6c-1 4.6 1.6 8 .6 12.6"/><path d="M27.5 26.6c1 4.6-1.6 8-.6 12.6"/><path d="M33 26c1.6 4-1.6 7 0 11s-1.2 6 0 8"/></g><g class="bell"><path d="M9 22C9 12.6 15.7 6 24 6s15 6.6 15 16c0 1.6-1.3 2.4-2.8 1.8-1.9-.8-3.2.9-5 .3-1.7-.6-3-.9-4.6-.2-1.6.7-3.4.7-5 0-1.6-.7-2.9-.4-4.6.2-1.8.6-3.1-1.1-5-.3C10.3 24.4 9 23.6 9 22Z" fill="rgba(122,215,240,0.16)" stroke-width="1"/></g></svg>
+    </div>
+    <div aria-hidden="true" style="position: absolute; right: 30%; top: 8%; width: 56px; height: 56px; opacity: 0.3; animation: mzDriftB 24s ease-in-out -6s infinite">
+      <svg class="jelly" viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="#B5E9F7" stroke-linecap="round" style="overflow: visible"><g class="tent" stroke-width="1.1"><path d="M15 26c-1.6 4 1.6 7 0 11s1.2 6 0 8"/><path d="M24 26.6v12.6"/><path d="M33 26c1.6 4-1.6 7 0 11s-1.2 6 0 8"/></g><g class="bell"><path d="M9 22C9 12.6 15.7 6 24 6s15 6.6 15 16c0 1.6-1.3 2.4-2.8 1.8-1.9-.8-3.2.9-5 .3-1.7-.6-3-.9-4.6-.2-1.6.7-3.4.7-5 0-1.6-.7-2.9-.4-4.6.2-1.8.6-3.1-1.1-5-.3C10.3 24.4 9 23.6 9 22Z" fill="rgba(122,215,240,0.16)" stroke-width="1.2"/></g></svg>
+    </div>
+
+    <!-- plankton -->
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+      <span style="position: absolute; left: 8%; top: 860px; width: 3px; height: 3px; border-radius: 999px; background: #7AD7F0; box-shadow: 0 0 8px #7AD7F0; animation: mzRise 14s linear infinite; animation-delay: -3s"></span>
+      <span style="position: absolute; left: 21%; top: 820px; width: 2px; height: 2px; border-radius: 999px; background: #F5F5F7; box-shadow: 0 0 6px #7AD7F0; animation: mzRise 18s linear infinite; animation-delay: -9s"></span>
+      <span style="position: absolute; left: 37%; top: 880px; width: 4px; height: 4px; border-radius: 999px; background: #7AD7F0; box-shadow: 0 0 10px #7AD7F0; animation: mzRise 16s linear infinite; animation-delay: -1s"></span>
+      <span style="position: absolute; left: 52%; top: 840px; width: 2px; height: 2px; border-radius: 999px; background: #7AD7F0; box-shadow: 0 0 6px #7AD7F0; animation: mzRise 13s linear infinite; animation-delay: -6s"></span>
+      <span style="position: absolute; left: 66%; top: 870px; width: 3px; height: 3px; border-radius: 999px; background: #F5F5F7; box-shadow: 0 0 8px #7AD7F0; animation: mzRise 19s linear infinite; animation-delay: -12s"></span>
+      <span style="position: absolute; left: 79%; top: 830px; width: 2px; height: 2px; border-radius: 999px; background: #7AD7F0; box-shadow: 0 0 6px #7AD7F0; animation: mzRise 15s linear infinite; animation-delay: -4s"></span>
+      <span style="position: absolute; left: 92%; top: 860px; width: 3px; height: 3px; border-radius: 999px; background: #7AD7F0; box-shadow: 0 0 8px #7AD7F0; animation: mzRise 17s linear infinite; animation-delay: -8s"></span>
+    </div>
+
+    <!-- nav -->
+    <div style="position: relative; z-index: 3; padding: 20px clamp(16px, 4vw, 48px); animation: mzUp 800ms cubic-bezier(.16,1,.3,1) both">
+      <nav aria-label="Main" style="max-width: 1240px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; padding: 0 10px 0 22px; border-radius: 999px; background: rgba(10,15,30,0.5); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.14)">
+        <a href="desktop-home-elite.dc.html" aria-label="Meduza home" style="display: flex; align-items: center; gap: 10px; color: #F5F5F7; text-decoration: none">
+          <svg class="glyph" width="26" height="26" viewBox="0 0 24 24" fill="rgba(122,215,240,0.18)" stroke="#7AD7F0" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="overflow: visible; filter: drop-shadow(0 0 6px rgba(122,215,240,0.7))"><g class="bell"><path d="M4.5 11a7.5 7.5 0 0 1 15 0c0 .8-.7 1.2-1.4.9-1-.4-1.6.4-2.5.1-.9-.3-1.5-.4-2.3 0-.8.3-1.7.3-2.5 0-.8-.4-1.4-.3-2.3 0-.9.3-1.5-.5-2.5-.1-.7.3-1.5-.1-1.5-.9Z"/></g><g class="tent" fill="none"><path d="M8 13c-.8 2 .8 3.5 0 5.5M12 13.3v6.5M16 13c.8 2-.8 3.5 0 5.5"/></g></svg>
+          <span style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: 0.34em">MEDUZA</span>
+        </a>
+        <div class="nav-links" style="display: flex; gap: 30px; font-size: 15px">
+          <a href="desktop-home-elite.dc.html" class="navlink" aria-current="page" style="color: #7AD7F0; text-decoration: none; font-weight: 600">Meduza</a>
+          <a href="desktop-menu-elite.dc.html" class="navlink" style="color: #F5F5F7; text-decoration: none">Menu</a>
+          <a href="desktop-booking-elite.dc.html" class="navlink" style="color: #F5F5F7; text-decoration: none">Book</a>
+          <a href="#visit" class="navlink" style="color: #F5F5F7; text-decoration: none">Visit</a>
+        </div>
+        <div style="display: flex; gap: 14px; align-items: center">
+          <span style="font-size: 13px; color: #A7ABB8">EN · RU</span>
+          <a href="desktop-booking-elite.dc.html" class="btn" style="height: 44px; padding: 0 20px; display: inline-flex; align-items: center; border-radius: 999px; background: #7AD7F0; color: #05070E; font-size: 15px; font-weight: 600; text-decoration: none; box-shadow: 0 0 24px rgba(122,215,240,0.35)">Book a table</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- giant MEDUZA -->
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 22%; display: flex; justify-content: center; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(90px, 17vw, 260px); font-weight: 700; letter-spacing: 0.04em; line-height: 1; color: rgba(245,245,247,0.06); -webkit-text-stroke: 1px rgba(181,233,247,0.5); text-shadow: 0 0 40px rgba(122,215,240,0.3); pointer-events: none">
+      <span style="display: inline-block; animation: mzLetter 1300ms cubic-bezier(.16,1,.3,1) both; animation-delay: 200ms">M</span>
+      <span style="display: inline-block; animation: mzLetter 1300ms cubic-bezier(.16,1,.3,1) both; animation-delay: 300ms">E</span>
+      <span style="display: inline-block; animation: mzLetter 1300ms cubic-bezier(.16,1,.3,1) both; animation-delay: 400ms">D</span>
+      <span style="display: inline-block; animation: mzLetter 1300ms cubic-bezier(.16,1,.3,1) both; animation-delay: 500ms">U</span>
+      <span style="display: inline-block; animation: mzLetter 1300ms cubic-bezier(.16,1,.3,1) both; animation-delay: 600ms">Z</span>
+      <span style="display: inline-block; animation: mzLetter 1300ms cubic-bezier(.16,1,.3,1) both; animation-delay: 700ms">A</span>
+    </div>
+
+    <!-- hero copy -->
+    <div style="position: relative; z-index: 2; margin-top: auto; padding: 0 clamp(20px, 6vw, 96px) 96px; max-width: 1240px; width: 100%; box-sizing: border-box; align-self: center; display: flex; flex-direction: column; gap: 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; animation: mzUp 800ms cubic-bezier(.16,1,.3,1) both; animation-delay: 800ms">
+        <span style="display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 999px; background: rgba(10,15,30,0.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #7FD49B; font-size: 13px; font-weight: 600"><span style="width: 8px; height: 8px; border-radius: 999px; background: #7FD49B; animation: mzLive 1.8s ease-out infinite"></span>Open now · until 02:00</span>
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.3em; color: #C9CCD6">COCKTAILS &amp; CUISINE · NHA TRANG</span>
+      </div>
+      <h1 style="margin: 0; font-family: 'Inter Tight', Inter, system-ui, sans-serif; font-weight: 600; font-size: clamp(52px, 9vw, 128px); line-height: 0.98; letter-spacing: -0.04em; text-wrap: balance">
+        <span style="display: inline-block; animation: mzUp 900ms cubic-bezier(.16,1,.3,1) both; animation-delay: 900ms">Smoke.</span>
+        <span style="display: inline-block; animation: mzUp 900ms cubic-bezier(.16,1,.3,1) both; animation-delay: 1000ms">Sip.</span>
+        <span style="display: inline-block; animation: mzUp 900ms cubic-bezier(.16,1,.3,1) both; animation-delay: 1100ms; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #7AD7F0; text-shadow: 0 0 40px rgba(122,215,240,0.5)">Relax.</span>
+      </h1>
+      <p style="margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: #C9CCD6; max-width: 640px; text-wrap: pretty; animation: mzUp 900ms cubic-bezier(.16,1,.3,1) both; animation-delay: 1200ms">Brunch, dinner, signature cocktails and hookah beside Meduza's living jellyfish wall · 157 Nguyễn Thiện Thuật, Nha Trang.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; animation: mzUp 900ms cubic-bezier(.16,1,.3,1) both; animation-delay: 1300ms">
+        <a href="desktop-booking-elite.dc.html" class="btn" style="position: relative; overflow: hidden; height: 58px; padding: 0 30px; display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; background: #7AD7F0; color: #05070E; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: 0 0 44px rgba(122,215,240,0.45)">
+          <svg class="glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" style="overflow: visible"><g class="bell"><path d="M4.5 11a7.5 7.5 0 0 1 15 0c0 .8-.7 1.2-1.4.9-1-.4-1.6.4-2.5.1-.9-.3-1.5-.4-2.3 0-.8.3-1.7.3-2.5 0-.8-.4-1.4-.3-2.3 0-.9.3-1.5-.5-2.5-.1-.7.3-1.5-.1-1.5-.9Z"/></g><g class="tent"><path d="M8 13c-.8 2 .8 3.5 0 5.5M12 13.3v6.5M16 13c.8 2-.8 3.5 0 5.5"/></g></svg>
+          Book a table at Meduza
+          <span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%); animation: mzSweep 4.5s cubic-bezier(.16,1,.3,1) 2.4s infinite"></span>
+        </a>
+        <a href="desktop-menu-elite.dc.html" class="btn" style="height: 58px; padding: 0 30px; display: inline-flex; align-items: center; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #F5F5F7; font-size: 17px; font-weight: 500; text-decoration: none">Open the menu</a>
+      </div>
+    </div>
+
+    <!-- scroll cue -->
+    <div aria-hidden="true" style="position: absolute; z-index: 2; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 10px; font-weight: 600; letter-spacing: 0.3em; color: #A7ABB8">
+      DIVE IN
+      <span style="width: 22px; height: 34px; border-radius: 999px; border: 1.5px solid rgba(245,245,247,0.35); display: flex; justify-content: center; padding-top: 6px; box-sizing: border-box"><span style="width: 3px; height: 7px; border-radius: 999px; background: #7AD7F0; box-shadow: 0 0 6px #7AD7F0; animation: mzScroll 2s cubic-bezier(.16,1,.3,1) infinite"></span></span>
+    </div>
+  </header>
+
+  <!-- ═════ Ticker ═════ -->
+  <div aria-hidden="true" style="border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); padding: 22px 0; overflow: hidden; white-space: nowrap">
+    <div style="display: inline-flex; gap: 40px; animation: mzMarquee 40s linear infinite; font-family: 'Inter Tight', Inter, sans-serif; font-size: 28px; font-weight: 600; letter-spacing: 0.24em">
+      <span style="color: #F5F5F7">MEDUZA</span><span style="color: #7AD7F0">✦</span><span style="color: transparent; -webkit-text-stroke: 1px #A7ABB8">COCKTAILS</span><span style="color: #7AD7F0">✦</span><span style="color: #F5F5F7">CUISINE</span><span style="color: #7AD7F0">✦</span><span style="color: transparent; -webkit-text-stroke: 1px #A7ABB8">HOOKAH</span><span style="color: #7AD7F0">✦</span><span style="color: #F5F5F7">NHA TRANG</span><span style="color: #7AD7F0">✦</span><span style="color: transparent; -webkit-text-stroke: 1px #A7ABB8">AFTER SUNSET</span><span style="color: #7AD7F0">✦</span>
+      <span style="color: #F5F5F7">MEDUZA</span><span style="color: #7AD7F0">✦</span><span style="color: transparent; -webkit-text-stroke: 1px #A7ABB8">COCKTAILS</span><span style="color: #7AD7F0">✦</span><span style="color: #F5F5F7">CUISINE</span><span style="color: #7AD7F0">✦</span><span style="color: transparent; -webkit-text-stroke: 1px #A7ABB8">HOOKAH</span><span style="color: #7AD7F0">✦</span><span style="color: #F5F5F7">NHA TRANG</span><span style="color: #7AD7F0">✦</span><span style="color: transparent; -webkit-text-stroke: 1px #A7ABB8">AFTER SUNSET</span><span style="color: #7AD7F0">✦</span>
+    </div>
+  </div>
+
+  <!-- ═════ Featured ═════ -->
+  <section aria-labelledby="h-feat" style="--acc: {{featAccent}}; --glow: {{featGlow}}; padding: 96px 0 0">
+    <div style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 96px); box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--acc); transition: color 500ms">{{featEyebrow}}</span>
+        <h2 id="h-feat" style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(36px, 4.5vw, 64px); letter-spacing: -0.035em; line-height: 1.04">{{featTitle}}</h2>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+        <div role="tablist" aria-label="Featured at Meduza" style="position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; gap: 4px; border-radius: 999px; background: #131A2E; border: 1px solid rgba(255,255,255,0.08); width: 360px; max-width: 100%">
+          <span aria-hidden="true" style="position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 12px) / 2); border-radius: 999px; background: #F5F5F7; box-shadow: 0 0 20px var(--glow); transform: translateX(calc({{featIdx}} * (100% + 4px))); transition: transform 560ms cubic-bezier(.16,1,.3,1), box-shadow 500ms"></span>
+          <sc-for list="{{featTabs}}" as="t" hint-placeholder-count="2">
+            <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="position: relative; z-index: 1; height: 44px; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 600; color: {{t.fg}}; transition: color 400ms">{{t.label}}</button>
+          </sc-for>
+        </div>
+        <a href="desktop-menu-elite.dc.html" style="font-size: 17px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; color: var(--acc); padding: 10px 0">{{featLink}} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+    <div style="display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px clamp(20px, 6vw, 96px) 16px; scrollbar-width: none">
+      <sc-for list="{{feat}}" as="c" hint-placeholder-count="5">
+        <a href="desktop-menu-elite.dc.html" class="card" style="flex: none; width: 270px; scroll-snap-align: start; display: flex; flex-direction: column; gap: 16px; color: #F5F5F7; text-decoration: none; animation: {{featAnim}} 700ms cubic-bezier(.16,1,.3,1) both; animation-delay: {{c.delay}}">
+          <span class="ph" style="position: relative; display: block; width: 270px; height: 382px; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.08)">
+            <img src="{{c.img}}" alt="{{c.alt}}" width="270" height="382" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block">
+            <span aria-hidden="true" style="position: absolute; left: 14px; top: 14px; height: 26px; padding: 0 10px; border-radius: 999px; display: inline-flex; align-items: center; background: rgba(5,7,14,0.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 10px; font-weight: 600; letter-spacing: 0.24em; color: #F5F5F7">MEDUZA</span>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 4px; padding: 0 4px">
+            <span style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.01em">{{c.name}}</span>
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #A7ABB8">
+              <span style="display: inline-flex; gap: 2px; color: var(--acc)"><sc-for list="{{c.str}}" as="k" hint-placeholder-count="2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="filter: drop-shadow(0 0 4px var(--glow))"><path d="M5 11a7 7 0 0 1 14 0v.5H5Z"/><path d="M8 11.5v2.5c0 1.6-1.2 2.4-1.2 4.2M12 11.5v7.5M16 11.5v2.5c0 1.6 1.2 2.4 1.2 4.2"/></svg></sc-for></span>
+              <span style="font-variant-numeric: tabular-nums">{{c.meta}}</span>
+            </span>
+          </span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- ═════ Brunch to last call ═════ -->
+  <section aria-labelledby="h-exp" style="padding: 96px clamp(20px, 6vw, 96px) 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #A7ABB8">A day at Meduza</span>
+      <h2 id="h-exp" style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(36px, 4.5vw, 64px); letter-spacing: -0.035em; line-height: 1.04; max-width: 760px">Brunch to last call. <span style="color: #A7ABB8">One address in Nha Trang.</span></h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px">
+      <a href="desktop-menu-elite.dc.html" class="exp" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 560px; border-radius: 32px; overflow: hidden; text-decoration: none; color: #F5F5F7; border: 1px solid rgba(255,255,255,0.08)">
+        <img class="bg" src="../assets/menu-pages/brunch-05.jpg" alt="Classic brunch plates with wine and juice" width="420" height="560" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 65%">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,14,0) 35%, rgba(5,7,14,0.92) 100%)"></div>
+        <span aria-hidden="true" style="position: absolute; left: 32px; top: 28px; font-family: 'Inter Tight', Inter, sans-serif; font-size: 88px; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(240,168,96,0.75)">01</span>
+        <div style="position: relative; padding: 32px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #F0A860">Brunch · [HOURS]</span>
+            <span style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">Pasta Club &amp; Vietnamese brunch</span>
+            <span class="more" style="font-size: 15px; color: #C9CCD6">Lobster tom yum pasta, shakshuka, steak &amp; eggs, toasts and benedict.</span>
+          </div>
+          <span class="go" aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a href="desktop-menu-elite.dc.html" class="exp" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 560px; border-radius: 32px; overflow: hidden; text-decoration: none; color: #F5F5F7; border: 1px solid rgba(255,255,255,0.08)">
+        <img class="bg" src="../assets/menu-pages/dinner-03.jpg" alt="Beef tataki and salmon tartare plated on ocean rocks" width="420" height="560" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,14,0) 35%, rgba(5,7,14,0.92) 100%)"></div>
+        <span aria-hidden="true" style="position: absolute; left: 32px; top: 28px; font-family: 'Inter Tight', Inter, sans-serif; font-size: 88px; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(240,168,96,0.75)">02</span>
+        <div style="position: relative; padding: 32px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #F0A860">Dinner · [HOURS]</span>
+            <span style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">From the sea, to the table</span>
+            <span class="more" style="font-size: 15px; color: #C9CCD6">Grilled octopus, teppanyaki seafood, Aukobe steak and Mexican starters.</span>
+          </div>
+          <span class="go" aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+      <a href="desktop-menu-elite.dc.html" class="exp" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 560px; border-radius: 32px; overflow: hidden; text-decoration: none; color: #F5F5F7; border: 1px solid rgba(255,255,255,0.08)">
+        <img class="bg" src="../assets/photos/lounge.jpg" alt="Meduza lounge with velvet sofas, glass-block wall and neon sign" width="420" height="560" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,7,14,0) 35%, rgba(5,7,14,0.92) 100%)"></div>
+        <span aria-hidden="true" style="position: absolute; left: 32px; top: 28px; font-family: 'Inter Tight', Inter, sans-serif; font-size: 88px; font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(122,215,240,0.75)">03</span>
+        <div style="position: relative; padding: 32px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #7AD7F0">Lounge · until 02:00</span>
+            <span style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 32px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1">Hookah &amp; cocktails</span>
+            <span class="more" style="font-size: 15px; color: #C9CCD6">Four hookah blends from 600,000 ₫ and a long blue bar.</span>
+          </div>
+          <span class="go" aria-hidden="true" style="flex: none; width: 52px; height: 52px; border-radius: 999px; background: rgba(255,255,255,0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═════ Menus ═════ -->
+  <section aria-labelledby="h-menus" style="padding: 96px clamp(20px, 6vw, 96px) 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
+    <div style="position: relative; overflow: hidden; border-radius: 40px; background: linear-gradient(160deg, #111832 0%, #0B1020 60%); border: 1px solid rgba(255,255,255,0.08); padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+      <div aria-hidden="true" style="position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 999px; background: radial-gradient(circle, rgba(122,215,240,0.18) 0%, rgba(122,215,240,0) 65%)"></div>
+      <div style="position: relative; flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #7AD7F0">The Meduza menus</span>
+        <h2 id="h-menus" style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -0.035em; line-height: 1.04">Read the menu as it’s printed.</h2>
+        <p style="margin: 0; color: #A7ABB8; max-width: 420px">Turn the pages right here, no download needed. Every page can be shared by link. 33 pages across brunch, cocktails and dinner.</p>
+        <a href="desktop-menu-elite.dc.html" class="btn" style="align-self: flex-start; height: 52px; padding: 0 26px; display: inline-flex; align-items: center; border-radius: 999px; background: #F5F5F7; color: #05070E; font-size: 17px; font-weight: 600; text-decoration: none; margin-top: 8px">Open the menu</a>
+      </div>
+      <div class="covers" style="position: relative; flex: 2 1 480px; height: 400px">
+        <a href="desktop-menu-elite.dc.html" class="cover cover--a" style="position: absolute; left: 50%; margin-left: -310px; top: 40px; width: 210px; display: flex; flex-direction: column; gap: 10px; color: #F5F5F7; text-decoration: none; font-size: 17px; font-weight: 600; transform: rotate(-6deg); transform-origin: 50% 100%"><img src="../assets/menu-pages/brunch-01.jpg" alt="" width="210" height="297" loading="lazy" style="width: 210px; height: 297px; object-fit: cover; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 24px 50px rgba(0,0,0,0.55)">Brunch · 7 pages</a>
+        <a href="desktop-menu-elite.dc.html" class="cover cover--c" style="position: absolute; left: 50%; margin-left: 100px; top: 40px; width: 210px; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; color: #F5F5F7; text-decoration: none; font-size: 17px; font-weight: 600; transform: rotate(6deg); transform-origin: 50% 100%"><img src="../assets/menu-pages/dinner-01.jpg" alt="" width="210" height="297" loading="lazy" style="width: 210px; height: 297px; object-fit: cover; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 24px 50px rgba(0,0,0,0.55)">Dinner · 14 pages</a>
+        <a href="desktop-menu-elite.dc.html" class="cover cover--b" style="position: absolute; left: 50%; margin-left: -115px; top: 0; width: 230px; display: flex; flex-direction: column; gap: 10px; align-items: center; color: #F5F5F7; text-decoration: none; font-size: 17px; font-weight: 600; z-index: 1"><img src="../assets/menu-pages/cocktails-01.jpg" alt="" width="230" height="325" loading="lazy" style="width: 230px; height: 325px; object-fit: cover; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 0 60px -10px rgba(122,215,240,0.55), 0 30px 60px rgba(0,0,0,0.6)">Cocktails · 12 pages</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ Inside Meduza ═════ -->
+  <section id="spaces" aria-labelledby="h-spaces" style="padding: 96px clamp(20px, 6vw, 96px) 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #A7ABB8">The rooms</span>
+      <h2 id="h-spaces" style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(36px, 4.5vw, 64px); letter-spacing: -0.035em; line-height: 1.04">Inside Meduza</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); grid-auto-rows: 300px; gap: 16px">
+      <figure class="tile" style="margin: 0; border-radius: 28px; grid-row: span 2"><img src="../assets/photos/booth.jpg" alt="Rattan booth beneath a woven lantern" width="320" height="616" loading="lazy" style="width: 100%; height: 100%; object-fit: cover"><figcaption class="cap" style="position: absolute; left: 16px; bottom: 16px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: rgba(5,7,14,0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 13px; font-weight: 600">The lantern booths</figcaption></figure>
+      <figure class="tile" style="margin: 0; border-radius: 28px"><img src="../assets/photos/lotus.jpg" alt="Lotus sculpture in the dining room" width="320" height="300" loading="lazy" style="width: 100%; height: 100%; object-fit: cover"><figcaption class="cap" style="position: absolute; left: 16px; bottom: 16px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: rgba(5,7,14,0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 13px; font-weight: 600">The lotus room</figcaption></figure>
+      <figure class="tile" style="margin: 0; border-radius: 28px"><img src="../assets/photos/sculpture.jpg" alt="Glass jellyfish sculpture glowing green" width="320" height="300" loading="lazy" style="width: 100%; height: 100%; object-fit: cover"><figcaption class="cap" style="position: absolute; left: 16px; bottom: 16px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: rgba(5,7,14,0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 13px; font-weight: 600">A glass meduza</figcaption></figure>
+      <figure class="tile" style="margin: 0; border-radius: 28px; grid-row: span 2"><img src="../assets/photos/corridor.jpg" alt="Corridor with crane and wave paintings" width="320" height="616" loading="lazy" style="width: 100%; height: 100%; object-fit: cover"><figcaption class="cap" style="position: absolute; left: 16px; bottom: 16px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: rgba(5,7,14,0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 13px; font-weight: 600">The wave corridor</figcaption></figure>
+      <figure class="tile" style="margin: 0; border-radius: 28px; grid-column: span 2"><img src="../assets/photos/bar.jpg" alt="Blue-lit bar counter" width="656" height="300" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: center 60%"><figcaption class="cap" style="position: absolute; left: 16px; bottom: 16px; height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 999px; background: rgba(5,7,14,0.65); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-size: 13px; font-weight: 600">The long blue bar</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ═════ Visit ═════ -->
+  <section id="visit" style="padding: 96px clamp(20px, 6vw, 96px); max-width: 1440px; margin: 0 auto; box-sizing: border-box">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 20px">
+      <div style="position: relative; overflow: hidden; background: #F5F3EF; color: #1D1D1F; border-radius: 32px; padding: clamp(32px, 4vw, 56px); display: flex; flex-direction: column; gap: 28px">
+        <svg class="jelly jelly--slow" aria-hidden="true" viewBox="0 0 48 48" width="200" height="200" fill="none" stroke="#8A4E12" stroke-linecap="round" style="position: absolute; right: -30px; top: -20px; opacity: 0.16; overflow: visible; animation: mzBob 6s ease-in-out infinite"><g class="tent" stroke-width="0.6"><path d="M15 26c-1.6 4 1.6 7 0 11s1.2 6 0 8"/><path d="M20.5 26.6c-1 4.6 1.6 8 .6 12.6"/><path d="M27.5 26.6c1 4.6-1.6 8-.6 12.6"/><path d="M33 26c1.6 4-1.6 7 0 11s-1.2 6 0 8"/></g><g class="bell"><path d="M9 22C9 12.6 15.7 6 24 6s15 6.6 15 16c0 1.6-1.3 2.4-2.8 1.8-1.9-.8-3.2.9-5 .3-1.7-.6-3-.9-4.6-.2-1.6.7-3.4.7-5 0-1.6-.7-2.9-.4-4.6.2-1.8.6-3.1-1.1-5-.3C10.3 24.4 9 23.6 9 22Z" stroke-width="0.7"/></g></svg>
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.3em; color: #8A4E12">MEDUZA · NHA TRANG</span>
+        <h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -0.035em; line-height: 1.04">Find us after <span style="color: #8A4E12">sunset.</span></h2>
+        <dl style="margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px 24px; font-size: 17px">
+          <dt style="color: #5E5E63">Hours</dt><dd style="margin: 0; font-weight: 500">Daily · 12:00 – 02:00</dd>
+          <dt style="color: #5E5E63">Address</dt><dd style="margin: 0; font-weight: 500">157 Nguyễn Thiện Thuật, Nha Trang</dd>
+          <dt style="color: #5E5E63">Phone</dt><dd style="margin: 0; font-weight: 500">[PHONE]</dd>
+          <dt style="color: #5E5E63">Messengers</dt><dd style="margin: 0; font-weight: 500">Telegram · Zalo · Instagram [HANDLES]</dd>
+        </dl>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a href="desktop-booking-elite.dc.html" class="btn" style="height: 52px; padding: 0 26px; display: inline-flex; align-items: center; border-radius: 999px; background: #1D1D1F; color: #F5F3EF; font-size: 17px; font-weight: 600; text-decoration: none">Book a table</a>
+          <a href="#" class="btn" style="height: 52px; padding: 0 26px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid #C9C2B4; color: #1D1D1F; font-size: 17px; font-weight: 500; text-decoration: none">Get directions</a>
+        </div>
+      </div>
+      <div role="img" aria-label="Map placeholder: dark map with a glowing jellyfish pin at 157 Nguyễn Thiện Thuật" style="position: relative; overflow: hidden; border-radius: 32px; min-height: 440px; background: radial-gradient(circle at 55% 52%, rgba(122,215,240,0.2), transparent 42%), repeating-linear-gradient(28deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 46px), repeating-linear-gradient(118deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 70px), #0A0F1C">
+        <span aria-hidden="true" style="position: absolute; left: 55%; top: 52%; width: 70px; height: 70px; border-radius: 999px; border: 1.5px solid rgba(122,215,240,0.7); animation: mzSonar 3s cubic-bezier(.16,1,.3,1) infinite"></span>
+        <span aria-hidden="true" style="position: absolute; left: 55%; top: 52%; width: 70px; height: 70px; border-radius: 999px; border: 1.5px solid rgba(122,215,240,0.7); animation: mzSonar 3s cubic-bezier(.16,1,.3,1) 1.5s infinite"></span>
+        <span aria-hidden="true" style="position: absolute; left: 55%; top: 52%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 999px; background: rgba(122,215,240,0.16); box-shadow: 0 0 50px rgba(122,215,240,0.7); display: flex; align-items: center; justify-content: center">
+          <svg class="jelly" viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#B5E9F7" stroke-linecap="round" style="overflow: visible"><g class="tent" stroke-width="1.4"><path d="M15 26c-1.6 4 1.6 7 0 11s1.2 6 0 8"/><path d="M20.5 26.6c-1 4.6 1.6 8 .6 12.6"/><path d="M27.5 26.6c1 4.6-1.6 8-.6 12.6"/><path d="M33 26c1.6 4-1.6 7 0 11s-1.2 6 0 8"/></g><g class="bell"><path d="M9 22C9 12.6 15.7 6 24 6s15 6.6 15 16c0 1.6-1.3 2.4-2.8 1.8-1.9-.8-3.2.9-5 .3-1.7-.6-3-.9-4.6-.2-1.6.7-3.4.7-5 0-1.6-.7-2.9-.4-4.6.2-1.8.6-3.1-1.1-5-.3C10.3 24.4 9 23.6 9 22Z" fill="rgba(122,215,240,0.3)" stroke-width="1.6"/></g></svg>
+        </span>
+        <span style="position: absolute; left: 24px; top: 24px; font-size: 13px; color: #A7ABB8">[MAP EMBED]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════ Footer ═════ -->
+  <footer style="border-top: 1px solid rgba(255,255,255,0.08); overflow: hidden">
+    <div aria-hidden="true" style="display: flex; justify-content: center; padding: 56px 0 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: clamp(80px, 18vw, 280px); font-weight: 700; letter-spacing: 0.04em; line-height: 0.9; color: transparent; -webkit-text-stroke: 1px rgba(181,233,247,0.3)">MEDUZA</div>
+    <div style="max-width: 1440px; margin: 0 auto; padding: 40px clamp(20px, 6vw, 96px) 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; font-size: 13px; color: #A7ABB8">
+      <span style="display: flex; align-items: center; gap: 10px">
+        <svg class="glyph" width="22" height="22" viewBox="0 0 24 24" fill="rgba(122,215,240,0.18)" stroke="#7AD7F0" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" style="overflow: visible"><g class="bell"><path d="M4.5 11a7.5 7.5 0 0 1 15 0c0 .8-.7 1.2-1.4.9-1-.4-1.6.4-2.5.1-.9-.3-1.5-.4-2.3 0-.8.3-1.7.3-2.5 0-.8-.4-1.4-.3-2.3 0-.9.3-1.5-.5-2.5-.1-.7.3-1.5-.1-1.5-.9Z"/></g><g class="tent" fill="none"><path d="M8 13c-.8 2 .8 3.5 0 5.5M12 13.3v6.5M16 13c.8 2-.8 3.5 0 5.5"/></g></svg>
+        <span style="letter-spacing: 0.2em; font-weight: 600; color: #F5F5F7">MEDUZA</span> · Cocktails &amp; Cuisine
+      </span>
+      <span>Food prices include 8% VAT · drinks and hookah include 10% VAT</span>
+      <span>© 2026 Meduza Nha Trang</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"daypart":{"editor":"enum","options":["evening","day"],"default":"evening"},"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: null, tick: 0 }; }
+  renderVals() {
+    const r = n => Array.from({ length: n }, (_, i) => i);
+    const sig = [
+      ['../assets/menu-pages/cocktails-02.jpg', 'Eyes of Meduza', 2, '280,000 ₫'],
+      ['../assets/menu-pages/cocktails-03.jpg', 'Frozen Gaze', 2, '260,000 ₫'],
+      ['../assets/menu-pages/cocktails-04.jpg', 'The Siren Secret', 3, '260,000 ₫'],
+      ['../assets/menu-pages/cocktails-05.jpg', 'Pearl Venom', 2, '260,000 ₫'],
+      ['../assets/menu-pages/cocktails-06.jpg', 'Abyss Whisper', 2, '260,000 ₫'],
+      ['../assets/menu-pages/cocktails-07.jpg', 'Lush by Meduza', 1, '280,000 ₫'],
+      ['../assets/menu-pages/cocktails-08.jpg', 'Neptune’s Kiss', 1, '260,000 ₫'],
+      ['../assets/menu-pages/cocktails-09.jpg', 'The Oasis', 1, '260,000 ₫'],
+      ['../assets/menu-pages/cocktails-10.jpg', 'Eden Above', 3, '280,000 ₫'],
+      ['../assets/menu-pages/cocktails-11.jpg', 'Coastal Bloom', 1, '280,000 ₫']
+    ].map(([img, name, s, price], k) => ({ img, alt: name + ' cocktail at Meduza', name, str: r(s), meta: price, delay: (k * 60) + 'ms' }));
+    const brunch = [
+      ['../assets/menu-pages/brunch-02.jpg', 'Pasta Club', 'from 200,000 ₫'],
+      ['../assets/menu-pages/brunch-04.jpg', 'Vietnamese brunch', 'Shakshuka · steak & eggs'],
+      ['../assets/menu-pages/brunch-05.jpg', 'Classic brunch', 'Toasts · benedict'],
+      ['../assets/menu-pages/brunch-06.jpg', 'Brunch toasts', 'from 150,000 ₫'],
+      ['../assets/menu-pages/brunch-07.jpg', 'Sweet dessert', 'Crêpes · pancakes · cheesecake']
+    ].map(([img, name, meta], k) => ({ img, alt: name + ' menu page', name, str: [], meta, delay: (k * 60) + 'ms' }));
+    const s = this.state;
+    const tab = s.tab || ((this.props.daypart ?? 'evening') === 'day' ? 'brunch' : 'sig');
+    const day = tab === 'brunch';
+    const pick = id => { if (id !== tab) this.setState({ tab: id, tick: s.tick + 1 }); };
+    return {
+      feat: day ? brunch : sig,
+      featIdx: day ? 1 : 0,
+      featAnim: 'mzFade' + (s.tick % 2),
+      featTabs: [
+        { label: 'Signature cocktails', on: !day, fg: !day ? '#05070E' : '#A7ABB8', pick: () => pick('sig') },
+        { label: 'Brunch', on: day, fg: day ? '#05070E' : '#A7ABB8', pick: () => pick('brunch') }
+      ],
+      featTitle: day ? 'Brunch today' : 'Signature cocktails',
+      featEyebrow: day ? 'Until [BRUNCH END]' : 'Rated in jellyfish',
+      featLink: day ? 'Open the brunch menu' : 'Open the cocktail menu',
+      featAccent: day ? '#F0A860' : '#7AD7F0',
+      featGlow: day ? 'rgba(240,168,96,0.45)' : 'rgba(122,215,240,0.45)'
+    };
+  }
+}
+</script>
+</body>
+</html>

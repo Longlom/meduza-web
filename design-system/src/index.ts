@@ -15,3 +15,4 @@ export * from './components/Card';
 export * from './components/Navigation';
 export * from './components/BottomSheet';
 export * from './components/Theme';
+export * from './components/Jellyfish';

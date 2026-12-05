@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meduza mobile — My booking (elite)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;background:#05070E;-webkit-font-smoothing:antialiased}
+a{color:#7AD7F0}a:hover{color:#B5E9F7}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #7AD7F0;outline-offset:3px}
+
+@keyframes mzRise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-560px) scale(1);opacity:0}}
+@keyframes mzPulse{0%,100%{transform:scale(1,1)}40%{transform:scale(1.08,.86)}70%{transform:scale(.97,1.04)}}
+@keyframes mzSway{0%,100%{transform:skewX(0deg) scaleY(1)}40%{transform:skewX(5deg) scaleY(1.1)}75%{transform:skewX(-5deg) scaleY(.96)}}
+@keyframes mzUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes mzKen{0%{transform:scale(1.04)}100%{transform:scale(1.16) translate(-2%,-2%)}}
+@keyframes mzDrift{0%,100%{transform:translate(0,10px)}50%{transform:translate(-10px,-12px)}}
+@keyframes mzLive{0%{box-shadow:0 0 0 0 var(--st)}100%{box-shadow:0 0 0 9px rgba(0,0,0,0)}}
+@keyframes mzRingWait{0%,100%{box-shadow:0 0 0 0 rgba(122,215,240,.45)}50%{box-shadow:0 0 0 6px rgba(122,215,240,0)}}
+@keyframes mzSwap0{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mzSwap1{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.jelly .bell{transform-origin:24px 22px;animation:mzPulse 3.2s ease-in-out infinite}
+.jelly .tent{transform-origin:24px 26px;animation:mzSway 3.2s ease-in-out infinite}
+.glyph .bell{transform-origin:12px 11px;animation:mzPulse 3s ease-in-out infinite}
+.glyph .tent{transform-origin:12px 13px;animation:mzSway 3s ease-in-out infinite}
+.act{transition:transform 420ms cubic-bezier(.16,1,.3,1),box-shadow 420ms cubic-bezier(.16,1,.3,1),border-color 420ms}
+.act:hover{transform:translateY(-3px);box-shadow:0 12px 28px -10px rgba(122,215,240,.55);border-color:rgba(122,215,240,.35)!important}
+.act:active{transform:scale(.97)}
+.ticket-img{transition:filter 900ms cubic-bezier(.16,1,.3,1)}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="--st: {{st.color}}; position: relative; width: 390px; height: 844px; overflow: hidden; background: #05070E; color: #F5F5F7; font-family: Inter, -apple-system, 'SF Pro Text', system-ui, sans-serif; font-size: 17px; line-height: 1.47">
+
+  <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+    <span style="position: absolute; left: 14%; top: 820px; width: 3px; height: 3px; border-radius: 999px; background: #7AD7F0; box-shadow: 0 0 8px #7AD7F0; animation: mzRise 14s linear infinite; animation-delay: -5s"></span>
+    <span style="position: absolute; left: 46%; top: 790px; width: 2px; height: 2px; border-radius: 999px; background: #F5F5F7; box-shadow: 0 0 6px #7AD7F0; animation: mzRise 17s linear infinite; animation-delay: -11s"></span>
+    <span style="position: absolute; left: 79%; top: 840px; width: 3px; height: 3px; border-radius: 999px; background: #7AD7F0; box-shadow: 0 0 8px #7AD7F0; animation: mzRise 12s linear infinite; animation-delay: -2s"></span>
+  </div>
+
+  <div style="position: absolute; inset: 0; overflow-y: auto; padding: 50px 20px 130px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+    <div style="display: flex; flex-direction: column; gap: 2px; animation: mzUp 700ms cubic-bezier(.16,1,.3,1) both">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.32em; color: #7AD7F0">MEDUZA</span>
+      <h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1">My <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0">evening</span></h1>
+    </div>
+
+    <!-- Ticket -->
+    <article style="position: relative; border-radius: 28px; background: linear-gradient(180deg, #111832 0%, #0B1020 100%); border: 1px solid {{st.border}}; box-shadow: {{st.glow}}; transition: border-color 600ms, box-shadow 600ms; animation: mzUp 800ms cubic-bezier(.16,1,.3,1) both; animation-delay: 100ms">
+      <div style="position: relative; height: 158px; border-radius: 28px 28px 0 0; overflow: hidden">
+        <img class="ticket-img" src="../assets/photos/lounge.jpg" alt="Meduza lounge with velvet sofas" width="350" height="158" style="width: 100%; height: 100%; object-fit: cover; filter: {{st.filter}}; animation: mzKen 18s ease-in-out infinite alternate">
+        <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,16,32,0) 25%, #111832 100%)"></div>
+        <div aria-hidden="true" style="position: absolute; right: 20px; top: 18px; width: 46px; height: 46px; opacity: {{st.jellyOpacity}}; animation: mzDrift 9s ease-in-out infinite; transition: opacity 600ms">
+          <svg class="jelly" viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#B5E9F7" stroke-linecap="round" style="overflow: visible; filter: drop-shadow(0 0 10px rgba(122,215,240,0.7))"><g class="tent" stroke-width="1.2"><path d="M15 26c-1.6 4 1.6 7 0 11s1.2 6 0 8"/><path d="M20.5 26.6c-1 4.6 1.6 8 .6 12.6"/><path d="M27.5 26.6c1 4.6-1.6 8-.6 12.6"/><path d="M33 26c1.6 4-1.6 7 0 11s-1.2 6 0 8"/></g><g class="bell"><path d="M9 22C9 12.6 15.7 6 24 6s15 6.6 15 16c0 1.6-1.3 2.4-2.8 1.8-1.9-.8-3.2.9-5 .3-1.7-.6-3-.9-4.6-.2-1.6.7-3.4.7-5 0-1.6-.7-2.9-.4-4.6.2-1.8.6-3.1-1.1-5-.3C10.3 24.4 9 23.6 9 22Z" fill="rgba(122,215,240,0.22)" stroke-width="1.3"/></g></svg>
+        </div>
+        <span role="status" style="position: absolute; left: 16px; top: 16px; height: 32px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 999px; background: rgba(10,15,30,0.7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: {{st.color}}; font-size: 13px; font-weight: 600; animation: {{swapAnim}} 500ms cubic-bezier(.16,1,.3,1) both"><span style="width: 8px; height: 8px; border-radius: 999px; background: {{st.color}}; animation: {{st.anim}}"></span>{{st.label}}</span>
+      </div>
+      <div style="padding: 2px 20px 18px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-family: 'Inter Tight', Inter, sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; font-variant-numeric: tabular-nums; text-decoration: {{st.strike}}; color: {{st.dateColor}}">Mon 17 Nov · 20:30</span>
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #A7ABB8">
+            <span aria-hidden="true" style="display: inline-flex; gap: 2px; color: #7AD7F0">
+              <svg class="glyph" width="18" height="18" viewBox="0 0 24 24" fill="rgba(122,215,240,0.18)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="overflow: visible"><g class="bell"><path d="M4.5 11a7.5 7.5 0 0 1 15 0c0 .8-.7 1.2-1.4.9-1-.4-1.6.4-2.5.1-.9-.3-1.5-.4-2.3 0-.8.3-1.7.3-2.5 0-.8-.4-1.4-.3-2.3 0-.9.3-1.5-.5-2.5-.1-.7.3-1.5-.1-1.5-.9Z"/></g><g class="tent" fill="none"><path d="M8 13c-.8 2 .8 3.5 0 5.5M12 13.3v6.5M16 13c.8 2-.8 3.5 0 5.5"/></g></svg>
+              <svg class="glyph" width="18" height="18" viewBox="0 0 24 24" fill="rgba(122,215,240,0.18)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="overflow: visible"><g class="bell"><path d="M4.5 11a7.5 7.5 0 0 1 15 0c0 .8-.7 1.2-1.4.9-1-.4-1.6.4-2.5.1-.9-.3-1.5-.4-2.3 0-.8.3-1.7.3-2.5 0-.8-.4-1.4-.3-2.3 0-.9.3-1.5-.5-2.5-.1-.7.3-1.5-.1-1.5-.9Z"/></g><g class="tent" fill="none"><path d="M8 13c-.8 2 .8 3.5 0 5.5M12 13.3v6.5M16 13c.8 2-.8 3.5 0 5.5"/></g></svg>
+            </span>
+            2 guests · {{st.when}}
+          </span>
+        </div>
+        <div aria-hidden="true" style="position: relative; height: 0; border-top: 1.5px dashed rgba(255,255,255,0.16); margin: 2px -6px">
+          <span style="position: absolute; left: -26px; top: -10px; width: 18px; height: 18px; border-radius: 999px; background: #05070E"></span>
+          <span style="position: absolute; right: -26px; top: -10px; width: 18px; height: 18px; border-radius: 999px; background: #05070E"></span>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px; color: #A7ABB8"><span>Reference</span><span style="font-family: ui-monospace, Menlo, monospace; color: #F5F5F7">{{st.ref}}</span></div>
+        <p style="margin: 0; font-size: 14px; color: #C9CCD6; animation: {{swapAnim}} 500ms cubic-bezier(.16,1,.3,1) both">{{st.note}}</p>
+      </div>
+    </article>
+
+    <!-- Timeline -->
+    <ol aria-label="Booking progress" style="margin: 0; padding: 4px 4px 0; list-style: none; display: flex; flex-direction: column; animation: mzUp 800ms cubic-bezier(.16,1,.3,1) both; animation-delay: 200ms">
+      <sc-for list="{{steps}}" as="t" hint-placeholder-count="3">
+        <li style="display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: start; min-height: 52px">
+          <span style="display: flex; flex-direction: column; align-items: center; height: 100%">
+            <span style="width: 20px; height: 20px; border-radius: 999px; background: {{t.dot}}; border: {{t.ring}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center; color: #05070E; box-shadow: {{t.glow}}; animation: {{t.anim}}"><sc-if value="{{t.done}}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg></sc-if></span>
+            <span style="flex: 1; width: 1.5px; background: {{t.line}}; min-height: 24px"></span>
+          </span>
+          <span style="display: flex; flex-direction: column; padding-bottom: 14px"><span style="font-size: 15px; font-weight: 600; color: {{t.fg}}">{{t.label}}</span><span style="font-size: 13px; color: #A7ABB8">{{t.sub}}</span></span>
+          <span style="font-size: 13px; color: #A7ABB8; font-variant-numeric: tabular-nums">{{t.time}}</span>
+        </li>
+      </sc-for>
+    </ol>
+
+    <!-- Actions -->
+    <sc-if value="{{active}}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; animation: mzUp 800ms cubic-bezier(.16,1,.3,1) both; animation-delay: 300ms">
+        <a href="m5-visit-elite.dc.html" class="act" style="height: 56px; border-radius: 18px; background: #131A2E; border: 1px solid rgba(255,255,255,0.08); color: #F5F5F7; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7AD7F0" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Directions</a>
+        <a href="#" class="act" style="height: 56px; border-radius: 18px; background: #131A2E; border: 1px solid rgba(255,255,255,0.08); color: #F5F5F7; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7AD7F0" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5Z"/></svg>Message us</a>
+        <button type="button" class="act" style="height: 56px; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); background: #131A2E; color: #F5F5F7; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7AD7F0" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Add to calendar</button>
+        <a href="m3-booking-elite.dc.html" class="act" style="height: 56px; border-radius: 18px; background: #131A2E; border: 1px solid rgba(255,255,255,0.08); color: #F5F5F7; text-decoration: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; font-size: 15px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7AD7F0" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/></svg>Change</a>
+      </div>
+      <sc-if value="{{askCancel}}" hint-placeholder-val="{{ false }}">
+        <div role="group" aria-label="Confirm cancellation" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 20px; background: rgba(255,122,107,0.08); border: 1px solid rgba(255,122,107,0.3); animation: mzUp 420ms cubic-bezier(.16,1,.3,1) both">
+          <span style="font-size: 15px; font-weight: 600">Send Meduza a cancellation request for MDZ-2417?</span>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+            <button type="button" onClick="{{keep}}" style="height: 48px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #F5F5F7; font-size: 15px; font-weight: 600">Keep it</button>
+            <button type="button" onClick="{{doCancel}}" style="height: 48px; border-radius: 999px; border: 0; background: #FF7A6B; color: #05070E; font-size: 15px; font-weight: 600">Yes, cancel</button>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{noAsk}}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{ask}}" style="height: 48px; border: 0; background: transparent; color: #FF7A6B; font-size: 15px; font-weight: 600">Cancel booking</button>
+      </sc-if>
+    </sc-if>
+    <sc-if value="{{inactive}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px; animation: mzUp 600ms cubic-bezier(.16,1,.3,1) both">
+        <a href="m3-booking-elite.dc.html" style="height: 56px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #7AD7F0; color: #05070E; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: 0 0 36px rgba(122,215,240,0.4)">Book another evening</a>
+        <button type="button" onClick="{{reset}}" style="height: 44px; border: 0; background: transparent; color: #A7ABB8; font-size: 14px; font-weight: 500">Reset demo</button>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- Tab bar -->
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(180deg, rgba(5,7,14,0) 0%, #05070E 60%); pointer-events: none"></div>
+  <nav aria-label="Meduza" style="position: absolute; left: 14px; right: 14px; bottom: 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px; border-radius: 30px; background: rgba(19,26,46,0.78); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.12)">
+    <a href="m1-home-elite.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #A7ABB8; text-decoration: none; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 11a7 7 0 0 1 14 0v.5H5Z"/><path d="M8 11.5v2.5c0 1.6-1.2 2.4-1.2 4.2M12 11.5v7.5M16 11.5v2.5c0 1.6 1.2 2.4 1.2 4.2"/></svg>Meduza</a>
+    <a href="m2-menu-reader-elite.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #A7ABB8; text-decoration: none; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h3"/></svg>Menu</a>
+    <a href="m3-booking-elite.dc.html" aria-current="page" style="position: relative; height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #7AD7F0; text-decoration: none; font-size: 10px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" style="filter: drop-shadow(0 0 6px rgba(122,215,240,0.6))"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Book<span aria-hidden="true" style="position: absolute; bottom: -2px; width: 4px; height: 4px; border-radius: 999px; background: #7AD7F0; box-shadow: 0 0 8px #7AD7F0"></span></a>
+    <a href="m5-visit-elite.dc.html" style="height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #A7ABB8; text-decoration: none; font-size: 10px; font-weight: 500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Visit</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"status":{"editor":"enum","options":["sent","changed","cancelled"],"default":"sent"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  // Demo "now" = 18:00 on Mon 16 Nov. The app never claims "Confirmed": it only knows what this device sent.
+  constructor(props) { super(props); this.state = { status: null, ask: false, tick: 0 }; }
+  renderVals() {
+    const s = this.state;
+    const status = s.status || this.props.status || 'sent';
+    const ST = {
+      sent: { label: 'Request sent', color: '#7AD7F0', anim: 'mzLive 2s ease-out infinite', border: 'rgba(122,215,240,0.28)', glow: '0 0 44px -12px rgba(122,215,240,0.5)',
+        filter: 'none', jellyOpacity: 0.85, strike: 'none', dateColor: '#F5F5F7', when: 'tomorrow, in 26 h 30 min', ref: 'MDZ-2417',
+        note: 'Saved on this phone. Show it at the door or say your name. You can change or cancel it until 20:30.' },
+      changed: { label: 'Changed', color: '#F0A860', anim: 'none', border: 'rgba(240,168,96,0.3)', glow: '0 0 44px -14px rgba(240,168,96,0.45)',
+        filter: 'saturate(.6)', jellyOpacity: 0.4, strike: 'line-through', dateColor: '#A7ABB8', when: 'replaced', ref: 'MDZ-2417 → MDZ-2433',
+        note: 'You asked Meduza to change this booking. The new request is MDZ-2433.' },
+      cancelled: { label: 'Cancelled', color: '#A7ABB8', anim: 'none', border: 'rgba(255,255,255,0.08)', glow: 'none',
+        filter: 'grayscale(1) brightness(.6)', jellyOpacity: 0, strike: 'line-through', dateColor: '#A7ABB8', when: 'cancelled', ref: 'MDZ-2417',
+        note: 'Cancellation request sent to Meduza. We hope to see you another evening.' }
+    };
+    const st = ST[status];
+    const done = { dot: '#7AD7F0', ring: '0', line: 'rgba(122,215,240,0.5)', fg: '#F5F5F7', done: true, glow: '0 0 10px rgba(122,215,240,0.6)', anim: 'none' };
+    const wait = { dot: 'transparent', ring: '1.5px solid rgba(122,215,240,0.6)', line: 'rgba(255,255,255,0.12)', fg: '#A7ABB8', done: false, glow: 'none', anim: 'mzRingWait 2.4s ease-in-out infinite' };
+    const off = { dot: 'transparent', ring: '1.5px solid rgba(255,255,255,0.25)', line: 'rgba(255,255,255,0.12)', fg: '#A7ABB8', done: false, glow: 'none', anim: 'none' };
+    const steps = status === 'sent' ? [
+      Object.assign({ label: 'Request sent', sub: 'via meduza-nt.com', time: '18:02' }, done),
+      Object.assign({ label: 'Saved on this phone', sub: 'Open it any time from the Book tab', time: '18:02' }, done),
+      Object.assign({ label: 'Your evening at Meduza', sub: 'Mon 17 Nov · 20:30', time: '' }, wait, { line: 'transparent' })
+    ] : [
+      Object.assign({ label: 'Request sent', sub: 'via meduza-nt.com', time: '18:02' }, done),
+      Object.assign({ label: status === 'changed' ? 'Change requested' : 'Cancellation requested', sub: status === 'changed' ? 'Replaced by MDZ-2433' : 'Sent to Meduza', time: '18:40' }, done),
+      Object.assign({ label: 'Your evening at Meduza', sub: status === 'changed' ? 'See MDZ-2433' : 'No longer booked', time: '' }, off, { line: 'transparent' })
+    ];
+    const active = status === 'sent';
+    return {
+      st, steps, active, inactive: !active, askCancel: s.ask, noAsk: !s.ask,
+      swapAnim: 'mzSwap' + (s.tick % 2),
+      ask: () => this.setState({ ask: true }),
+      keep: () => this.setState({ ask: false }),
+      doCancel: () => this.setState({ status: 'cancelled', ask: false, tick: s.tick + 1 }),
+      reset: () => this.setState({ status: 'sent', ask: false, tick: s.tick + 1 })
+    };
+  }
+}
+</script>
+</body>
+</html>
