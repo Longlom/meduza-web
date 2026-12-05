@@ -115,6 +115,30 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
 
   // ---- phone page slide: the page follows the finger, then settles with a short animation ------
   const stageRef = useRef<HTMLDivElement>(null);
+  const headRowRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLSpanElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
+
+  // Phone header: the Contents button shows its word only when the title and all three buttons fit on one
+  // row. Measured on the device (title length varies by language, font metrics by platform); until then
+  // it shows its icon only, so nothing overlaps on first paint. The word is always its accessible name.
+  useEffect(() => {
+    const row = headRowRef.current;
+    if (!row) return;
+    const fit = () => {
+      const title = titleRef.current;
+      const actions = actionsRef.current;
+      if (!title || !actions || !title.offsetParent) return; // desktop: the phone title is hidden
+      row.dataset.label = "on";
+      const fits = title.getBoundingClientRect().right + 8 <= actions.getBoundingClientRect().left;
+      row.dataset.label = fits ? "on" : "off";
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(row);
+    document.fonts?.ready.then(fit).catch(() => {});
+    return () => ro.disconnect();
+  }, []);
   const trackRef = useRef<HTMLDivElement>(null);
   const animating = useRef(false);
 
@@ -398,18 +422,18 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
           </Link>
           <span className="mr-tagline">{t.eyebrow}</span>
         </div>
-        <div className="mr-head__row">
+        <div className="mr-head__row" ref={headRowRef}>
           <div className="mr-titles">
             <span className="mr-eyebrow mr-desktop-only">{t.brandEyebrow}</span>
             <h1 className="mr-h1">
-              <span className="mr-phone-only mr-h1__serif" data-beat={beat}>{t.names[menu]}</span>
+              <span className="mr-phone-only mr-h1__serif" data-beat={beat} ref={titleRef}>{t.names[menu]}</span>
               <span className="mr-desktop-only">
                 {t.titleBefore} <em className="mr-h1__word" data-beat={beat}>{t.titleWords[menu]}</em>
                 {t.titleAfter ? ` ${t.titleAfter}` : null}
               </span>
             </h1>
           </div>
-          <div className="mr-actions">
+          <div className="mr-actions" ref={actionsRef}>
             <button type="button" className="mr-chip mr-chip--contents mr-phone-only" onClick={() => setSheet(true)}>
               <ListIcon size={18} />
               <span className="mr-chip__text">{t.contents}</span>

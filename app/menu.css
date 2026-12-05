@@ -61,7 +61,7 @@
   letter-spacing: 0.34em;
 }
 .mr-tagline { font-size: var(--mz-type-micro-size); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mz-text-secondary); }
-.mr-head__row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--mz-space-2); container-type: inline-size; }
+.mr-head__row { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--mz-space-2); }
 .mr-titles { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .mr-h1 {
   margin: 0;
@@ -99,13 +99,12 @@
   transition: background-color var(--mz-motion-tide-duration) var(--mz-motion-tide-ease), border-color var(--mz-motion-tide-duration) var(--mz-motion-tide-ease);
 }
 .mr-chip--icon { width: var(--mz-size-control-sm); padding: 0; }
-/* Narrow phones (under 350 px of row, e.g. 375 px screens): Contents shows its icon only; the word stays its accessible name. */
+/* Contents shows its icon only unless the reader measured that the word fits beside the title
+   (data-label="on"); the word always stays its accessible name. */
 .mr-chip__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mr-chip--contents { width: var(--mz-size-control-sm); padding: 0; }
-@container (min-width: 350px) {
-  .mr-chip__text { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
-  .mr-chip--contents { width: auto; padding-inline: var(--mz-space-3); }
-}
+.mr-head__row[data-label="on"] .mr-chip__text { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+.mr-head__row[data-label="on"] .mr-chip--contents { width: auto; padding-inline: var(--mz-space-3); }
 .mr-chip[aria-pressed="true"] { background: var(--mz-accent); border-color: var(--mz-accent); color: var(--mz-on-accent); }
 @media (hover: hover) { .mr-chip:hover { border-color: var(--mz-line-strong); background: var(--mz-surface-pressed); } }
 .mr-pill {
