@@ -33,7 +33,7 @@ import {
   type MenuId
 } from "@/lib/menu/manifest";
 import { imageChoice, prefetchUrls, shouldPrefetch, type Connection } from "@/lib/menu/offline";
-import { nextSpreadStart, prevSpreadStart, spreadPages } from "@/lib/menu/spreads";
+import { nextSpreadStart, prevSpreadStart, spreadPages, spreadStart } from "@/lib/menu/spreads";
 import type { Locale } from "@/lib/venue";
 
 /** Phone: one page at ~90% of the width. Desktop: two pages of up to 380 px. */
@@ -43,8 +43,10 @@ const ZOOM_SIZES = "(min-width: 900px) 70vw, 230vw";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Page position as a line with a glowing dot (decorative: the page number is announced as text elsewhere). */
-function Progress({ first, total }: { first: number; total: number }) {
-  const pct = total > 1 ? ((first - 1) / (total - 1)) * 100 : 0;
+function Progress({ first, total, spreads = false }: { first: number; total: number; spreads?: boolean }) {
+  // On desktop the dot moves by spread (cover, 2–3, 4–5, …), so the last spread reaches the end.
+  const step = (p: number) => (spreads ? Math.floor(spreadStart(p) / 2) : p - 1);
+  const pct = step(total) > 0 ? (step(first) / step(total)) * 100 : 0;
   return (
     <span className="mr-progress" aria-hidden="true">
       <span className="mr-progress__num">{pad(first)}</span>
@@ -595,7 +597,7 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
               </div>
               <div className="mr-bar" aria-live="polite">
                 <span className="mr-bar__name" data-beat={beat}>{name}</span>
-                <Progress first={visible[0]} total={count} />
+                <Progress first={visible[0]} total={count} spreads />
                 <span className="mz-visually-hidden">{label}</span>
               </div>
               <span className="mr-keys">{t.keysHint}</span>
