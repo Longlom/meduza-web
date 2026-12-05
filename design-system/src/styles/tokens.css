@@ -95,6 +95,16 @@
   --mz-type-serif-title-m-line: 1;
   --mz-type-serif-title-m-tracking: -0.01em;
   --mz-type-serif-title-m-weight: 400;
+  --mz-type-wordmark-size: 84px;
+  --mz-type-wordmark-size-lg: clamp(90px, 17vw, 260px);
+  --mz-type-wordmark-line: 1;
+  --mz-type-wordmark-tracking: 0.04em;
+  --mz-type-wordmark-weight: 700;
+  --mz-type-numeral-size: 54px;
+  --mz-type-numeral-size-lg: 88px;
+  --mz-type-numeral-line: 1;
+  --mz-type-numeral-tracking: 0;
+  --mz-type-numeral-weight: 700;
   /* space */
   --mz-space-1: 4px;
   --mz-space-2: 8px;
@@ -144,6 +154,9 @@
   --mz-shadow-dot-glow-tight: 0 0 2px;
   --mz-shadow-thumb-glow: 0 0 14px;
   --mz-shadow-title-glow: 0 0 30px;
+  --mz-shadow-cta-breath: 0 0 28px;
+  --mz-shadow-cta-breath-lg: 0 0 52px;
+  --mz-shadow-cover-glow: 0 0 40px -6px;
   /* blur */
   --mz-blur-glass: blur(24px) saturate(180%);
   --mz-blur-chip: blur(16px);
@@ -165,6 +178,22 @@
   --mz-motion-breath: 7s;
   --mz-motion-glide: 560ms;
   --mz-motion-title-fade: 520ms;
+  --mz-motion-ken: 22s;
+  --mz-motion-ken-lg: 24s;
+  --mz-motion-drift-a: 16s;
+  --mz-motion-drift-b: 20s;
+  --mz-motion-drift-c: 24s;
+  --mz-motion-letter: 1100ms;
+  --mz-motion-letter-lg: 1300ms;
+  --mz-motion-rise: 800ms;
+  --mz-motion-breath-cta: 3.6s;
+  --mz-motion-sheen-loop: 4.5s;
+  --mz-motion-sheen-delay: 2.4s;
+  --mz-motion-marquee: 30s;
+  --mz-motion-marquee-lg: 40s;
+  --mz-motion-bob: 6s;
+  --mz-motion-bob-fast: 4s;
+  --mz-motion-zoom: 1200ms;
 }
 
 /* Theme: Abyss (default, dark) */

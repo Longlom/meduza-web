@@ -1,19 +1,28 @@
 import Link from "next/link";
-import { Theme } from "@meduza/ui";
+import { Jellyfish, Theme } from "@meduza/ui";
 import { VenueAction, VenueText } from "@/components/VenueAction";
+import { VisitMap } from "@/components/visit/VisitMap";
 import { getDict } from "@/lib/i18n";
 import { OPEN_FROM, OPEN_TO, type Locale } from "@/lib/venue";
 import { VENUE } from "@/lib/venue-info";
 
-/** Light (Pearl) card on the dark page: hours, address and the way to the Visit page. */
+/**
+ * Light (Pearl) card on the dark page: hours, address and the way to the Visit page, with a faint Lantern
+ * jellyfish bobbing in its corner. On desktop the venue map sits beside it.
+ */
 export function VisitCard({ locale }: { locale: Locale }) {
   const t = getDict(locale).home;
   const hours = `${OPEN_FROM} – ${OPEN_TO}`;
   return (
     <section className="hm-section" aria-labelledby="hm-visit">
+      <div className="hm-visit-grid">
       <Theme theme="pearl" className="hm-visit">
+        <span className="hm-visit__jelly hm-bob" aria-hidden="true">
+          <Jellyfish tone="lantern" size={120} speed={0.7} />
+        </span>
+        <span className="hm-visit__eyebrow">{t.visitEyebrow}</span>
         <h2 id="hm-visit" className="hm-visit__title">
-          {t.visitLead} <em className="mz-accent-serif">{t.visitAccent}</em>
+          {t.visitLead} <span className="hm-visit__accent">{t.visitAccent}</span>
         </h2>
 
         {/* Phone */}
@@ -45,6 +54,10 @@ export function VisitCard({ locale }: { locale: Locale }) {
           </VenueAction>
         </div>
       </Theme>
+      <div className="hm-visit-map hm-desktop-only">
+        <VisitMap locale={locale} />
+      </div>
+      </div>
     </section>
   );
 }

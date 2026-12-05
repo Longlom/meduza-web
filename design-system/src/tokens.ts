@@ -239,6 +239,20 @@ export const tokens = {
       "line": "1",
       "tracking": "-0.01em",
       "weight": "400"
+    },
+    "wordmark": {
+      "size": "84px",
+      "size-lg": "clamp(90px, 17vw, 260px)",
+      "line": "1",
+      "tracking": "0.04em",
+      "weight": "700"
+    },
+    "numeral": {
+      "size": "54px",
+      "size-lg": "88px",
+      "line": "1",
+      "tracking": "0",
+      "weight": "700"
     }
   },
   "space": {
@@ -292,7 +306,10 @@ export const tokens = {
     "dot-glow-lg": "0 0 12px",
     "dot-glow-tight": "0 0 2px",
     "thumb-glow": "0 0 14px",
-    "title-glow": "0 0 30px"
+    "title-glow": "0 0 30px",
+    "cta-breath": "0 0 28px",
+    "cta-breath-lg": "0 0 52px",
+    "cover-glow": "0 0 40px -6px"
   },
   "blur": {
     "glass": "blur(24px) saturate(180%)",
@@ -315,7 +332,23 @@ export const tokens = {
     "sheen": "1100ms",
     "breath": "7s",
     "glide": "560ms",
-    "title-fade": "520ms"
+    "title-fade": "520ms",
+    "ken": "22s",
+    "ken-lg": "24s",
+    "drift-a": "16s",
+    "drift-b": "20s",
+    "drift-c": "24s",
+    "letter": "1100ms",
+    "letter-lg": "1300ms",
+    "rise": "800ms",
+    "breath-cta": "3.6s",
+    "sheen-loop": "4.5s",
+    "sheen-delay": "2.4s",
+    "marquee": "30s",
+    "marquee-lg": "40s",
+    "bob": "6s",
+    "bob-fast": "4s",
+    "zoom": "1200ms"
   },
   "breakpoint": {
     "phone": "760px",

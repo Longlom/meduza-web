@@ -8,8 +8,12 @@ const MENUS = [
   { id: "cocktails", pages: 12, src: "/photos/cover-cocktails.jpg" },
   { id: "dinner", pages: 14, src: "/photos/cover-dinner.jpg" }
 ] as const;
+const TOTAL_PAGES = MENUS.reduce((sum, m) => sum + m.pages, 0);
 
-/** "Our menus": the three printed covers, each opening that menu in the reader. */
+/**
+ * "Our menus": the three printed covers fanned in a stack (Cocktails in front), each opening that menu
+ * in the reader. DOM order stays Brunch, Cocktails, Dinner for reading and tab order.
+ */
 export function MenuCovers({ locale }: { locale: Locale }) {
   const t = getDict(locale).home;
   return (
@@ -21,7 +25,7 @@ export function MenuCovers({ locale }: { locale: Locale }) {
               <span className="hm-phone-only">{t.menusTitle}</span>
               <span className="hm-desktop-only">{t.menusDesktopTitle}</span>
             </h2>
-            <span className="hm-menus__note hm-phone-only">{t.menusNote}</span>
+            <span className="hm-menus__note hm-phone-only">{t.pages(TOTAL_PAGES)}</span>
           </div>
           <p className="hm-menus__text hm-desktop-only">{t.menusDesktopText}</p>
           <Link className="mz-btn mz-btn--inverse mz-btn--lg hm-desktop-only" href={`/${locale}/menu`}>
@@ -30,8 +34,8 @@ export function MenuCovers({ locale }: { locale: Locale }) {
         </div>
         <div className="hm-covers">
           {MENUS.map((m) => (
-            <Link key={m.id} href={`/${locale}/menu/${m.id}`} className="hm-cover">
-              <Image className="hm-cover__img" src={m.src} alt="" width={910} height={1287} sizes="(min-width: 900px) 20vw, 30vw" quality={70} />
+            <Link key={m.id} href={`/${locale}/menu/${m.id}`} className={`hm-cover hm-cover--${m.id}`}>
+              <Image className="hm-cover__img" src={m.src} alt="" width={910} height={1287} sizes="(min-width: 900px) 230px, 140px" quality={70} />
               <span className="hm-cover__name">{t.menuNames[m.id]}</span>
               <span className="hm-cover__pages">{t.pages(m.pages)}</span>
             </Link>

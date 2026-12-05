@@ -94,6 +94,8 @@ The rest of the scales:
 | `Jellyfish` | Animated SVG (bell, 4 tentacles, 2 oral arms). Props `size`, `tone` (`glow`, `lantern` or `pearl`; by default it follows the accent, so it follows `data-mood`), `speed` (multiplier), `paused`. Decorative unless given `title`. |
 | `JellyGlyph` | The 24 px brand glyph for the logo row, tab bar, CTAs and guest counter. It uses `currentColor` unless toned; `filled` tints the bell, `glow` adds the drop glow. |
 | `Plankton` | Decorative rising specks in the accent colour (4–8, `count`). Fills its positioned parent, is `aria-hidden` and never takes pointer events. Tune the travel with `--mz-plankton-rise`. Still under reduced motion. |
+| `Sheen` | A light band that sweeps across the primary CTA every ~4.5 s (`interval`, `delay`). Put it inside the button and add `mz-sheen-host` to the button so it clips. `aria-hidden`, no pointer events, hidden under reduced motion. |
+| `Marquee` | The MEDUZA ✦ COCKTAILS ✦ … ticker (`items`, `size` md/lg). Alternates solid and outlined words with `SparkIcon` between them and loops seamlessly. `aria-hidden`, so it never carries information. Still under reduced motion. |
 | `JellyfishButton` | Page-turn button for the menu readers: a real `<button>` with a required `label` (its `aria-label`). `direction` `prev`/`next` rotates it so it swims bell-first; `size` `md` 64 / `lg` 84. Hover swims forward and pulses faster (pointer devices only), press darts, disabled fades to 0.28 and sinks. |
 
 ## Rules

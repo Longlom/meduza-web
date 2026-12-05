@@ -207,6 +207,13 @@
     min-width: var(--mz-size-control-sm);
     padding-inline: var(--mz-space-2);
   }
+  .site-nav .mz-nav__links { gap: var(--mz-space-4); }
+  .site-nav .mz-nav__link::after { inset-inline: var(--mz-space-2); bottom: 6px; }
+  .site-logo { gap: 10px; color: var(--mz-text); }
+  /* The "Vietnam time" note only appears once the bar has room for it on one line. */
+  .site-nav__tz { display: none; white-space: nowrap; }
+  .site-logo:hover { color: var(--mz-text); }
+  .site-logo__word { font-family: var(--mz-font-display); font-size: var(--mz-type-body-size); font-weight: 600; letter-spacing: 0.34em; }
   .bk-mhead, .bk-cta { display: none; }
 
   .bk-main {
@@ -318,4 +325,8 @@
   padding: var(--mz-space-5);
   border-radius: var(--mz-radius-xl);
   text-align: left;
+}
+
+@media (min-width: 1100px) {
+  .site-nav__tz { display: inline; }
 }

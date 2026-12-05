@@ -17,3 +17,5 @@ export * from './components/BottomSheet';
 export * from './components/Theme';
 export * from './components/Jellyfish';
 export * from './components/Plankton';
+export * from './components/Sheen';
+export * from './components/Marquee';

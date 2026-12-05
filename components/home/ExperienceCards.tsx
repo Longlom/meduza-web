@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getDict } from "@/lib/i18n";
-import { formatPrice, formatPriceCompact } from "@meduza/ui";
+import { ArrowRightIcon, formatPrice, formatPriceCompact } from "@meduza/ui";
 import { HOOKAH_FROM_VND, VENUE } from "@/lib/venue-info";
 import { OPEN_TO, type Locale } from "@/lib/venue";
 
@@ -19,7 +19,7 @@ type Card = {
   focus?: string;
 };
 
-/** "Brunch to last call": Brunch, Dinner and Lounge. Brunch and Dinner lead with the Lantern accent. */
+/** "Brunch to last call": Brunch, Dinner and Lounge, numbered 01–03. Brunch and Dinner lead with the Lantern accent. */
 export function ExperienceCards({ locale }: { locale: Locale }) {
   const t = getDict(locale).home;
   const cards: Card[] = [
@@ -74,7 +74,7 @@ export function ExperienceCards({ locale }: { locale: Locale }) {
         <span className="hm-h2__muted hm-desktop-only"> {t.expTitleMuted}</span>
       </h2>
       <div className="hm-cards">
-        {cards.map((c) => (
+        {cards.map((c, n) => (
           <Link key={c.key} href={c.href} className="hm-card" data-mood={c.lantern ? "lantern" : undefined}>
             <Image
               className="hm-card__img"
@@ -87,10 +87,14 @@ export function ExperienceCards({ locale }: { locale: Locale }) {
               style={c.focus ? { objectPosition: c.focus } : undefined}
             />
             <div className="hm-card__scrim" aria-hidden="true" />
-            <div className="hm-card__body">
-              <span className="mz-eyebrow">{c.eyebrow}</span>
-              <span className="hm-card__title">{c.title}</span>
-              <span className="hm-card__desc hm-desktop-only">{c.desc}</span>
+            <span className="hm-card__num" aria-hidden="true">{String(n + 1).padStart(2, "0")}</span>
+            <div className="hm-card__row">
+              <div className="hm-card__body">
+                <span className="mz-eyebrow">{c.eyebrow}</span>
+                <span className="hm-card__title">{c.title}</span>
+                <span className="hm-card__desc hm-desktop-only">{c.desc}</span>
+              </div>
+              <span className="hm-card__go" aria-hidden="true"><ArrowRightIcon size={18} /></span>
             </div>
           </Link>
         ))}
