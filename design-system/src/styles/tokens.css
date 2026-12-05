@@ -202,6 +202,8 @@
   --mz-motion-pop: 420ms;
   --mz-motion-surface: 1400ms;
   --mz-motion-ring: 2.8s;
+  --mz-motion-sonar: 3s;
+  --mz-motion-grow: 1600ms;
 }
 
 /* Theme: Abyss (default, dark) */

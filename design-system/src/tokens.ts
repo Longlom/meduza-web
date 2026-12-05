@@ -358,7 +358,9 @@ export const tokens = {
     "swim-glide": "800ms",
     "pop": "420ms",
     "surface": "1400ms",
-    "ring": "2.8s"
+    "ring": "2.8s",
+    "sonar": "3s",
+    "grow": "1600ms"
   },
   "breakpoint": {
     "phone": "760px",

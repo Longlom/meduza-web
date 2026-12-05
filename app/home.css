@@ -329,22 +329,6 @@
 .hm-visit__dl { margin: 0; }
 .hm-visit__dl dd a { color: inherit; text-decoration: underline; }
 
-/* ---------- Signature footer ---------- */
-.hm-footer { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: var(--mz-space-16) var(--mz-space-5) 0; text-align: center; overflow: hidden; }
-.hm-footer__jelly { display: block; filter: drop-shadow(0 0 var(--mz-shadow-jelly-blur-lg) color-mix(in srgb, var(--mz-accent) 60%, transparent)); }
-.hm-footer__word {
-  font-family: var(--mz-font-display);
-  font-size: min(var(--mz-type-wordmark-size), 20vw);
-  line-height: var(--mz-type-wordmark-line);
-  letter-spacing: var(--mz-type-wordmark-tracking);
-  font-weight: var(--mz-type-wordmark-weight);
-  color: transparent;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--mz-color-glow-300) 34%, transparent) 0%, color-mix(in srgb, var(--mz-color-glow-300) 3%, transparent) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  white-space: nowrap;
-}
-.hm-footer__tagline { font-size: var(--mz-type-caption-size); font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--mz-text-secondary); }
 
 /* ---------- Desktop (900 px and up) ---------- */
 @media (min-width: 900px) {
@@ -479,23 +463,6 @@
   .hm-visit-map .vs-map__credit { left: var(--mz-space-5); }
 
   .hm-section:nth-last-child(2) { padding-bottom: var(--mz-space-24); }
-  .hm-footer { padding: var(--mz-space-12) 0 0; gap: 0; border-top: 1px solid var(--mz-line); }
-  .hm-footer__word { font-size: var(--mz-type-wordmark-size-lg); line-height: 0.9; }
-  div.hm-footer__row {
-    width: 100%;
-    max-width: var(--mz-size-page-max);
-    box-sizing: border-box;
-    padding: var(--mz-space-10) var(--mz-space-page-x) var(--mz-space-12);
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--mz-space-6);
-    font-size: var(--mz-type-footnote-size);
-    color: var(--mz-text-secondary);
-    text-align: start;
-  }
-  .hm-footer__brand { display: inline-flex; align-items: center; gap: 10px; }
-  .hm-footer__name { letter-spacing: 0.2em; font-weight: 600; color: var(--mz-text); }
 }
 
 /* ---------- Reduced motion: Home is fully still (animations above only run under no-preference) ---------- */

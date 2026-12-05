@@ -72,3 +72,4 @@ export const ListIcon = make('List', (<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4
 /** Four-point spark — the ticker separator. Filled with currentColor. */
 export const SparkIcon = make('Spark', (<path d="M12 3.5c.6 4.4 2.1 5.9 6.5 6.5-4.4.6-5.9 2.1-6.5 6.5-.6-4.4-2.1-5.9-6.5-6.5 4.4-.6 5.9-2.1 6.5-6.5Z" fill="currentColor" />), 1.2);
 export const ArrowRightIcon = make('ArrowRight', (<path d="M5 12h14M13 6l6 6-6 6" />), 2);
+export const NavigationIcon = make('Navigation', (<path d="M3 11 21 3l-8 18-2-8Z" />), 2);

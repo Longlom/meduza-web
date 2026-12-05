@@ -69,6 +69,12 @@ export const en = {
   },
   visit: {
     title: "Visit",
+    eyebrow: "Nha Trang · Khánh Hòa",
+    titleLead: "Find",
+    titleAccent: "Meduza",
+    tonightAria: (from: string, to: string, now: string | null) =>
+      now ? `Tonight: open from ${from} to ${to}, now ${now}` : `Closed now. Open daily from ${from} to ${to}`,
+    signoff: "See you after sunset",
     mapLabel: "Map of Meduza, 157 Nguyễn Thiện Thuật, Nha Trang",
     openInMaps: "Open in Maps",
     mapCredit: "© OpenStreetMap contributors",
@@ -77,7 +83,7 @@ export const en = {
     brunch: "Brunch",
     kitchen: "Kitchen closes",
     timezone: "Vietnam time (GMT+7)",
-    contactTitle: "Talk to the hostess",
+    contactTitle: "Talk to Meduza",
     contacts: { telegram: "Telegram", zalo: "Zalo", instagram: "Instagram", phone: "Call" }
   },
   venue: {

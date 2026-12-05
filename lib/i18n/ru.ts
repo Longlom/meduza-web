@@ -74,6 +74,12 @@ export const ru: Dict = {
   },
   visit: {
     title: "Визит",
+    eyebrow: "Нячанг · Кханьхоа",
+    titleLead: "Найти",
+    titleAccent: "Meduza",
+    tonightAria: (from: string, to: string, now: string | null) =>
+      now ? `Сегодня: открыто с ${from} до ${to}, сейчас ${now}` : `Сейчас закрыто. Открыто ежедневно с ${from} до ${to}`,
+    signoff: "До встречи после заката",
     mapLabel: "Карта: Meduza, 157 Nguyễn Thiện Thuật, Нячанг",
     openInMaps: "Открыть в Картах",
     mapCredit: "© участники OpenStreetMap",
