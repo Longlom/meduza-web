@@ -41,7 +41,7 @@ With `prefers-reduced-motion: reduce`, the swimmer SHALL jump to its value, gues
 - **WHEN** reduced motion is on and the value changes
 - **THEN** the swimmer, jellies and picks update without animation
 
-### Requirement: Shown in the style guide
+### Requirement: Booking pieces shown in the style guide
 The ticket card, progress swimmer, guest jellies and slot tones SHALL be shown in the style guide at 390 px first, without horizontal scrolling.
 
 #### Scenario: Style guide at 390 px

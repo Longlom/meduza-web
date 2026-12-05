@@ -1,10 +1,9 @@
-# Spec Delta
+# booking-presentation Specification
 
 ## Purpose
-
 Defines how the table booking flow, the moment after sending and the My booking ticket look and move in the elite direction. Booking rules stay as they are; only the presentation changes, and it is still for guests who prefer reduced motion.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Progress swimmer
 The phone booking header SHALL show a MEDUZA eyebrow above the step label, the step count, and a progress line with a jellyfish glyph riding to the current step: half for step 1 and full for step 2. The line and glyph are decorative, and the step count stays as text.
@@ -35,11 +34,11 @@ Changing step SHALL slide the new step in from the right. The details fields SHA
 - **THEN** the name, phone, Instagram and requests fields rise in order, and focusing the name field shows the accent ring
 
 ### Requirement: Living send button
-The phone sticky button and the desktop summary button SHALL carry the jellyfish glyph and the sheen. The phone button SHALL keep the live summary above it. The final label stays "Send request to Meduza".
+The phone sticky button and the desktop summary button SHALL carry the jellyfish glyph and the sheen. The phone button SHALL keep the live summary above it. The final label stays "Book" (RU «Забронировать»), by owner decision.
 
 #### Scenario: Step 2 button
 - **WHEN** a guest reaches the details step
-- **THEN** the sticky button reads "Send request to Meduza" with the glyph, a light band sweeps across it, and the summary above reads the chosen date, time and guests
+- **THEN** the sticky button reads "Book" with the glyph, a light band sweeps across it, and the summary above reads the chosen date, time and guests
 
 ### Requirement: Ticket summary on desktop
 On desktop, the booking summary SHALL be a ticket card: the tank photo with a drifting jellyfish, the MEDUZA · NHA TRANG label, "Your table" with date, time and guests, a perforation with side notches, and the send button.

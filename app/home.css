@@ -232,7 +232,8 @@
 }
 .hm-card:hover { color: var(--mz-text); }
 .hm-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hm-card__scrim { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--mz-bg) 88%, transparent) 0%, color-mix(in srgb, var(--mz-bg) 10%, transparent) 75%); }
+/* A soft shade along the top keeps the outlined number readable on bright photos. */
+.hm-card__scrim { position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--mz-bg) 45%, transparent) 0%, transparent 30%), linear-gradient(90deg, color-mix(in srgb, var(--mz-bg) 88%, transparent) 0%, color-mix(in srgb, var(--mz-bg) 10%, transparent) 75%); }
 .hm-card__row { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--mz-space-3); padding: var(--mz-space-5); }
 .hm-card__body { display: flex; flex-direction: column; gap: 2px; max-width: 15rem; min-width: 0; }
 .hm-card__num {
@@ -245,6 +246,8 @@
   line-height: var(--mz-type-numeral-line);
   color: transparent;
   -webkit-text-stroke: 1px color-mix(in srgb, var(--mz-accent) 70%, transparent);
+  /* A soft dark halo keeps the outline readable on bright photos (the brunch card). */
+  filter: drop-shadow(var(--mz-shadow-dot-glow-tight) color-mix(in srgb, var(--mz-color-abyss-1000) 85%, transparent)) drop-shadow(var(--mz-shadow-dot-glow) color-mix(in srgb, var(--mz-color-abyss-1000) 45%, transparent));
 }
 .hm-card__go {
   flex: none;
@@ -308,7 +311,8 @@
   .hm-covers:hover .hm-cover--dinner { transform: translateX(14px) rotate(9deg); }
   .hm-covers:hover .hm-cover--cocktails { transform: translateY(-10px); }
 }
-.hm-cover__pages { font-size: var(--mz-type-caption-size); font-weight: 400; color: var(--mz-text-secondary); margin-top: -6px; }
+.hm-cover__pages { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hm-menus__eyebrow { color: var(--mz-accent-text); letter-spacing: 0.14em; text-transform: uppercase; }
 
 /* ---------- Visit (Pearl) ---------- */
 .hm-visit { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--mz-space-4); padding: var(--mz-space-6); border-radius: var(--mz-radius-xl); }
@@ -374,7 +378,7 @@
   .hm-fcard__meta { gap: var(--mz-space-2); font-size: var(--mz-type-callout-size); }
   .hm-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mz-space-5); }
   .hm-card { height: auto; min-height: 540px; border-radius: var(--mz-radius-2xl); }
-  .hm-card__scrim { background: linear-gradient(180deg, transparent 40%, color-mix(in srgb, var(--mz-bg) 90%, transparent) 100%); }
+  .hm-card__scrim { background: linear-gradient(180deg, color-mix(in srgb, var(--mz-bg) 50%, transparent) 0%, transparent 28%, transparent 40%, color-mix(in srgb, var(--mz-bg) 90%, transparent) 100%); }
   .hm-card__body { max-width: none; padding: var(--mz-space-8); gap: var(--mz-space-2); }
   .hm-card__title { font-size: 32px; letter-spacing: -0.025em; }
 
@@ -383,7 +387,7 @@
     align-items: center;
     gap: var(--mz-space-12);
     padding: clamp(32px, 5vw, 64px);
-    border-radius: var(--mz-radius-2xl);
+    border-radius: var(--mz-radius-3xl);
     background: var(--mz-surface);
     border: 1px solid var(--mz-line);
   }
@@ -395,7 +399,7 @@
   .hm-cover--dinner { --_x: 100px; }
   .hm-cover--cocktails { --_w: 230px; --_x: -115px; top: 0; }
   .hm-cover__img { border-radius: var(--mz-radius-md); }
-  .hm-cover__pages { font-size: var(--mz-type-footnote-size); }
+  .hm-cover__pages { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
 
   .hm-section:last-child { padding-bottom: var(--mz-space-24); }
   .hm-visit { max-width: 40rem; padding: clamp(32px, 4vw, 56px); gap: var(--mz-space-7, 28px); border-radius: var(--mz-radius-2xl); }
@@ -435,7 +439,7 @@
   .hm-menus {
     position: relative;
     overflow: hidden;
-    border-radius: var(--mz-radius-2xl);
+    border-radius: var(--mz-radius-3xl);
     background: linear-gradient(160deg, var(--mz-surface-raised) 0%, var(--mz-surface) 60%);
   }
   .hm-menus::before {

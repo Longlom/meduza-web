@@ -170,6 +170,13 @@ export const tokens = {
       "tracking": "-0.035em",
       "weight": "600"
     },
+    "title-page": {
+      "size": "clamp(44px, 5.5vw, 76px)",
+      "size-lg": "clamp(44px, 6vw, 84px)",
+      "line": "1",
+      "tracking": "-0.04em",
+      "weight": "600"
+    },
     "title-2-m": {
       "size": "28px",
       "line": "1.1",
@@ -196,6 +203,7 @@ export const tokens = {
     },
     "headline": {
       "size": "17px",
+      "size-lg": "18px",
       "line": "1.47",
       "tracking": "0",
       "weight": "600"
@@ -221,6 +229,12 @@ export const tokens = {
     "caption": {
       "size": "12px",
       "line": "1.33",
+      "tracking": "0",
+      "weight": "500"
+    },
+    "micro": {
+      "size": "11px",
+      "line": "1.3",
       "tracking": "0",
       "weight": "500"
     },
@@ -281,6 +295,8 @@ export const tokens = {
     "lg": "22px",
     "xl": "28px",
     "2xl": "32px",
+    "3xl": "40px",
+    "page": "12px",
     "pill": "999px"
   },
   "size": {
@@ -360,7 +376,8 @@ export const tokens = {
     "surface": "1400ms",
     "ring": "2.8s",
     "sonar": "3s",
-    "grow": "1600ms"
+    "grow": "1600ms",
+    "row-in": "480ms"
   },
   "breakpoint": {
     "phone": "760px",

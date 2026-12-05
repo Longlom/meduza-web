@@ -381,7 +381,8 @@ export function MenuReader({ locale, menu, initialPage }: { locale: Locale; menu
   const isZoomed = zoomed === page;
 
   return (
-    <main className="mr" data-mood={mood === "lantern" ? "lantern" : undefined}>
+    // `data-fresh` until the first turn: the reader enters (also after a menu switch, which remounts it).
+    <main className="mr" data-mood={mood === "lantern" ? "lantern" : undefined} data-fresh={turn.tick === 0 || undefined}>
       <div className="mr-ambience" aria-hidden="true">
         <div className="mr-ambience__glow" />
         <div className="mr-ambience__mark">MEDUZA</div>

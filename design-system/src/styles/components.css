@@ -517,6 +517,7 @@ textarea.mz-field__control { padding-block: 14px; resize: vertical; min-height: 
 
 .mz-jelly { display: block; overflow: visible; stroke: var(--mz-jelly); filter: drop-shadow(0 0 var(--mz-shadow-jelly-blur) var(--mz-jelly-halo)); }
 .mz-jelly .mz-jelly__hl { stroke: var(--mz-jelly-highlight); }
+.mz-jelly .mz-jelly__fill { fill: color-mix(in srgb, var(--mz-jelly) 20%, transparent); } /* flat, translucent bell, as in the elite screens */
 .mz-jelly .mz-jelly__bell { transform-origin: 24px 22px; animation: mz-jelly-pulse var(--mz-jelly-duration) ease-in-out infinite; }
 .mz-jelly .mz-jelly__tent { transform-origin: 24px 26px; animation: mz-jelly-sway var(--mz-jelly-duration) ease-in-out infinite; }
 

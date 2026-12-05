@@ -128,6 +128,7 @@ export const en = {
     },
     menusTitle: "Our menus",
     menusNote: "Read in the app",
+    menusEyebrow: "The Meduza menus",
     menusDesktopTitle: "Read the menu as it’s printed.",
     menusDesktopText: "Turn the pages right here, no download needed. Every page can be shared by link.",
     menuNames: { brunch: "Brunch", cocktails: "Cocktails", dinner: "Dinner" },
@@ -233,6 +234,12 @@ export const en = {
     statusCancelled: "Cancelled",
     statusChanged: "Changed",
     guests: (n: number) => `${n} ${n === 1 ? "guest" : "guests"}`,
+    /** "tomorrow, in 26 h 30 min": how far away a pending booking is (Nha Trang dates). */
+    until: (u: { day: number; hours: number; minutes: number }) => {
+      if (u.day >= 2) return `in ${u.day} days`;
+      const span = [u.hours ? `${u.hours} h` : "", u.minutes ? `${u.minutes} min` : ""].filter(Boolean).join(" ") || "1 min";
+      return `${u.day === 1 ? "tomorrow" : "today"}, in ${span}`;
+    },
     reference: "Reference",
     cancelledNote: "",
     changedNote: "You sent a change request for this booking.",

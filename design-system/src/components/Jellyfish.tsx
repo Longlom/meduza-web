@@ -1,4 +1,4 @@
-import { forwardRef, useId } from 'react';
+import { forwardRef } from 'react';
 import type { ButtonHTMLAttributes, CSSProperties, SVGProps } from 'react';
 import { cx } from '../utils';
 
@@ -16,23 +16,13 @@ const speedStyle = (speed?: number, style?: CSSProperties): CSSProperties | unde
     ? { ...style, ['--mz-jelly-speed' as string]: String(Math.max(0.1, speed)) }
     : style;
 
-/** useId() gives ':r1:'; keep only characters that are safe inside url(#…). */
-const useSvgId = (prefix: string) => `${prefix}${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
-
 const BELL_D =
   'M9 22C9 12.6 15.7 6 24 6s15 6.6 15 16c0 1.6-1.3 2.4-2.8 1.8-1.9-.8-3.2.9-5 .3-1.7-.6-3-.9-4.6-.2-1.6.7-3.4.7-5 0-1.6-.7-2.9-.4-4.6.2-1.8.6-3.1-1.1-5-.3C10.3 24.4 9 23.6 9 22Z';
 
 /** 48-unit body shared by Jellyfish and JellyfishButton. */
 function JellyBody({ chevron }: { chevron?: boolean }) {
-  const gid = useSvgId('mzjg');
   return (
     <>
-      <defs>
-        <radialGradient id={gid} cx="50%" cy="30%" r="70%">
-          <stop offset="0" style={{ stopColor: 'var(--mz-jelly)', stopOpacity: 0.55 }} />
-          <stop offset="1" style={{ stopColor: 'var(--mz-jelly)', stopOpacity: 0.06 }} />
-        </radialGradient>
-      </defs>
       <g className="mz-jelly__tent" strokeWidth={1.3}>
         <path d="M15 26c-1.6 4 1.6 7 0 11s1.2 6 0 8" />
         <path d="M20.5 26.6c-1 4.6 1.6 8 .6 12.6" />
@@ -42,7 +32,7 @@ function JellyBody({ chevron }: { chevron?: boolean }) {
         <path d="M25 26.5c.6 3.4-1.2 5.6 0 9" strokeWidth={2.4} opacity={0.7} />
       </g>
       <g className="mz-jelly__bell">
-        <path d={BELL_D} fill={`url(#${gid})`} strokeWidth={1.5} />
+        <path className="mz-jelly__fill" d={BELL_D} strokeWidth={1.5} />
         <path className="mz-jelly__hl" d="M14.5 18.5c1.2-4.6 4.8-7.6 9.5-7.6" strokeWidth={1.2} opacity={0.55} />
         {chevron ? <path className="mz-jelly__hl" d="M19.5 20.5 24 16l4.5 4.5" strokeWidth={2} /> : null}
       </g>

@@ -21,6 +21,7 @@ import { buildIcs, downloadIcs } from "@/lib/calendar";
 import { telegramAvailable } from "@/lib/venue-info";
 import { formatDayShort, formatVenueTime } from "@/lib/format";
 import { getDict } from "@/lib/i18n";
+import { timeUntil } from "@/lib/until";
 import {
   getBooking,
   hasPassed,
@@ -188,6 +189,8 @@ function TicketBody({ locale, booking, now }: { locale: Locale; booking: MyBooki
 
   const tone = booking.status === "pending" ? "accent" : booking.status === "changed" ? "lantern" : "muted";
   const when = `${formatDayShort(booking.date, locale)} · ${booking.time}`;
+  // "tomorrow, in 26 h 30 min" for a pending booking still ahead; shown once the clock is known.
+  const until = pending && now ? timeUntil(booking.date, booking.time, now) : null;
 
   return (
     <main className="tk" data-arrival={arrival || undefined}>
@@ -255,7 +258,10 @@ function TicketBody({ locale, booking, now }: { locale: Locale; booking: MyBooki
               <span className="tk-ticket__date">{when}</span>
               <span className="tk-ticket__guests">
                 <GuestJellies count={booking.guests} max={6} size={18} />
-                <span>{t.guests(booking.guests)}</span>
+                <span>
+                  {t.guests(booking.guests)}
+                  {until ? ` · ${t.until(until)}` : null}
+                </span>
               </span>
             </div>
           }

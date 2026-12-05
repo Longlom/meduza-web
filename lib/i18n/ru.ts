@@ -134,6 +134,7 @@ export const ru: Dict = {
     },
     menusTitle: "Наши меню",
     menusNote: "Читайте в приложении",
+    menusEyebrow: "Меню Meduza",
     menusDesktopTitle: "Читайте меню как в печати.",
     menusDesktopText: "Листайте страницы прямо здесь, без скачивания. Любой страницей можно поделиться по ссылке.",
     menuNames: { brunch: "Бранч", cocktails: "Коктейли", dinner: "Ужин" },
@@ -247,6 +248,14 @@ export const ru: Dict = {
     guests: (n: number) => {
       const rule = guestsRu.select(n);
       return `${n} ${rule === "one" ? "гость" : rule === "few" ? "гостя" : "гостей"}`;
+    },
+    until: (u: { day: number; hours: number; minutes: number }) => {
+      if (u.day >= 2) {
+        const rule = guestsRu.select(u.day);
+        return `через ${u.day} ${rule === "one" ? "день" : rule === "few" ? "дня" : "дней"}`;
+      }
+      const span = [u.hours ? `${u.hours} ч` : "", u.minutes ? `${u.minutes} мин` : ""].filter(Boolean).join(" ") || "1 мин";
+      return `${u.day === 1 ? "завтра" : "сегодня"}, через ${span}`;
     },
     reference: "Номер брони",
     cancelledNote: "",

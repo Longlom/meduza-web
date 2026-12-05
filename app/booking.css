@@ -220,7 +220,7 @@
   }
   .bk-intro .mz-eyebrow, .bk-intro__text { display: block; }
   .bk-intro__text { max-width: 560px; }
-  .bk-h1 { font-size: var(--mz-type-title-1-size); line-height: var(--mz-type-title-1-line); letter-spacing: var(--mz-type-title-1-tracking); }
+  .bk-h1 { font-size: var(--mz-type-title-page-size-lg); line-height: var(--mz-type-title-page-line); letter-spacing: var(--mz-type-title-page-tracking); }
   .bk-h1--details, .bk[data-step="1"] .bk-h1--details { display: none; }
   .bk[data-step="1"] .bk-h1--book { display: block; }
 

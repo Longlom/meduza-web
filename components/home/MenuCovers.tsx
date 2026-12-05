@@ -20,6 +20,7 @@ export function MenuCovers({ locale }: { locale: Locale }) {
     <section aria-labelledby="hm-menus" className="hm-section">
       <div className="hm-menus">
         <div className="hm-menus__intro">
+          <span className="mz-eyebrow hm-menus__eyebrow hm-desktop-only">{t.menusEyebrow}</span>
           <div className="hm-menus__head">
             <h2 id="hm-menus" className="hm-h2">
               <span className="hm-phone-only">{t.menusTitle}</span>
@@ -36,8 +37,11 @@ export function MenuCovers({ locale }: { locale: Locale }) {
           {MENUS.map((m) => (
             <Link key={m.id} href={`/${locale}/menu/${m.id}`} className={`hm-cover hm-cover--${m.id}`}>
               <Image className="hm-cover__img" src={m.src} alt="" width={910} height={1287} sizes="(min-width: 900px) 230px, 140px" quality={70} />
-              <span className="hm-cover__name">{t.menuNames[m.id]}</span>
-              <span className="hm-cover__pages">{t.pages(m.pages)}</span>
+              {/* Phone shows the name only (the page count stays in the link's name); desktop reads "Brunch · 7 pages". */}
+              <span className="hm-cover__name">
+                {t.menuNames[m.id]}
+                <span className="hm-cover__pages"> · {t.pages(m.pages)}</span>
+              </span>
             </Link>
           ))}
         </div>

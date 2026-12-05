@@ -13,7 +13,7 @@ Booking is where a guest commits, and it still has the pre-elite look while Home
   - The guest counter shows **one jellyfish per guest** (up to 10, then `+N`).
   - Steps slide in from the right.
   - Details fields rise in one after another, and focused fields glow.
-  - The sticky "Send request to Meduza" button gets the jellyfish glyph and the `Sheen`.
+  - The sticky "Book" button gets the jellyfish glyph and the `Sheen`.
   - Plankton rises behind the form.
 - **Booking flow, desktop:**
   - The two cards and the summary aside take the elite look.

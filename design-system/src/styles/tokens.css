@@ -47,6 +47,11 @@
   --mz-type-title-1-line: 1.04;
   --mz-type-title-1-tracking: -0.035em;
   --mz-type-title-1-weight: 600;
+  --mz-type-title-page-size: clamp(44px, 5.5vw, 76px);
+  --mz-type-title-page-size-lg: clamp(44px, 6vw, 84px);
+  --mz-type-title-page-line: 1;
+  --mz-type-title-page-tracking: -0.04em;
+  --mz-type-title-page-weight: 600;
   --mz-type-title-2-m-size: 28px;
   --mz-type-title-2-m-line: 1.1;
   --mz-type-title-2-m-tracking: -0.025em;
@@ -64,6 +69,7 @@
   --mz-type-title-3-tracking: -0.015em;
   --mz-type-title-3-weight: 600;
   --mz-type-headline-size: 17px;
+  --mz-type-headline-size-lg: 18px;
   --mz-type-headline-line: 1.47;
   --mz-type-headline-tracking: 0;
   --mz-type-headline-weight: 600;
@@ -83,6 +89,10 @@
   --mz-type-caption-line: 1.33;
   --mz-type-caption-tracking: 0;
   --mz-type-caption-weight: 500;
+  --mz-type-micro-size: 11px;
+  --mz-type-micro-line: 1.3;
+  --mz-type-micro-tracking: 0;
+  --mz-type-micro-weight: 500;
   --mz-type-eyebrow-size: 13px;
   --mz-type-eyebrow-line: 1.2;
   --mz-type-eyebrow-tracking: 0.08em;
@@ -128,6 +138,8 @@
   --mz-radius-lg: 22px;
   --mz-radius-xl: 28px;
   --mz-radius-2xl: 32px;
+  --mz-radius-3xl: 40px;
+  --mz-radius-page: 12px;
   --mz-radius-pill: 999px;
   /* size */
   --mz-size-control-sm: 44px;
@@ -204,6 +216,7 @@
   --mz-motion-ring: 2.8s;
   --mz-motion-sonar: 3s;
   --mz-motion-grow: 1600ms;
+  --mz-motion-row-in: 480ms;
 }
 
 /* Theme: Abyss (default, dark) */
