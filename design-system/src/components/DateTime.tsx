@@ -60,9 +60,13 @@ export interface Slot {
   available?: boolean;
 }
 
+export type SlotTone = 'lantern' | 'glow' | 'violet';
+
 export interface SlotGroup {
   label: string;
   slots: Slot[];
+  /** A small glowing dot before the label (e.g. Day lantern, Evening glow, Late violet). */
+  tone?: SlotTone;
 }
 
 export interface TimeSlotsProps {
@@ -81,7 +85,10 @@ export function TimeSlots({ groups, value, onChange, slotLabel = 'Book at', unav
     <div className={cx('mz-stack', className)} style={{ ['--mz-gap' as string]: '16px' }}>
       {groups.map((g) => (
         <div key={g.label} className="mz-slots__group" role="group" aria-label={g.label}>
-          <span className="mz-slots__group-label">{g.label}</span>
+          <span className="mz-slots__group-label">
+            {g.tone ? <span className={`mz-slots__dot mz-slots__dot--${g.tone}`} aria-hidden="true" /> : null}
+            {g.label}
+          </span>
           <div className="mz-slots">
             {g.slots.map((s) => {
               const off = s.available === false;

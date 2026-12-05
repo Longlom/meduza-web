@@ -6,6 +6,7 @@ import {
   JellyfishIcon, CalendarIcon, ClockIcon, GuestsIcon, LocationIcon, PhoneIcon, MessageIcon, LeafIcon, ChiliIcon,
   HookahIcon, GlassIcon, MenuBookIcon, ChevronRightIcon, GlobeIcon,
   Jellyfish, JellyGlyph, JellyfishButton, SlidingSegmented, Plankton, Sheen, Marquee,
+  ProgressSwimmer, GuestJellies, TicketCard,
 } from '../src';
 import type { Locale, Mood, ThemeName } from '../src';
 
@@ -18,6 +19,7 @@ export function App() {
   const [exp, setExp] = useState<'brunch' | 'dining' | 'lounge'>('lounge');
   const [cat, setCat] = useState('signature');
   const [guests, setGuests] = useState(2);
+  const [step, setStep] = useState(0);
   const days = useMemo(() => nextDays(14), []);
   const [day, setDay] = useState(venueDateKey(days[1]));
   const [slot, setSlot] = useState<string | null>('20:30');
@@ -284,12 +286,25 @@ export function App() {
           <div className="mz-grid" style={{ ['--mz-min' as string]: '420px', alignItems: 'start' }}>
             <Card className="mz-stack" style={{ ['--mz-gap' as string]: '20px' }}>
               <DateStrip days={days} value={day} onChange={setDay} locale={locale} />
+              <div className="mz-stack" style={{ ['--mz-gap' as string]: '8px' }}>
+                <span className="mz-footnote mz-secondary">ProgressSwimmer · value {step === 0 ? '0.5' : '1'}</span>
+                <ProgressSwimmer value={step === 0 ? 0.5 : 1} />
+                <div><Button size="sm" variant="secondary" onClick={() => setStep(step === 0 ? 1 : 0)}>Toggle step</Button></div>
+              </div>
               <TimeSlots value={slot} onChange={setSlot} groups={[
-                { label: 'Evening', slots: all.filter((t) => t < '21:00').map(toSlot) },
-                { label: 'Late', slots: all.filter((t) => t >= '21:00').map(toSlot) },
+                { label: 'Evening', tone: 'glow', slots: all.filter((t) => t < '21:00').map(toSlot) },
+                { label: 'Late', tone: 'violet', slots: all.filter((t) => t >= '21:00').map(toSlot) },
               ]} />
               <Stepper label="Guests" value={guests} onChange={setGuests} />
+              <GuestJellies count={guests} />
             </Card>
+            <TicketCard
+              media={<img src={photo('tank')} alt="" width={600} height={300} style={{ display: 'block', width: '100%', height: 140, objectFit: 'cover' }} />}
+              top={<><span className="mz-eyebrow">Your table</span><span className="mz-title-3">Sat 21 Nov · {slot ?? '—'}</span><GuestJellies count={guests} size={18} /></>}
+              bottom={<Button glow className="mz-sheen-host" iconStart={<JellyGlyph size={20} />}>Send request to Meduza<Sheen delay={1.5} /></Button>}
+            />
+            <TicketCard tone="lantern" top={<span className="mz-callout">Changed · lantern tone</span>} bottom={<span className="mz-footnote mz-secondary">MDZ-2417 → MDZ-2433</span>} />
+            <TicketCard tone="muted" top={<span className="mz-callout">Cancelled · muted tone</span>} bottom={<span className="mz-footnote mz-secondary">MDZ-2417</span>} />
             <Card className="mz-stack" style={{ ['--mz-gap' as string]: '16px' }}>
               <TextField label="Name" autoComplete="name" placeholder="Your name" />
               <TextField label="Phone" type="tel" autoComplete="tel" defaultValue="+84 90" error="Enter a full number so the hostess can confirm." />

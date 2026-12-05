@@ -32,6 +32,7 @@
   --mz-color-success-700: #1F7A45;
   --mz-color-danger-400: #FF7A6B;
   --mz-color-danger-700: #B3261E;
+  --mz-color-violet-300: #B5A2F0;
   /* font */
   --mz-font-display: 'Inter Tight', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   --mz-font-text: Inter, 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -157,6 +158,9 @@
   --mz-shadow-cta-breath: 0 0 28px;
   --mz-shadow-cta-breath-lg: 0 0 52px;
   --mz-shadow-cover-glow: 0 0 40px -6px;
+  --mz-shadow-pick-glow: 0 0 24px -2px;
+  --mz-shadow-field-ring: 0 0 0 4px;
+  --mz-shadow-ticket-glow: 0 0 44px -12px;
   /* blur */
   --mz-blur-glass: blur(24px) saturate(180%);
   --mz-blur-chip: blur(16px);
@@ -194,6 +198,10 @@
   --mz-motion-bob: 6s;
   --mz-motion-bob-fast: 4s;
   --mz-motion-zoom: 1200ms;
+  --mz-motion-swim-glide: 800ms;
+  --mz-motion-pop: 420ms;
+  --mz-motion-surface: 1400ms;
+  --mz-motion-ring: 2.8s;
 }
 
 /* Theme: Abyss (default, dark) */

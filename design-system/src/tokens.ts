@@ -47,6 +47,9 @@ export const tokens = {
     "danger": {
       "400": "#FF7A6B",
       "700": "#B3261E"
+    },
+    "violet": {
+      "300": "#B5A2F0"
     }
   },
   "theme": {
@@ -309,7 +312,10 @@ export const tokens = {
     "title-glow": "0 0 30px",
     "cta-breath": "0 0 28px",
     "cta-breath-lg": "0 0 52px",
-    "cover-glow": "0 0 40px -6px"
+    "cover-glow": "0 0 40px -6px",
+    "pick-glow": "0 0 24px -2px",
+    "field-ring": "0 0 0 4px",
+    "ticket-glow": "0 0 44px -12px"
   },
   "blur": {
     "glass": "blur(24px) saturate(180%)",
@@ -348,7 +354,11 @@ export const tokens = {
     "marquee-lg": "40s",
     "bob": "6s",
     "bob-fast": "4s",
-    "zoom": "1200ms"
+    "zoom": "1200ms",
+    "swim-glide": "800ms",
+    "pop": "420ms",
+    "surface": "1400ms",
+    "ring": "2.8s"
   },
   "breakpoint": {
     "phone": "760px",

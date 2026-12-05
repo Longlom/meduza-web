@@ -86,7 +86,7 @@ The rest of the scales:
 | `ChipGroup` | Scrolling filter chips for menu categories. |
 | `Stepper` | Guest counter, 1–12 by default. |
 | `TextField`, `TextArea` | Label, hint and error, with aria wired up. |
-| `DateStrip`, `TimeSlots`, `nextDays`, `venueDateKey` | Booking pickers in Vietnam time. Unavailable slots are struck through. |
+| `DateStrip`, `TimeSlots`, `nextDays`, `venueDateKey` | Booking pickers in Vietnam time. Unavailable slots are struck through. A pick fills with the accent, glows and pops (`--mz-motion-pop`). A slot group's `tone` (`lantern`, `glow`, `violet`) adds a glowing dot before its label: Day, Evening, Late. `--mz-color-violet-300` is only for the Late dot, not a mood. |
 | `MenuSection`, `MenuItem`, `PriceTable`, `StrengthMeter` | Menu rows with veg, spicy and strength markers. Prices are formatted per locale (`260,000 ₫`, `260 000 ₫`, `260.000 ₫`). |
 | `Card`, `Glass`, `MediaCard` | Surfaces. `MediaCard` is a full-bleed photo tile with a scrim. |
 | `NavBar`, `TabBar`, `Logo` | Floating glass nav. Its links hide below 760 px, so pair it with `TabBar`, which has four items at most. |
@@ -96,6 +96,9 @@ The rest of the scales:
 | `Plankton` | Decorative rising specks in the accent colour (4–8, `count`). Fills its positioned parent, is `aria-hidden` and never takes pointer events. Tune the travel with `--mz-plankton-rise`. Still under reduced motion. |
 | `Sheen` | A light band that sweeps across the primary CTA every ~4.5 s (`interval`, `delay`). Put it inside the button and add `mz-sheen-host` to the button so it clips. `aria-hidden`, no pointer events, hidden under reduced motion. |
 | `Marquee` | The MEDUZA ✦ COCKTAILS ✦ … ticker (`items`, `size` md/lg). Alternates solid and outlined words with `SparkIcon` between them and loops seamlessly. `aria-hidden`, so it never carries information. Still under reduced motion. |
+| `ProgressSwimmer` | A progress line (`value` 0–1) with a jellyfish glyph riding at the fraction, rotated to swim forward. Glides over `--mz-motion-swim-glide`. `aria-hidden`: keep the step count as text. Jumps under reduced motion. |
+| `GuestJellies` | One filled glyph per guest up to `max` (10), then `+N`. A new glyph fades and rises in. `aria-hidden`; the number stays the announced value. |
+| `TicketCard` | A ticket: optional `media` header, `top` and `bottom` slots split by a dashed perforation with round notches. `tone` `accent`/`lantern`/`muted` sets border and glow. Notches use `--mz-ticket-notch` (default `--mz-bg`); set it when the card sits on another surface. |
 | `JellyfishButton` | Page-turn button for the menu readers: a real `<button>` with a required `label` (its `aria-label`). `direction` `prev`/`next` rotates it so it swims bell-first; `size` `md` 64 / `lg` 84. Hover swims forward and pulses faster (pointer devices only), press darts, disabled fades to 0.28 and sinks. |
 
 ## Rules

@@ -19,3 +19,6 @@ export * from './components/Jellyfish';
 export * from './components/Plankton';
 export * from './components/Sheen';
 export * from './components/Marquee';
+export * from './components/ProgressSwimmer';
+export * from './components/GuestJellies';
+export * from './components/TicketCard';

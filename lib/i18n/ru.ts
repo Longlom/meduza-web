@@ -171,6 +171,9 @@ export const ru: Dict = {
 
   book: {
     eyebrow: "Бронирование ресторана-лаунжа",
+    brand: "Meduza",
+    desktopEyebrow: "Meduza · ресторан-лаунж",
+    ticketLabel: "Meduza · Нячанг",
     titleLead: "Забронировать",
     titleAccent: "стол",
     intro: "Выберите дату, время и количество гостей.",
@@ -224,6 +227,12 @@ export const ru: Dict = {
   },
   ticket: {
     title: "Моя бронь",
+    eyebrow: "Meduza",
+    titleLead: "Мой",
+    titleAccent: "вечер",
+    sentLead: "Заявка",
+    sentAccent: "отправлена.",
+    sentLine: "Она уже у Meduza. Бронь сохранена на этом телефоне — её можно открыть в любой момент во вкладке «Бронь».",
     loading: "Загружаем вашу бронь…",
     photoAlt: "Лаунж с бархатными диванами в Meduza",
     statusPending: "Заявка отправлена",
@@ -262,7 +271,10 @@ export const ru: Dict = {
     cancelling: "Отправляем…",
     tryAgain: "Повторить",
     closeSheet: "Закрыть",
-    cancelSent: "Запрос на отмену отправлен."
+    cancelSent: "Запрос на отмену отправлен.",
+    cancelAsk: (ref: string) => `Отправить в Meduza запрос на отмену брони ${ref}?`,
+    keepIt: "Оставить",
+    yesCancel: "Да, отменить"
   },
   errors: {
     name: "Пожалуйста, введите имя.",

@@ -162,6 +162,9 @@ export const en = {
 
   book: {
     eyebrow: "Restaurant-lounge booking",
+    brand: "Meduza",
+    desktopEyebrow: "Meduza · Restaurant-lounge",
+    ticketLabel: "Meduza · Nha Trang",
     titleLead: "Book a",
     titleAccent: "table",
     intro: "Choose a date, time and number of guests.",
@@ -212,6 +215,12 @@ export const en = {
   },
   ticket: {
     title: "My booking",
+    eyebrow: "Meduza",
+    titleLead: "My",
+    titleAccent: "evening",
+    sentLead: "Request",
+    sentAccent: "sent.",
+    sentLine: "It’s with Meduza now. Your booking is saved on this phone, so you can open it any time from the Book tab.",
     loading: "Loading your booking…",
     photoAlt: "Lounge with velvet sofas at Meduza",
     statusPending: "Request sent",
@@ -247,7 +256,10 @@ export const en = {
     cancelling: "Sending…",
     tryAgain: "Try again",
     closeSheet: "Close",
-    cancelSent: "Cancellation request sent."
+    cancelSent: "Cancellation request sent.",
+    cancelAsk: (ref: string) => `Send Meduza a cancellation request for ${ref}?`,
+    keepIt: "Keep it",
+    yesCancel: "Yes, cancel"
   },
   errors: {
     name: "Please enter your name.",

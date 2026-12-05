@@ -45,14 +45,9 @@
   color: var(--mz-text-secondary);
   font-variant-numeric: tabular-nums;
 }
-.bk-progress { display: grid; grid-template-columns: 1fr 1fr; gap: var(--mz-space-2); padding-inline: var(--mz-space-2); }
-.bk-progress span {
-  height: var(--mz-space-1);
-  border-radius: var(--mz-radius-pill);
-  background: var(--mz-line-strong);
-  transition: background var(--mz-motion-tide-duration) var(--mz-motion-tide-ease);
-}
-.bk-progress span[data-on="true"] { background: var(--mz-accent); }
+.bk-mhead__label { display: flex; flex-direction: column; align-items: center; line-height: 1.25; text-align: center; }
+.bk-mhead__brand { font-size: var(--mz-type-caption-size); font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: var(--mz-accent-text); }
+.bk-swimmer { margin-inline: var(--mz-space-2); }
 
 /* ---------- Page body ---------- */
 .bk-main {
@@ -329,4 +324,99 @@
 
 @media (min-width: 1100px) {
   .site-nav__tz { display: inline; }
+}
+
+/* ---------- Elite: phone first (m3-booking-elite) ---------- */
+/* Plankton behind the form; the form sits above it. */
+.bk { position: relative; isolation: isolate; }
+.bk-ambience { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.bk-ambience .mz-plankton { --mz-plankton-rise: 90dvh; }
+.bk-ambience__wide { display: none; }
+
+/* The guests card: stepper with one jellyfish per guest under it. */
+.bk-guests {
+  display: flex;
+  flex-direction: column;
+  gap: var(--mz-space-3);
+  padding: var(--mz-space-3) var(--mz-space-3) var(--mz-space-3) var(--mz-space-5);
+  border-radius: var(--mz-radius-lg);
+  background: linear-gradient(180deg, var(--mz-surface-raised) 0%, var(--mz-surface) 100%);
+  border: 1px solid var(--mz-line);
+}
+.bk-guests .mz-stepper { padding: 0; background: none; border-radius: 0; }
+.bk-guests .mz-stepper__value { font-size: var(--mz-type-title-2-size); }
+
+/* Picks on the booking page are a touch rounder, as in the mockup. */
+.bk-dates .mz-date { height: 78px; }
+/* Room for the picked date's glow inside the scrolling strip. */
+.bk-dates .mz-date-strip { padding-block: var(--mz-space-2) var(--mz-space-3); margin-block: calc(var(--mz-space-2) * -1) calc(var(--mz-space-3) * -1); }
+
+/* Focus ring and glow on the booking fields only. */
+.bk .mz-field__control { transition: border-color var(--mz-motion-tide-duration) var(--mz-motion-tide-ease), box-shadow var(--mz-motion-tide-duration) var(--mz-motion-tide-ease); }
+.bk .mz-field__control:focus {
+  border-color: color-mix(in srgb, var(--mz-accent) 70%, transparent);
+  box-shadow: var(--mz-shadow-field-ring) var(--mz-accent-soft), var(--mz-shadow-pick-glow) color-mix(in srgb, var(--mz-accent) 35%, transparent);
+}
+
+/* The sheen never sweeps a disabled button. */
+.bk .mz-btn:disabled .mz-sheen { display: none; }
+
+@keyframes bk-step { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes bk-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes bk-ken { from { transform: scale(1.05); } to { transform: scale(1.18) translateY(-3%); } }
+@keyframes bk-drift { 0%, 100% { transform: translate(0, 10px); } 50% { transform: translate(-10px, -12px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .bk-card[data-active="true"] { animation: bk-step var(--mz-motion-glide) var(--mz-motion-drift-ease) both; }
+  .bk-card[data-active="true"] .bk-rise { animation: bk-rise var(--mz-motion-title-fade) var(--mz-motion-drift-ease) both; animation-delay: calc(var(--_i, 0) * var(--mz-motion-stagger-lg)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-card, .bk-rise, .bk-aside__photo, .bk-aside__jelly { animation: none !important; }
+  .bk .mz-field__control { transition: none; }
+}
+
+/* ---------- Elite: desktop (desktop-booking-elite) ---------- */
+@media (min-width: 900px) {
+  .bk-ambience__phone { display: none; }
+  .bk-ambience__wide { display: block; }
+  .bk-ambience::before {
+    content: "";
+    position: absolute;
+    inset: 0 30% auto -10%;
+    height: 900px;
+    background: radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--mz-accent) 10%, transparent) 0%, transparent 60%);
+  }
+  .bk-intro { gap: var(--mz-space-3); }
+  .bk-intro .mz-eyebrow { letter-spacing: 0.3em; }
+  .bk-h1 .mz-accent-serif { text-shadow: var(--mz-shadow-title-glow) color-mix(in srgb, var(--mz-accent) 45%, transparent); }
+  .bk-card, .bk-card[data-active="false"] {
+    background: color-mix(in srgb, var(--mz-surface) 85%, transparent);
+    -webkit-backdrop-filter: var(--mz-blur-chip);
+    backdrop-filter: var(--mz-blur-chip);
+  }
+  /* Both cards are always shown on desktop: no slide, no staggered rise. */
+  .bk-card[data-active="true"], .bk-card[data-active="true"] .bk-rise { animation: none; }
+  .bk-dates .mz-date { height: 80px; }
+
+  /* The summary is a ticket card. */
+  .bk-aside.mz-ticket {
+    position: sticky;
+    top: var(--mz-space-6);
+    overflow: visible;
+    background: linear-gradient(180deg, var(--mz-surface-raised) 250px, var(--mz-surface) 100%);
+    border-radius: var(--mz-radius-xl);
+    --_pad: var(--mz-space-6);
+  }
+  .bk-aside .mz-ticket__media { height: 250px; }
+  .bk-aside__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bk-aside__fade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--mz-surface-raised) 100%); }
+  .bk-aside__jelly { position: absolute; right: var(--mz-space-6); top: var(--mz-space-6); opacity: 0.8; filter: drop-shadow(0 0 var(--mz-shadow-jelly-blur-lg) color-mix(in srgb, var(--mz-accent) 70%, transparent)); }
+  .bk-aside__jelly .mz-jelly { --mz-jelly: var(--mz-color-glow-300); }
+  .bk-aside__label { position: absolute; left: var(--mz-space-6); bottom: var(--mz-space-4); font-size: var(--mz-type-caption-size); font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mz-text-on-media); }
+  .bk-aside .mz-ticket__top { padding-top: var(--mz-space-5); gap: var(--mz-space-4); }
+  .bk-aside .mz-ticket__bottom { padding-bottom: var(--mz-space-6); }
+  .bk-aside__title { font-family: var(--mz-font-display); font-size: var(--mz-type-title-3-size); font-weight: 600; letter-spacing: var(--mz-type-title-3-tracking); }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .bk-aside__photo { animation: bk-ken var(--mz-motion-ken) ease-in-out infinite alternate; }
+  .bk-aside__jelly { animation: bk-drift var(--mz-motion-bob) ease-in-out infinite; }
 }
